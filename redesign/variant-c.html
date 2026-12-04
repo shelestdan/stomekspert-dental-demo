@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стомэксперт — стоматология в Хабаровске · Вариант C</title>
+<meta name="description" content="Стоматология «Стомэксперт» в Хабаровске на Волочаевской, 10. Бесплатная консультация до 12:00, имплантация под ключ 64 300 ₽, лечение дёсен, протезирование. Подберите лечение за 30 секунд.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d2327;--deep:#0f3439;--paper:#f5f2ec;--card:#fff;--line:#e4dfd6;--muted:#5f6b6c;
+  --accent:#00a3af;--accent-ink:#00747e;--mint:#c9eef0;--warm:#ffcf8a;
+  --r:28px;--wrap:1240px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html.bk-lock{overflow:hidden}
+body{font-family:Geologica,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.tnum{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 26px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-weight:500;font-size:16px;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:#008f9a}.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:var(--mint)}
+.kick{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.sec{padding:110px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(36px,5vw,60px);margin-top:12px}
+.sec-h p{color:var(--muted);max-width:420px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;transition:box-shadow .3s}
+.hd.sc{box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.hd .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.hd .logo img{height:30px;width:auto}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{white-space:nowrap;padding:8px 14px;border-radius:999px;text-decoration:none;font-size:15px;color:rgba(255,255,255,.78);transition:.2s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.hd-ph{text-decoration:none;font-weight:500;white-space:nowrap}
+.hd .btn{height:46px;padding:0 20px;font-size:15px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff}
+
+/* hero bento */
+.hero{background:var(--ink);color:#fff;padding:24px 0 34px}
+.bento{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:14px}
+.cell{border-radius:var(--r);position:relative;overflow:hidden}
+.h-main{background:var(--deep);padding:52px 48px 44px;display:flex;flex-direction:column;justify-content:space-between;min-height:560px;grid-row:span 2}
+.h-main::after{content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,163,175,.45),transparent 65%);pointer-events:none}
+.live{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.75)}
+.live i{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.18)}
+.live.off i{background:#8a9a9b;box-shadow:none}
+.h-main h1{font-size:clamp(42px,5.6vw,76px);margin:28px 0 20px;max-width:12ch}
+.h-main h1 em{font-style:normal;color:var(--mint)}
+.h-main .lead{color:rgba(255,255,255,.75);max-width:470px;font-size:18px}
+.h-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;position:relative;z-index:1}
+.h-rate{display:flex;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.h-rate a{text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.h-rate b{font-size:34px;font-weight:500;letter-spacing:-.03em}
+.h-rate span{font-size:14px;color:rgba(255,255,255,.65);line-height:1.3}
+
+/* quiz */
+.quiz{background:var(--paper);color:var(--ink);padding:30px 30px 26px;display:flex;flex-direction:column;min-height:420px}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.q-top b{font-weight:600;font-size:15px}
+.q-steps{display:flex;gap:6px}
+.q-steps i{width:28px;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.q-steps i.on{background:var(--accent)}
+.q-body{flex:1;display:flex;flex-direction:column;margin-top:22px}
+.q-body h3{font-size:26px;margin-bottom:18px}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.q-opts button{text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:15px;line-height:1.3;transition:border-color .2s,transform .2s}
+.q-opts button small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.q-opts button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.q-back{margin-top:auto;padding-top:16px;border:0;background:none;color:var(--muted);font-size:14px;align-self:start}
+.q-back:hover{color:var(--ink)}
+.q-res{display:grid;gap:14px}
+.q-res .rs{display:flex;gap:14px;align-items:center}
+.q-res .rs img{width:64px;height:80px;border-radius:14px;object-fit:cover;object-position:50% 10%}
+.q-res .rs small{color:var(--muted);font-size:13px;display:block}
+.q-res .pr{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.q-res .pr b{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.q-res .note{font-size:14px;background:#fff;border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.q-res .note.urg{background:#fff4e3;border-color:#f4d6a6}
+.q-res .acts{display:flex;gap:8px;flex-wrap:wrap}
+.q-res .btn{height:50px;flex:1}
+.q-res .btn.ghost{color:var(--ink)}
+.q-anim{animation:qin .35s ease}
+@keyframes qin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+
+.h-photo{min-height:200px}
+.h-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.h-photo .tag{position:absolute;left:16px;bottom:16px;background:rgba(13,35,39,.55);backdrop-filter:blur(10px);padding:10px 14px;border-radius:14px;font-size:14px;border:1px solid rgba(255,255,255,.15)}
+.h-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.mini{background:var(--deep);color:#fff;border:0;text-align:left;font:inherit;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;text-decoration:none;transition:background .2s}
+.mini:hover{background:#13434a}
+.mini small{color:rgba(255,255,255,.6);font-size:14px}
+.mini b{font-size:30px;font-weight:500;letter-spacing:-.03em;margin-top:10px}
+.mini s{color:rgba(255,255,255,.45);font-size:15px;margin-left:6px}
+.mini.hl{background:var(--accent)}.mini.hl:hover{background:#00939e}.mini.hl small{color:rgba(255,255,255,.85)}
+
+/* services */
+.svc{border-top:1px solid var(--ink)}
+.svc details{border-bottom:1px solid var(--line)}
+.svc summary{list-style:none;display:grid;grid-template-columns:60px 1.2fr 1.4fr 170px 44px;gap:20px;align-items:center;padding:26px 0;cursor:pointer}
+.svc summary::-webkit-details-marker{display:none}
+.svc .n{color:var(--muted);font-size:14px}
+.svc h3{font-size:clamp(24px,2.6vw,34px);transition:color .2s}
+.svc summary:hover h3{color:var(--accent-ink)}
+.svc .sh{color:var(--muted);font-size:15px}
+.svc .fr{font-weight:500;text-align:right;white-space:nowrap}
+.svc .pl{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.svc .pl::before{content:"+";font-size:22px;font-weight:300;line-height:1}
+.svc details[open] .pl{background:var(--ink);border-color:var(--ink);color:#fff;transform:rotate(45deg)}
+.svc .in{display:grid;grid-template-columns:80px 1fr 340px;gap:20px;padding:0 0 34px}
+.svc .in p{grid-column:2;color:var(--muted);max-width:560px}
+.svc .pt{grid-column:2;display:grid;gap:0;margin-top:6px;max-width:640px}
+.svc .pt div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.svc .pt b{font-weight:500;white-space:nowrap}
+.svc .side{grid-column:3;grid-row:1/span 2;background:#fff;border-radius:22px;padding:20px;display:grid;gap:14px;align-content:start;border:1px solid var(--line)}
+.svc .side .dr{display:flex;gap:12px;align-items:center}
+.svc .side img{width:56px;height:70px;border-radius:12px;object-fit:cover;object-position:50% 10%}
+.svc .side small{display:block;color:var(--muted);font-size:13px}
+.svc .side .btn{height:48px}
+
+/* implant */
+.imp{background:var(--accent-ink);color:#fff;border-radius:40px;padding:64px;display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center}
+.imp h2{font-size:clamp(36px,4.6vw,58px)}
+.imp .kick{color:rgba(255,255,255,.85)}
+.imp .lead{margin-top:18px;max-width:480px;color:rgba(255,255,255,.88)}
+.imp ul{list-style:none;padding:0;margin-top:28px;display:grid;gap:10px}
+.imp li{display:flex;gap:12px;align-items:start}
+.imp li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%2300747e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.calc{background:#fff;color:var(--ink);border-radius:28px;padding:28px}
+.calc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.step{display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:999px;padding:4px}
+.step button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:20px}
+.step button:disabled{opacity:.35;cursor:default}
+.step output{min-width:30px;text-align:center;font-weight:600;font-size:18px}
+.prow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.prow span{color:var(--muted)}.prow b{font-weight:500}
+.calc-total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px}
+.calc-total b{font-size:36px;font-weight:600;letter-spacing:-.03em}
+.calc-month{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:18px}
+.calc .btn{width:100%}
+.calc .fine{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* doctors */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:15px;transition:.2s}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.docs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.doc{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .3s,transform .3s}
+.doc.dim{opacity:.28;transform:scale(.98)}
+.doc .ph{aspect-ratio:4/5;background:linear-gradient(180deg,#bfe9ec,#e9f7f8)}
+.doc .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.doc .tx{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.doc .ex{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);font-weight:500}
+.doc h3{font-size:19px;letter-spacing:-.01em;line-height:1.2}
+.doc p{font-size:14px;color:var(--muted)}
+.doc button{margin-top:auto;align-self:start;margin-top:12px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:none;font-size:14px;transition:.2s}
+.doc button:hover{background:var(--ink);color:#fff}
+
+/* promos */
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.pc{background:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:8px;grid-column:span 2;border:1px solid var(--line)}
+.pc:nth-child(-n+2){grid-column:span 3}
+.pc:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pc .tg{align-self:start;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--mint);color:var(--accent-ink)}
+.pc h3{font-size:24px;margin-top:8px}
+.pc p{color:var(--muted);font-size:15px}
+.pc:first-child p{color:rgba(255,255,255,.7)}
+.pc .pp{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.pc .pp b{font-size:34px;font-weight:600;letter-spacing:-.03em}
+.pc .pp s{color:var(--muted)}
+.pc:first-child .pp s{color:rgba(255,255,255,.5)}
+.pc button{border:0;background:none;padding:0;font-weight:500;color:var(--accent-ink);font-size:15px}
+.pc:first-child button{color:var(--mint)}
+
+/* clinic */
+.clin{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.clin figure{border-radius:24px;overflow:hidden;position:relative;margin:0}
+.clin figure:first-child{grid-row:span 2}
+.clin img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.clin figure:hover img{transform:scale(1.04)}
+.clin figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);padding:8px 12px;border-radius:12px;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.facts div{background:#fff;border-radius:22px;padding:22px;border:1px solid var(--line)}
+.facts b{display:block;font-weight:500;margin-bottom:4px}
+.facts span{color:var(--muted);font-size:15px}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:340px 1fr;gap:14px}
+.rv-cards{display:grid;gap:14px;align-content:start}
+.rc{background:#fff;border-radius:22px;padding:22px;display:flex;gap:16px;align-items:center;text-decoration:none;border:1px solid var(--line);transition:border-color .2s}
+a.rc:hover{border-color:var(--accent)}
+.rc b{font-size:40px;font-weight:600;letter-spacing:-.03em;min-width:84px}
+.rc span{font-size:15px;line-height:1.35}.rc small{display:block;color:var(--muted);font-size:13px}
+.rev iframe{width:100%;height:520px;border:0;border-radius:22px;background:#fff}
+
+/* faq + contacts */
+.two{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:500;font-size:19px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:18px;font-size:26px;font-weight:300;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 40px 22px 0;color:var(--muted)}
+.ct{background:var(--ink);color:#fff;border-radius:40px;overflow:hidden;display:grid;grid-template-columns:1fr 1.2fr}
+.ct-info{padding:52px 48px;display:grid;gap:24px;align-content:start}
+.ct-info h2{font-size:clamp(34px,4vw,52px)}
+.ct-info dl{display:grid;gap:16px}
+.ct-info dt{font-size:13px;color:rgba(255,255,255,.55);letter-spacing:.08em;text-transform:uppercase}
+.ct-info dd{margin:2px 0 0;font-size:19px}
+.ct-info dd a{text-decoration:none}.ct-info dd a:hover{color:var(--mint)}
+.ct-info .acts{display:flex;gap:10px;flex-wrap:wrap}
+.ct iframe{width:100%;height:100%;min-height:480px;border:0;display:block}
+
+/* footer */
+.ft{background:var(--ink);color:rgba(255,255,255,.6);padding:56px 0 40px;margin-top:110px;font-size:14px}
+.ft-g{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ft-g img{height:28px;width:auto}
+.ft-g nav{display:flex;gap:20px;flex-wrap:wrap}
+.ft-g a{text-decoration:none}.ft-g a:hover{color:#fff}
+.ft-l{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-top:24px;font-size:13px;line-height:1.6}
+
+/* mobile */
+.mbar{display:none}
+.mm{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;padding:24px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .35s ease;visibility:hidden}
+.mm.on{transform:none;visibility:visible}
+.mm .x{align-self:end;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:24px}
+.mm a{font-size:30px;text-decoration:none;padding:8px 0;letter-spacing:-.02em}
+.mm .btn{margin-top:auto}
+
+/* booking dialog */
+.bk{margin:auto;border:0;padding:0;border-radius:28px;width:min(520px,100% - 24px);max-height:calc(100dvh - 24px);color:var(--ink);background:var(--paper);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.bk::backdrop{background:rgba(13,35,39,.6);backdrop-filter:blur(4px)}
+.bk[open]{animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.bk-form{padding:28px}
+.bk-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:18px}
+.bk-kicker{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.bk h2{font-size:30px;margin-top:4px}
+.bk-x{width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:22px}
+.bk-body{display:grid;gap:14px}
+.bk-f{display:grid;gap:6px;font-size:15px;font-weight:500;border:0;padding:0;margin:0}
+.bk-f b{color:#c0112b}
+.bk-f input,.bk-f select{height:52px;border-radius:14px;border:1px solid var(--line);padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.bk-f input:focus,.bk-f select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,163,175,.16)}
+.bk-f input[aria-invalid=true]{border-color:#c0112b}
+.bk-time{grid-template-columns:repeat(3,1fr);gap:8px}
+.bk-time legend{margin-bottom:6px}
+.bk-time label{position:relative}
+.bk-time input{position:absolute;opacity:0}
+.bk-time span{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer;line-height:1.25;background:#fff}
+.bk-time small{display:block;font-weight:300;color:var(--muted);font-size:12px}
+.bk-time input:checked+span{border-color:var(--accent);background:#e8f8f9;box-shadow:inset 0 0 0 1px var(--accent)}
+.bk-time input:focus-visible+span{outline:2px solid var(--accent-ink);outline-offset:2px}
+.bk-err{color:#c0112b;font-size:14px}.bk-err:empty{display:none}
+.bk-submit{height:56px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-weight:500;font-size:17px}
+.bk-submit:hover{background:#008f9a}
+.bk-fine{font-size:12px;color:var(--muted)}
+.bk-done{text-align:center;padding:12px 0;display:grid;gap:12px;justify-items:center}
+.bk-done[hidden],.bk-body[hidden]{display:none}
+.bk-check{width:64px;height:64px;border-radius:50%;background:#e3f6ee;color:#16935e;font-size:30px;display:grid;place-items:center}
+.bk-done h3{font-size:26px}.bk-done p{color:var(--muted)}
+.bk-done .bk-submit{width:100%;margin-top:8px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .nav,.hd-ph{display:none}.burger{display:grid;place-items:center;margin-left:auto}
+  .bento{grid-template-columns:1fr}.h-main{grid-row:auto;min-height:0}
+  .h-photo{min-height:280px}
+  .h-row{grid-template-columns:repeat(2,1fr)}
+  .svc summary{grid-template-columns:44px 1fr 150px 44px}.svc .sh{display:none}
+  .svc .in{grid-template-columns:1fr}.svc .in p,.svc .pt,.svc .side{grid-column:1;grid-row:auto}
+  .imp{grid-template-columns:1fr;padding:44px 32px}
+  .docs{grid-template-columns:repeat(3,1fr)}
+  .pgrid{grid-template-columns:repeat(2,1fr)}.pc,.pc:nth-child(-n+2){grid-column:span 1}
+  .clin{grid-template-columns:1fr 1fr;grid-template-rows:auto}.clin figure{height:220px}.clin figure:first-child{grid-row:auto;grid-column:span 2;height:300px}
+  .facts{grid-template-columns:1fr 1fr}
+  .rev,.two,.ct{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .hd .wrap{height:64px;gap:12px}.hd .btn{display:none}.hd .logo img{height:26px}
+  .hero{padding:12px 0 20px}
+  .h-main{padding:32px 24px}.h-main h1{margin:20px 0 14px}
+  .h-cta .btn{flex:1 1 auto;padding:0 20px}
+  .h-rate{gap:18px}
+  .quiz{padding:24px 16px;min-height:0}.q-opts button{padding:12px;font-size:14px}.q-body h3{font-size:22px}
+  .h-row{gap:10px}.mini{padding:18px;min-height:120px}.mini b{font-size:24px}
+  .sec{padding:72px 0}
+  .svc summary{grid-template-columns:1fr 44px;gap:6px 12px;padding:20px 0}
+  .svc .n{display:none}.svc h3{grid-column:1}.svc .fr{grid-column:1;text-align:left;color:var(--accent-ink);font-size:15px}.svc .pl{grid-row:1/span 2;grid-column:2}
+  .imp{border-radius:28px;padding:32px 18px}.calc{padding:20px}
+  .docs{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+  .doc{scroll-snap-align:start}
+  .pgrid{grid-template-columns:1fr}
+  .clin figure{height:170px}.clin figure:first-child{height:240px}
+  .facts{grid-template-columns:1fr}
+  .rev iframe{height:460px}
+  .ct{border-radius:28px}.ct-info{padding:32px 22px}.ct iframe{min-height:320px}
+  .ft-l{grid-template-columns:1fr}.ft{padding-bottom:110px}
+  .bk-time{grid-template-columns:1fr}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;padding:8px;background:rgba(13,35,39,.92);backdrop-filter:blur(14px);border-radius:24px;box-shadow:0 10px 30px -10px rgba(0,0,0,.45)}
+  .mbar a,.mbar button{height:48px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;text-decoration:none;border:0;background:rgba(255,255,255,.1);color:#fff}
+  .mbar button{background:var(--accent)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Стомэксперт — на главную"><img src="assets/logo-white.png" alt="Стомэксперт" width="200" height="30"></a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#services">Услуги и цены</a><a href="#implant">Имплантация</a><a href="#doctors">Врачи</a><a href="#promos">Акции</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="hd-ph tnum" href="tel:+74212680898">+7 (4212) 68-08-98</a>
+    <button class="btn" data-book>Записаться</button>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mm"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<div class="mm" id="mm" aria-label="Меню">
+  <button class="x" id="mmx" aria-label="Закрыть меню">×</button>
+  <a href="#services">Услуги и цены</a><a href="#implant">Имплантация</a><a href="#doctors">Врачи</a><a href="#promos">Акции</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+  <a class="btn light" href="tel:+74212680898">+7 (4212) 68-08-98</a>
+</div>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="bento">
+      <div class="cell h-main">
+        <div>
+          <span class="live" id="live"><i></i><span id="liveTx">Волочаевская, 10</span></span>
+          <h1 id="h1">Стоматология, где сначала <em>объясняют</em>, потом лечат</h1>
+          <p class="lead">Стомэксперт в центре Хабаровска. Лечение, имплантация, протезирование и пародонтология. До 12:00 консультация бесплатная: осмотр, диагностика и план с расчётом.</p>
+          <div class="h-cta">
+            <button class="btn" data-book data-service="therapy">Бесплатная консультация</button>
+            <a class="btn ghost" href="#services">Цены</a>
+          </div>
+        </div>
+        <div class="h-rate" id="hRate"></div>
+      </div>
+
+      <div class="cell quiz" id="quiz" aria-live="polite"></div>
+
+      <div class="cell h-photo">
+        <img src="assets/cabinet-orange.webp" alt="Лечебный кабинет клиники Стомэксперт" width="900" height="600" fetchpriority="high">
+        <span class="tag">Пн–Сб 9:00–20:00 · центр города</span>
+      </div>
+    </div>
+
+    <div class="h-row">
+      <button class="cell mini hl" data-book data-service="therapy"><small>Консультация до 12:00</small><b>0 ₽ <s>1 000 ₽</s></b></button>
+      <a class="cell mini" href="#implant"><small>Имплант под ключ</small><b class="tnum">64 300 ₽</b></a>
+      <a class="cell mini" href="#promos"><small>Профгигиена по субботам</small><b class="tnum">4 900 ₽</b></a>
+      <a class="cell mini" href="#services"><small>Рассрочка</small><b>3–12 мес.</b></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div><p class="kick">Прайс 2026</p><h2 id="svc-h">Услуги и цены</h2></div>
+      <p>Цены «под ключ»: анестезия, материалы и этапы из описания уже включены. Точный объём лечения врач назовёт после осмотра.</p>
+    </div>
+    <div class="svc rv" id="svc"></div>
+  </div>
+</section>
+
+<section id="implant" aria-labelledby="imp-h">
+  <div class="wrap">
+    <div class="imp rv">
+      <div>
+        <p class="kick">Акция до 31.12.2026</p>
+        <h2 id="imp-h">Имплантация зуба под ключ — 64 300 ₽</h2>
+        <p class="lead">Одна цена за все этапы восстановления одного зуба. Импланты Nobel Biocare, Straumann, Osstem, Dentium — врач подберёт систему на консультации.</p>
+        <ul>
+          <li>Установка импланта, формирователь десны и циркониевая коронка</li>
+          <li>Ведёт стоматолог-имплантолог Павленко А. А.</li>
+          <li>Рассрочка «Долями» и через Т-Банк, материнский капитал</li>
+        </ul>
+      </div>
+      <div class="calc" aria-labelledby="calc-h">
+        <div class="calc-top"><b id="calc-h">Сколько зубов восстановить?</b>
+          <div class="step"><button id="minus" aria-label="Меньше">−</button><output id="cnt" aria-live="polite">1</output><button id="plus" aria-label="Больше">+</button></div>
+        </div>
+        <div id="calcRows" style="margin-top:12px"></div>
+        <div class="calc-total"><span>Итого</span><b class="tnum" id="total"></b></div>
+        <div class="calc-month"><span>В рассрочку на 12 месяцев</span><span class="tnum" id="month"></span></div>
+        <button class="btn" data-book data-service="implant" data-doctor="pavlenko">Записаться к имплантологу</button>
+        <p class="fine">Расчёт по ценам акции. Если понадобятся дополнительные процедуры, например синус-лифтинг, врач укажет их в плане лечения.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="doctors" aria-labelledby="doc-h">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div><p class="kick">Команда</p><h2 id="doc-h">Врачи</h2></div>
+      <div class="chips" id="chips" role="group" aria-label="Фильтр по направлению"></div>
+    </div>
+    <div class="docs rv" id="docs"></div>
+  </div>
+</section>
+
+<section class="sec" id="promos" aria-labelledby="pr-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div><p class="kick">Сейчас действует</p><h2 id="pr-h">Акции</h2></div>
+      <p>Условия без звёздочек. Скидка пенсионерам −10% суммируется с рассрочкой.</p>
+    </div>
+    <div class="pgrid rv" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="cl-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div><p class="kick">Клиника</p><h2 id="cl-h">Волочаевская, 10</h2></div>
+      <a class="kick" href="https://yandex.ru/maps/org/stomekspert/235943403101/gallery/" target="_blank" rel="noopener">Больше фото на Яндекс Картах →</a>
+    </div>
+    <div class="clin rv">
+      <figure><img src="assets/reception.webp" alt="Ресепшен клиники" loading="lazy"><figcaption>Ресепшен</figcaption></figure>
+      <figure><img src="assets/cabinet.webp" alt="Кабинет терапии" loading="lazy"><figcaption>Кабинет терапии</figcaption></figure>
+      <figure><img src="assets/treatment.webp" alt="Пациент на приёме" loading="lazy"><figcaption>На приёме</figcaption></figure>
+      <figure><img src="assets/facade.webp" alt="Вход в клинику с улицы" loading="lazy"><figcaption>Вход с улицы</figcaption></figure>
+      <figure><img src="assets/zubova-work.webp" alt="Главный врач Зубова Т. И. за работой" loading="lazy"><figcaption>Главный врач за работой</figcaption></figure>
+    </div>
+    <div class="facts rv">
+      <div><b>Консультация 0 ₽</b><span>До 12:00 — осмотр, диагностика и план лечения с расчётом</span></div>
+      <div><b>Цены под ключ</b><span>Анестезия и материалы уже в стоимости услуги</span></div>
+      <div><b>Рассрочка</b><span>«Долями» и Т-Банк на 3, 6 или 12 месяцев, маткапитал</span></div>
+      <div><b>Только взрослые</b><span>Принимаем пациентов от 18 лет</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reviews" aria-labelledby="rv-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div><p class="kick">Независимые площадки</p><h2 id="rv-h">Отзывы</h2></div>
+      <p>Отзывы с Яндекс Карт загружаются напрямую, без отбора.</p>
+    </div>
+    <div class="rev rv">
+      <div class="rv-cards" id="rvCards"></div>
+      <iframe src="https://yandex.ru/maps-reviews-widget/235943403101?comments" title="Отзывы о Стомэксперт на Яндекс Картах" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="faq-h" style="padding-top:0">
+  <div class="wrap two">
+    <div class="rv"><p class="kick">Вопросы</p><h2 id="faq-h" style="font-size:clamp(36px,5vw,60px);margin-top:12px">Коротко о главном</h2>
+      <p style="color:var(--muted);margin-top:16px;max-width:360px">Не нашли ответ — администратор подскажет по телефону или в Max.</p></div>
+    <div class="faq rv" id="faq"></div>
+  </div>
+</section>
+
+<section id="contacts" aria-labelledby="ct-h">
+  <div class="wrap">
+    <div class="ct rv">
+      <div class="ct-info">
+        <h2 id="ct-h">Приходите на консультацию</h2>
+        <dl>
+          <div><dt>Адрес</dt><dd>Хабаровск, ул. Волочаевская, 10</dd></div>
+          <div><dt>Телефон</dt><dd><a class="tnum" href="tel:+74212680898">+7 (4212) 68-08-98</a></dd></div>
+          <div><dt>Max</dt><dd><a class="maxLink tnum" href="#" target="_blank" rel="noopener">+7 909 802-08-98</a></dd></div>
+          <div><dt>Часы работы</dt><dd>Пн–Сб 9:00–20:00, Вс — выходной</dd></div>
+        </dl>
+        <div class="acts"><button class="btn" data-book>Записаться онлайн</button><a class="btn ghost" href="https://yandex.ru/maps/org/stomekspert/235943403101/" target="_blank" rel="noopener">Маршрут</a></div>
+      </div>
+      <iframe src="https://yandex.ru/map-widget/v1/?oid=235943403101&z=16" title="Стомэксперт на карте" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-g">
+      <img src="assets/logo-white.png" alt="Стомэксперт" width="187" height="28" loading="lazy">
+      <nav aria-label="Ссылки"><a href="#services">Цены</a><a href="#doctors">Врачи</a><a href="https://vk.com/stomekspert27" target="_blank" rel="noopener">ВКонтакте</a><a class="maxLink" href="#" target="_blank" rel="noopener">Max</a><a href="https://stomatologiya-habarovsk.ru/politika-konfidencialnosti-stomekspert-habarovsk/" target="_blank" rel="noopener">Политика конфиденциальности</a></nav>
+    </div>
+    <div class="ft-l">
+      <span>ООО «СТОМЭКСПЕРТ» · ИНН 2700035549 · ОГРН 1242700012268<br>Лицензия № Л041-01189-27/02061832 от 02.04.2025, выдана Министерством здравоохранения Хабаровского края</span>
+      <span>Имеются противопоказания, необходима консультация специалиста.<br>Информация на сайте не является публичной офертой. Приём пациентов от 18 лет.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="Быстрые действия">
+  <a href="tel:+74212680898">Позвонить</a>
+  <a class="maxLink" href="#" target="_blank" rel="noopener">Max</a>
+  <button data-book>Записаться</button>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/booking.js"></script>
+<script>
+const C = CLINIC, $ = s => document.querySelector(s);
+const svcById = Object.fromEntries(C.services.map(s => [s.id, s]));
+const docById = Object.fromEntries(C.doctors.map(d => [d.id, d]));
+document.querySelectorAll('.maxLink').forEach(a => a.href = C.maxHref);
+
+// Шапка + меню
+addEventListener('scroll', () => $('#hd').classList.toggle('sc', scrollY > 10), { passive: true });
+const mm = $('#mm'), menu = on => { mm.classList.toggle('on', on); $('#burger').setAttribute('aria-expanded', on); document.documentElement.classList.toggle('bk-lock', on); };
+$('#burger').onclick = () => menu(true);
+$('#mmx').onclick = () => menu(false);
+mm.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+
+// Открыто/закрыто (время Хабаровска, UTC+10)
+(() => {
+  const now = new Date(Date.now() + (new Date().getTimezoneOffset() + 600) * 60000);
+  const h = now.getHours() + now.getMinutes() / 60, day = now.getDay();
+  const open = day !== 0 && h >= 9 && h < 20;
+  $('#liveTx').textContent = open ? (h < 12 ? 'Открыто · до 12:00 консультация 0 ₽' : 'Открыто до 20:00 · Волочаевская, 10') : 'Сейчас закрыто · откроемся в 9:00';
+  if (!open) $('#live').classList.add('off');
+})();
+
+// Рейтинги
+$('#hRate').innerHTML = C.ratings.slice(0, 2).map(r => `<a href="${r.href}" target="_blank" rel="noopener"><b>${r.score}</b><span>${r.label}<br>${r.count}</span></a>`).join('');
+$('#rvCards').innerHTML = C.ratings.map(r => `<${r.href ? `a href="${r.href}" target="_blank" rel="noopener"` : 'div'} class="rc"><b>${r.score}</b><span>${r.label}<small>${r.count}</small></span></${r.href ? 'a' : 'div'}>`).join('');
+
+// Квиз: 3 шага → рекомендация
+const Q = [
+  { t: 'Что беспокоит?', k: 'svc', o: [
+    ['therapy', 'Болит зуб', 'Кариес, пульпит'], ['implant', 'Нет зуба', 'Один или несколько'],
+    ['perio', 'Кровоточат дёсны', 'Пародонтит, рецессия'], ['prosthetics', 'Нужна коронка', 'Коронки, виниры, протез'],
+    ['surgery', 'Нужно удалить', 'В т. ч. зуб мудрости'], ['whitening', 'Хочу белее', 'Отбеливание'],
+    ['hygiene', 'Чистка', 'Профгигиена'], ['', 'Не знаю', 'Нужен осмотр'] ] },
+  { t: 'Насколько срочно?', k: 'urg', o: [['now', 'Болит сейчас', 'Нужно сегодня-завтра'], ['week', 'На этой неделе', ''], ['plan', 'Планирую', 'Без спешки']] },
+  { t: 'Когда удобнее прийти?', k: 'time', o: [['morning', 'Утром', 'До 12:00 · консультация 0 ₽'], ['day', 'Днём', '12:00–16:00'], ['evening', 'Вечером', '16:00–20:00']] },
+];
+let step = 0; const ans = {};
+function quiz() {
+  const el = $('#quiz');
+  const steps = `<div class="q-steps" aria-hidden="true">${Q.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>`;
+  if (step < Q.length) {
+    const q = Q[step];
+    el.innerHTML = `<div class="q-top"><b>Подберём лечение за 30 секунд</b>${steps}</div>
+      <div class="q-body q-anim"><h3>${q.t}</h3><div class="q-opts">${q.o.map(([v, a, b]) => `<button data-v="${v}">${a}${b ? `<small>${b}</small>` : ''}</button>`).join('')}</div>
+      ${step ? '<button class="q-back" data-back>← Назад</button>' : ''}</div>`;
+    return;
+  }
+  const s = svcById[ans.svc], d = s && s.doctor && docById[s.doctor];
+  const title = s ? s.title : 'Консультация и осмотр';
+  const price = s ? s.from : '0 ₽ до 12:00';
+  el.innerHTML = `<div class="q-top"><b>Рекомендация</b>${steps}</div>
+    <div class="q-body q-anim"><div class="q-res">
+      <h3 style="margin:0">${title}</h3>
+      ${d ? `<div class="rs"><img src="assets/${d.img}" alt="" width="64" height="80"><div>${d.name}<small>${d.role}</small></div></div>` : `<p style="color:var(--muted);font-size:15px">${s ? s.short : 'Врач осмотрит, сделает диагностику и составит план с расчётом стоимости.'}</p>`}
+      <div class="pr"><span>Стоимость</span><b class="tnum">${price}</b></div>
+      ${ans.urg === 'now' ? `<p class="note urg">Если болит сейчас — позвоните, администратор подберёт ближайшее время: <a href="${C.phoneHref}"><b>${C.phone}</b></a></p>` : ''}
+      ${ans.time === 'morning' ? '<p class="note">Утром консультация бесплатная — осмотр, диагностика и план с расчётом.</p>' : ''}
+      <div class="acts"><button class="btn" data-go>Записаться</button>${ans.urg === 'now' ? `<a class="btn ghost" href="${C.phoneHref}">Позвонить</a>` : ''}</div>
+      <button class="q-back" data-reset style="padding-top:0">↺ Пройти заново</button>
+    </div></div>`;
+}
+$('#quiz').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.v !== undefined) { ans[Q[step].k] = b.dataset.v; step++; }
+  else if (b.hasAttribute('data-back')) step--;
+  else if (b.hasAttribute('data-reset')) step = 0;
+  else if (b.hasAttribute('data-go')) {
+    const s = svcById[ans.svc];
+    openBooking(ans.svc, s && s.doctor || '');
+    const r = document.querySelector(`.bk input[name=time][value=${ans.time}]`); if (r) r.checked = true;
+    return;
+  }
+  quiz();
+  $('#quiz button')?.focus({ preventScroll: true });
+});
+quiz();
+
+// Услуги
+$('#svc').innerHTML = C.services.map((s, i) => {
+  const d = s.doctor && docById[s.doctor];
+  return `<details${i === 0 ? ' open' : ''}><summary><span class="n">${s.n}</span><h3>${s.title}</h3><span class="sh">${s.short}</span><span class="fr tnum">${s.from}</span><span class="pl" aria-hidden="true"></span></summary>
+    <div class="in"><p>${s.lead}</p>
+      <div class="pt">${s.items.map(([n, p]) => `<div><span>${n}</span><b class="tnum">${p}</b></div>`).join('')}</div>
+      <div class="side">${d ? `<div class="dr"><img src="assets/${d.img}" alt="" width="56" height="70" loading="lazy"><div>${d.name}<small>${d.role}</small></div></div>` : '<div><b style="font-weight:500">Не уверены, что нужно?</b><small style="color:var(--muted);display:block;font-size:14px;margin-top:4px">До 12:00 врач осмотрит и составит план бесплатно.</small></div>'}
+        <button class="btn" data-book data-service="${s.id}"${d ? ` data-doctor="${d.id}"` : ''}>Записаться</button></div>
+    </div></details>`;
+}).join('');
+
+// Калькулятор имплантации
+let cnt = 1;
+function calc() {
+  const one = C.implantPack.reduce((a, [, v]) => a + v, 0), t = one * cnt;
+  $('#cnt').value = cnt;
+  $('#calcRows').innerHTML = C.implantPack.map(([n, v]) => `<div class="prow"><span>${n}${cnt > 1 ? ` × ${cnt}` : ''}</span><b class="tnum">${rub(v * cnt)}</b></div>`).join('');
+  $('#total').textContent = rub(t);
+  $('#month').textContent = 'от ' + rub(Math.ceil(t / 12 / 10) * 10) + '/мес';
+  $('#minus').disabled = cnt === 1; $('#plus').disabled = cnt === 6;
+}
+$('#minus').onclick = () => { cnt = Math.max(1, cnt - 1); calc(); };
+$('#plus').onclick = () => { cnt = Math.min(6, cnt + 1); calc(); };
+calc();
+
+// Врачи + фильтр
+const dirs = [['all', 'Все'], ['zubova', 'Дёсны'], ['implant', 'Имплантация'], ['ortho', 'Протезирование'], ['surgery', 'Удаление']];
+const match = { all: () => true, zubova: d => d.id === 'zubova', implant: d => d.tags.includes('Имплантация'), ortho: d => d.role.includes('ортопед'), surgery: d => d.tags.includes('Удаление') };
+$('#docs').innerHTML = C.doctors.map(d => `<article class="doc" data-id="${d.id}"><div class="ph"><img src="assets/${d.img}" alt="${d.name}" width="400" height="500" loading="lazy"></div>
+  <div class="tx"><span class="ex">${d.exp}</span><h3>${d.name}</h3><p>${d.role}</p><p>${d.about}</p><button data-book data-doctor="${d.id}">Записаться</button></div></article>`).join('');
+$('#chips').innerHTML = dirs.map(([k, t], i) => `<button data-f="${k}" aria-pressed="${!i}">${t}</button>`).join('');
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('#chips').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.doc').forEach(el => el.classList.toggle('dim', !match[b.dataset.f](docById[el.dataset.id])));
+});
+
+// Акции
+$('#pgrid').innerHTML = C.promos.map(p => `<article class="pc"><span class="tg">${p.tag}</span><h3>${p.title}</h3><p>${p.note}</p>
+  <div class="pp"><span><b class="tnum">${p.price}</b> ${p.old ? `<s class="tnum">${p.old}</s>` : ''}</span><button data-book${p.service ? ` data-service="${p.service}"` : ''}>Записаться →</button></div></article>`).join('');
+
+// FAQ
+$('#faq').innerHTML = C.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+// Появление блоков
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
