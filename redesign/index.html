@@ -2,388 +2,603 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Стомэксперт, стоматология для взрослых в Хабаровске (вариант A)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Стомэксперт — стоматология для взрослых в Хабаровске · Вариант A</title>
 <meta name="description" content="Стоматология «Стомэксперт» на Волочаевской, 10: лечение, имплантация под ключ за 64 300 ₽, протезирование, пародонтология. Консультация до 12:00 бесплатно.">
-<link rel="icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/a/page.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f2426;--muted:#5b6d6f;--line:#e2eaea;--soft:#f2f7f7;--bg:#fff;
+  --teal:#00a3af;--teal-ink:#007d87;--deep:#0b3a3e;--warm:#ff8a3d;
+  --r:22px;--r-s:14px;--wrap:1240px;
+  --shadow:0 1px 2px rgba(15,36,38,.06),0 8px 24px -12px rgba(15,36,38,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+html.bk-lock{overflow:hidden}
+body{margin:0;font:400 16px/1.55 Onest,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;font-weight:600}
+p{margin:0}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
+:focus-visible{outline:2px solid var(--teal-ink);outline-offset:3px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink)}
+.h2{font-size:clamp(30px,4vw,46px)}
+.sub{color:var(--muted);max-width:60ch;margin-top:12px}
+.sec{padding:clamp(64px,8vw,112px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.more{font-weight:600;color:var(--teal-ink);text-decoration:none;white-space:nowrap}
+.more:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;border:0;font-weight:600;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--teal);color:#fff;box-shadow:0 8px 20px -8px rgba(0,163,175,.7)}
+.btn-main:hover{background:#00929d}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* top + header */
+.top{background:var(--deep);color:#cfe3e4;font-size:13px}
+.top .wrap{display:flex;gap:24px;align-items:center;height:36px}
+.top a{text-decoration:none}.top a:hover{color:#fff}
+.top .sp{margin-left:auto}
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.hdr.scrolled{border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.logo img{height:30px;width:auto}
+.nav{display:flex;gap:4px}
+.nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{background:var(--soft)}
+.hdr .ph{margin-left:auto;text-align:right;text-decoration:none;line-height:1.2}
+.hdr .ph b{display:block;font-weight:600;font-size:17px}
+.hdr .ph small{color:var(--muted);font-size:12px}
+.hdr .btn{height:46px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff}
+
+/* hero */
+.hero{padding-top:20px}
+.hero-box{position:relative;border-radius:32px;overflow:hidden;min-height:640px;display:flex;align-items:flex-end;isolation:isolate}
+.hero-box>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;z-index:-2}
+.hero-box::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,32,34,.55),rgba(8,32,34,.05) 60%),linear-gradient(0deg,rgba(8,32,34,.45),transparent 45%)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:20px;align-items:end;width:100%;padding:28px}
+.glass{background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7);border-radius:26px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
+.hero-main{padding:36px}
+.hero-main .kicker{display:inline-flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#18b26b;box-shadow:0 0 0 4px rgba(24,178,107,.18)}
+.hero h1{font-size:clamp(34px,4.4vw,58px);margin:14px 0 16px}
+.hero h1 span{color:var(--teal-ink)}
+.hero-main p{color:#34494b;max-width:48ch}
+.hero-cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.hero-offer{padding:26px;display:flex;flex-direction:column;gap:10px}
+.hero-offer .tag{align-self:flex-start;background:var(--teal);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.04em}
+.hero-offer .price{display:flex;align-items:baseline;gap:10px;font-size:42px;font-weight:700;letter-spacing:-.03em}
+.hero-offer s{font-size:18px;color:var(--muted);font-weight:500}
+.hero-offer a{font-weight:600;color:var(--teal-ink);text-decoration:none}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:-1px 28px 0;position:relative;z-index:2;transform:translateY(-50%);background:#fff;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.facts>*{padding:18px 22px;text-decoration:none;line-height:1.3}
+.facts>*+*{border-left:1px solid var(--line)}
+.facts b{display:block;font-weight:600;font-size:17px}
+.facts small{color:var(--muted);font-size:13px}
+
+/* intents */
+.intents{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.intent{display:flex;flex-direction:column;gap:22px;justify-content:space-between;text-align:left;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;min-height:150px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.intent:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:var(--shadow)}
+.intent svg{width:30px;height:30px;color:var(--teal-ink)}
+.intent b{font-weight:600;font-size:16px;line-height:1.25}
+.intent small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+
+/* services */
+.svc-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.svc-tab{display:flex;flex-direction:column;justify-content:space-between;gap:28px;text-align:left;padding:16px;border-radius:18px;border:1px solid var(--line);background:#fff;transition:background .2s,color .2s,border-color .2s}
+.svc-tab .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.svc-tab .pill{background:var(--soft);color:var(--teal-ink);padding:3px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
+.svc-tab b{font-weight:600;font-size:17px;line-height:1.2}
+.svc-tab:hover{border-color:#bcd3d4}
+.svc-tab[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.svc-tab[aria-selected=true] .row{color:#9cc0c2}
+.svc-tab[aria-selected=true] .pill{background:rgba(255,255,255,.12);color:#fff}
+.svc-panel{margin-top:14px;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding:36px;border-radius:28px;background:linear-gradient(135deg,#f3f8f8,#eaf4f4);border:1px solid var(--line)}
+.svc-panel h3{font-size:clamp(28px,3.2vw,40px);margin:10px 0 14px}
+.svc-panel .lead{color:#3c5153;max-width:50ch}
+.svc-doc{display:flex;gap:14px;align-items:center;margin-top:26px;padding:12px;background:#fff;border-radius:16px;border:1px solid var(--line);max-width:420px}
+.svc-doc img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.svc-doc small{display:block;color:var(--muted);font-size:13px}
+.svc-doc b{font-weight:600}
+.svc-actions{display:flex;gap:16px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.plist{background:#fff;border-radius:20px;padding:10px 22px;border:1px solid var(--line);align-self:start}
+.plist h4{margin:12px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.prow{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.prow:first-of-type{border-top:0}
+.prow b{white-space:nowrap;font-weight:600}
+.plist .note{font-size:13px;color:var(--muted);padding:12px 0 8px;border-top:1px dashed var(--line)}
+.svc-panel[data-anim]{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* implant */
+.imp{background:var(--deep);color:#e8f2f2;border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;overflow:hidden}
+.imp::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(0,163,175,.45),transparent 70%)}
+.imp .kicker{color:#7fd6dc}
+.imp h2{color:#fff}
+.imp .sub{color:#a9c4c6}
+.imp ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
+.imp li{display:flex;gap:12px;align-items:flex-start}
+.imp li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:rgba(127,214,220,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%237fd6dc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.calc{position:relative;background:#fff;color:var(--ink);border-radius:24px;padding:28px}
+.calc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.step button{width:42px;height:42px;border:0;background:none;font-size:20px;border-radius:50%}
+.step button:hover{background:var(--soft)}
+.step output{min-width:28px;text-align:center;font-weight:600;font-size:18px}
+.calc .prow span{color:var(--muted)}
+.calc-total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px;border-top:2px solid var(--ink);margin-top:4px}
+.calc-total b{font-size:34px;letter-spacing:-.03em}
+.calc-month{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:18px}
+.calc .btn{width:100%}
+.calc .fine{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* doctors */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
+.doc{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.doc:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.doc img{aspect-ratio:4/5;object-fit:cover;width:100%;background:#cde9eb}
+.doc-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.doc-b .exp{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-ink)}
+.doc-b h3{font-size:18px;line-height:1.25}
+.doc-b p{font-size:14px;color:var(--muted)}
+.doc-b .btn{margin-top:auto;height:42px;font-size:14px;align-self:flex-start;margin-top:14px}
+.doc[hidden]{display:none}
+
+/* promos */
+.promos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.promo{border-radius:20px;padding:20px;background:var(--soft);display:flex;flex-direction:column;gap:8px;min-height:230px;border:1px solid transparent;text-align:left}
+.promo:hover{border-color:var(--teal)}
+.promo .tag{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff;color:var(--teal-ink)}
+.promo h3{font-size:18px;margin-top:6px}
+.promo .pr{margin-top:auto;display:flex;gap:8px;align-items:baseline}
+.promo .pr b{font-size:26px;letter-spacing:-.02em}
+.promo .pr s{color:var(--muted);font-size:14px}
+.promo p{font-size:13px;color:var(--muted)}
+.promo:first-child{background:var(--teal);color:#fff}
+.promo:first-child .tag{color:var(--teal-ink)}
+.promo:first-child p,.promo:first-child s{color:#d9f4f6}
+
+/* trust */
+.trust{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.trust-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.trust-list div{padding:18px;border-radius:18px;border:1px solid var(--line)}
+.trust-list b{display:block;font-weight:600;margin-bottom:4px}
+.trust-list small{color:var(--muted);font-size:14px;line-height:1.45;display:block}
+.gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.gal img:first-child{grid-row:span 2}
+
+/* reviews */
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rate{padding:26px;border-radius:22px;border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;gap:6px}
+a.rate:hover{border-color:var(--teal)}
+.rate b{font-size:52px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.rate .stars{color:#f5a524;letter-spacing:2px}
+.rate span{font-weight:600}
+.rate small{color:var(--muted)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:400;color:var(--teal-ink);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 40px 22px 0;color:var(--muted)}
+
+/* contacts */
+.contact{display:grid;grid-template-columns:1fr 1.3fr;border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.contact-info{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:22px}
+.contact dl{margin:0;display:grid;gap:16px}
+.contact dt{font-size:13px;color:var(--muted)}
+.contact dd{margin:2px 0 0;font-weight:600;font-size:18px}
+.contact dd a{text-decoration:none}
+.contact iframe{width:100%;height:100%;min-height:420px;border:0;display:block;background:var(--soft)}
+
+/* footer */
+.foot{background:#0a1f21;color:#a3b7b8;margin-top:clamp(64px,8vw,112px);padding:56px 0 110px;font-size:14px}
+.foot-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
+.foot strong{color:#fff;display:block;margin-bottom:12px;font-weight:600}
+.foot a{text-decoration:none;display:block;padding:3px 0}.foot a:hover{color:#fff}
+.foot .legal{border-top:1px solid #1d3638;margin-top:40px;padding-top:24px;font-size:12px;line-height:1.6;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+/* mobile bar */
+.mbar{display:none}
+
+/* booking dialog */
+.bk{border:0;padding:0;border-radius:28px;width:min(520px,100% - 24px);max-height:calc(100dvh - 24px);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.4)}
+.bk::backdrop{background:rgba(8,28,30,.5);backdrop-filter:blur(4px)}
+.bk[open]{animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.bk-form{padding:28px}
+.bk-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:18px}
+.bk-kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink)}
+.bk h2{font-size:28px;margin-top:4px}
+.bk-x{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-size:22px}
+.bk-body{display:grid;gap:14px}
+.bk-f{display:grid;gap:6px;font-size:14px;font-weight:500;border:0;padding:0;margin:0}
+.bk-f b{color:#d14}
+.bk-f input,.bk-f select{height:50px;border-radius:14px;border:1px solid var(--line);padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.bk-f input:focus,.bk-f select:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,163,175,.15)}
+.bk-f input[aria-invalid=true]{border-color:#d14}
+.bk-time{grid-template-columns:repeat(3,1fr);gap:8px}
+.bk-time legend{margin-bottom:6px}
+.bk-time label{position:relative}
+.bk-time input{position:absolute;opacity:0}
+.bk-time span{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:14px;font-weight:600;cursor:pointer;line-height:1.25}
+.bk-time small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.bk-time input:checked+span{border-color:var(--teal);background:#eef9fa;box-shadow:inset 0 0 0 1px var(--teal)}
+.bk-time input:focus-visible+span{outline:2px solid var(--teal-ink);outline-offset:2px}
+.bk-err{color:#c0112b;font-size:14px;min-height:0}
+.bk-err:empty{display:none}
+.bk-submit{height:54px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:600;font-size:16px}
+.bk-submit:hover{background:#00929d}
+.bk-fine{font-size:12px;color:var(--muted)}
+.bk-done{text-align:center;padding:12px 0;display:grid;gap:12px;justify-items:center}
+.bk-done[hidden],.bk-body[hidden]{display:none}
+.bk-check{width:64px;height:64px;border-radius:50%;background:#e4f7f0;color:#18a065;font-size:30px;display:grid;place-items:center}
+.bk-done h3{font-size:24px}
+.bk-done p{color:var(--muted)}
+.bk-done .bk-submit{width:100%;margin-top:8px}
+.bk-done a.bk-submit{display:grid;place-items:center}
+.bk-done .bk-close{border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .nav{display:none}.burger{display:grid;place-items:center}
+  .intents{grid-template-columns:repeat(3,1fr)}
+  .promos{grid-template-columns:repeat(2,1fr)}
+  .promo:first-child{grid-column:span 2}
+}
+@media (max-width:860px){
+  .top{display:none}
+  .hdr .wrap{height:64px;gap:12px}
+  .hdr .ph,.hdr .btn{display:none}
+  .burger{margin-left:auto}
+  .hero{padding-top:8px}
+  .hero-box{min-height:auto;border-radius:24px}
+  .hero-box>img{position:relative;height:280px;z-index:0}
+  .hero-box{flex-direction:column;align-items:stretch;background:var(--soft)}
+  .hero-box::after{display:none}
+  .hero-in{grid-template-columns:1fr;padding:12px;margin-top:-60px}
+  .hero-main{padding:24px}
+  .facts{grid-template-columns:1fr 1fr;transform:none;margin:12px 0 0}
+  .facts>*:nth-child(3){border-left:0}
+  .facts>*:nth-child(n+3){border-top:1px solid var(--line)}
+  .intents{grid-template-columns:repeat(2,1fr)}
+  .svc-panel,.imp,.trust,.faq,.contact{grid-template-columns:1fr}
+  .svc-panel{padding:22px}
+  .rates{grid-template-columns:1fr}
+  .gal{grid-template-rows:160px 160px}
+  .foot-g{grid-template-columns:1fr 1fr}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;padding:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);border:1px solid var(--line)}
+  .mbar a,.mbar button{height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px;text-decoration:none;border:0;background:var(--soft)}
+  .mbar button{background:var(--teal);color:#fff}
+}
+@media (max-width:520px){
+  .promos{grid-template-columns:1fr}.promo:first-child{grid-column:auto}
+  .trust-list{grid-template-columns:1fr}
+  .bk-time{grid-template-columns:1fr}
+  .foot-g{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* mobile menu */
+.mm{position:fixed;inset:0;z-index:60;background:#fff;padding:20px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.mm[hidden]{display:none}
+.mm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mm a.l{font-size:24px;font-weight:600;padding:10px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.mm .btn{margin-top:16px}
+</style>
 </head>
 <body>
-<header class="top">
-  <div class="container top-in">
-    <a class="brand" href="#main"><img src="assets/logo.png" alt="Стомэксперт" width="168" height="40"></a>
-    <nav class="links" aria-label="Разделы">
-      <a href="#services">Цены</a><a href="#doctors">Врачи</a><a href="#promos">Акции</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
-    </nav>
-    <a class="phone" href="tel:+74212680898">+7 (4212) 68-08-98</a>
-    <a class="btn btn-primary btn-s" href="tel:+74212680898" data-book>Записаться</a>
-  </div>
-</header>
+<a class="skip" href="#main">К содержанию</a>
+
+<div class="top"><div class="wrap">
+  <span>Хабаровск, Волочаевская, 10</span>
+  <span>Пн–Сб 9:00–20:00</span>
+  <span>Только взрослые пациенты, 18+</span>
+  <a class="sp" id="maxTop" href="#" target="_blank" rel="noopener">Написать в Max</a>
+  <a href="#reviews">★ 4.9 на ПроДокторов</a>
+</div></div>
+
+<header class="hdr" id="hdr"><div class="wrap">
+  <a class="logo" href="#" aria-label="Стомэксперт — на главную"><img src="assets/logo.png" alt="Стомэксперт" width="200" height="30"></a>
+  <nav class="nav" aria-label="Основное меню">
+    <a href="#services">Услуги и цены</a><a href="#implant">Имплантация</a><a href="#doctors">Врачи</a><a href="#promos">Акции</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+  </nav>
+  <a class="ph" href="tel:+74212680898"><b class="tnum">+7 (4212) 68-08-98</b><small>поможем записаться к врачу</small></a>
+  <button class="btn btn-main" data-book>Записаться</button>
+  <button class="burger" aria-label="Открыть меню" aria-controls="mm" aria-expanded="false" id="burger"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg></button>
+</div></header>
+
+<nav class="mm" id="mm" hidden aria-label="Мобильное меню">
+  <div class="mm-top"><img src="assets/logo.png" alt="Стомэксперт" height="26" style="height:26px;width:auto"><button class="bk-x" id="mmClose" aria-label="Закрыть меню">×</button></div>
+  <a class="l" href="#services">Услуги и цены</a><a class="l" href="#implant">Имплантация под ключ</a><a class="l" href="#doctors">Врачи</a><a class="l" href="#promos">Акции</a><a class="l" href="#reviews">Отзывы</a><a class="l" href="#faq">Вопросы</a><a class="l" href="#contacts">Контакты</a>
+  <a class="btn btn-ghost" href="tel:+74212680898">+7 (4212) 68-08-98</a>
+  <button class="btn btn-main" data-book>Записаться на приём</button>
+</nav>
+
 <main id="main">
-<section class="hero" aria-labelledby="hero-h">
-  <div class="light" aria-hidden="true"></div>
-  <div class="container hero-in">
-    <div class="hero-copy">
-      <h1 id="hero-h">Утром консультация стоматолога бесплатна</h1>
-      <p class="lead">До 12:00 врач проведёт осмотр и диагностику и составит план лечения с ценой.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="tel:+74212680898" data-book>Записаться на утро</a>
-        <a class="btn btn-clear" href="tel:+74212680898">Позвонить</a>
+<section class="hero wrap" aria-label="О клинике">
+  <div class="hero-box">
+    <img src="assets/cabinet-orange.webp" alt="Лечебный кабинет клиники Стомэксперт" fetchpriority="high">
+    <div class="hero-in">
+      <div class="glass hero-main">
+        <p class="kicker"><i class="dot" aria-hidden="true"></i><span id="openNow">Хабаровск · Волочаевская, 10</span></p>
+        <h1>Стоматология для взрослых <span>с ценами под ключ</span></h1>
+        <p>Лечим зубы и дёсны, ставим импланты и коронки. На первом приёме врач покажет варианты лечения и рассчитает стоимость — без доплат на кресле.</p>
+        <div class="hero-cta">
+          <button class="btn btn-main" data-book>Записаться на консультацию</button>
+          <a class="btn btn-ghost" href="#services">Смотреть цены</a>
+        </div>
       </div>
-    </div>
-    <div class="tray">
-      <div class="label" aria-label="Условия утренней консультации">
-        <p class="label-name">Консультация стоматолога</p>
-        <dl class="label-rows">
-          <div><dt>Когда</dt><dd>с 9:00 до 12:00, кроме воскресенья</dd></div>
-          <div><dt>Цена</dt><dd><b>0 ₽</b> <s>1 000 ₽</s></dd></div>
-          <div><dt>Где</dt><dd>ул. Волочаевская, 10</dd></div>
-        </dl>
-        <p class="label-stub">После 12:00 консультация стоит 1 000 ₽</p>
-        <p class="stamp" aria-hidden="true">до 12:00</p>
-      </div>
-      <p class="keys-h" id="keys-h">С чем прийти</p>
-      <div class="keys" role="group" aria-labelledby="keys-h">
-        <a class="key" href="tel:+74212680898" data-book data-service="therapy">Лечение зубов</a>
-        <a class="key" href="tel:+74212680898" data-book data-service="implant">Имплантация</a>
-        <a class="key" href="tel:+74212680898" data-book data-service="prosthetics">Протезирование</a>
-        <a class="key" href="tel:+74212680898" data-book data-service="perio">Лечение дёсен</a>
-        <a class="key" href="tel:+74212680898" data-book data-service="surgery">Удаление зубов</a>
-        <a class="key" href="tel:+74212680898" data-book data-service="hygiene">Гигиена</a>
-        <a class="key" href="tel:+74212680898" data-book data-service="whitening">Отбеливание</a>
+      <div class="glass hero-offer">
+        <span class="tag">До 12:00</span>
+        <p><b>Консультация стоматолога</b></p>
+        <div class="price tnum">0 ₽ <s>1 000 ₽</s></div>
+        <p style="color:var(--muted);font-size:14px">Осмотр, диагностика и план лечения с расчётом стоимости</p>
+        <a href="#" data-book>Записаться на утро →</a>
       </div>
     </div>
   </div>
-</section>
-<section class="sec" id="services" aria-labelledby="svc-h">
-  <div class="container">
-    <div class="sec-head">
-      <h2 id="svc-h">Цены на лечение</h2>
-      <p>Цены под ключ: анестезия и материалы уже в стоимости. Откройте направление, чтобы увидеть прайс.</p>
-    </div>
-    <div class="bands">
-      <details class="band" style="--tint: var(--p-mon)">
-        <summary>
-          <span class="band-n">01</span>
-          <h3>Лечение зубов</h3>
-          <span class="band-s">Кариес, пульпит, лечение каналов. Анестезия включена в цену.</span>
-          <span class="band-p">от 6 780 ₽</span>
-          <span class="band-x" aria-hidden="true"></span>
-        </summary>
-        <div class="band-body">
-          <p>Лечим кариес любой глубины и каналы. В цене уже анестезия и материалы, без доплат на кресле.</p>
-          <table class="price"><caption class="visually-hidden">Лечение зубов, цены</caption><tbody>
-            <tr><th scope="row">Поверхностный кариес</th><td class="num">6 780 ₽</td></tr>
-            <tr><th scope="row">Средний кариес</th><td class="num">8 280 ₽</td></tr>
-            <tr><th scope="row">Глубокий кариес</th><td class="num">8 950 ₽</td></tr>
-            <tr><th scope="row">Лечение каналов (пульпит, периодонтит)</th><td class="num">от 15 760 до 33 780 ₽</td></tr>
-          </tbody></table>
-          <div class="band-foot">
-            <a class="btn btn-clear btn-s" href="tel:+74212680898" data-book data-service="therapy">Записаться: лечение зубов</a>
-            
-          </div>
-        </div>
-      </details>
-      <details class="band" style="--tint: var(--p-tue)">
-        <summary>
-          <span class="band-n">02</span>
-          <h3>Имплантация</h3>
-          <span class="band-s">Имплант, формирователь и циркониевая коронка по одной цене.</span>
-          <span class="band-p">64 300 ₽ под ключ</span>
-          <span class="band-x" aria-hidden="true"></span>
-        </summary>
-        <div class="band-body">
-          <p>Восстанавливаем один зуб или целый ряд. Пакет «под ключ» включает имплант, формирователь десны и циркониевую коронку.</p>
-          <table class="price"><caption class="visually-hidden">Имплантация, цены</caption><tbody>
-            <tr><th scope="row">Установка импланта</th><td class="num">24 900 ₽</td></tr>
-            <tr><th scope="row">Формирователь десны</th><td class="num">4 500 ₽</td></tr>
-            <tr><th scope="row">Циркониевая коронка на имплант</th><td class="num">34 900 ₽</td></tr>
-            <tr><th scope="row">Синус-лифтинг закрытый</th><td class="num">15 380 ₽</td></tr>
-            <tr><th scope="row">Синус-лифтинг открытый</th><td class="num">38 380 ₽</td></tr>
-          </tbody></table>
-          <div class="band-foot">
-            <a class="btn btn-clear btn-s" href="tel:+74212680898" data-book data-service="implant" data-doctor="pavlenko">Записаться: имплантация</a>
-            <span class="muted">Ведёт Павленко Александр, стоматолог-имплантолог</span>
-          </div>
-        </div>
-      </details>
-      <details class="band" style="--tint: var(--p-wed)">
-        <summary>
-          <span class="band-n">03</span>
-          <h3>Протезирование</h3>
-          <span class="band-s">Циркониевые и E-max коронки, виниры, съёмные протезы.</span>
-          <span class="band-p">от 24 800 ₽</span>
-          <span class="band-x" aria-hidden="true"></span>
-        </summary>
-        <div class="band-body">
-          <p>Коронки, виниры и протезы под ключ: подбор материала, примерки и фиксация включены в стоимость.</p>
-          <table class="price"><caption class="visually-hidden">Протезирование, цены</caption><tbody>
-            <tr><th scope="row">Циркониевая коронка</th><td class="num">24 900 ₽</td></tr>
-            <tr><th scope="row">Керамическая коронка E-max</th><td class="num">29 800 ₽</td></tr>
-            <tr><th scope="row">Винир E-max</th><td class="num">29 900 ₽</td></tr>
-            <tr><th scope="row">Частично съёмный протез</th><td class="num">24 800 ₽</td></tr>
-            <tr><th scope="row">Полный съёмный протез</th><td class="num">29 900 ₽</td></tr>
-            <tr><th scope="row">Бюгельный протез</th><td class="num">49 800 ₽</td></tr>
-          </tbody></table>
-          <div class="band-foot">
-            <a class="btn btn-clear btn-s" href="tel:+74212680898" data-book data-service="prosthetics" data-doctor="opryshko">Записаться: протезирование</a>
-            <span class="muted">Ведёт Опрышко Евгений, стоматолог-ортопед</span>
-          </div>
-        </div>
-      </details>
-      <details class="band" style="--tint: var(--p-thu)">
-        <summary>
-          <span class="band-n">04</span>
-          <h3>Лечение дёсен</h3>
-          <span class="band-s">Пародонтология: аппарат «Вектор», шинирование, рецессии.</span>
-          <span class="band-p">от 11 600 ₽</span>
-          <span class="band-x" aria-hidden="true"></span>
-        </summary>
-        <div class="band-body">
-          <p>Специализированная пародонтология: КТ-диагностика, аппарат «Вектор», шинирование и закрытие рецессий.</p>
-          <table class="price"><caption class="visually-hidden">Лечение дёсен, цены</caption><tbody>
-            <tr><th scope="row">Шинирование</th><td class="num">от 11 600 до 27 900 ₽</td></tr>
-            <tr><th scope="row">Закрытие рецессии</th><td class="num">от 36 780 до 56 800 ₽</td></tr>
-            <tr><th scope="row">Фотодинамика</th><td class="num">5 300 ₽</td></tr>
-            <tr><th scope="row">Вектор, 1 зуб</th><td class="num">400 ₽</td></tr>
-            <tr><th scope="row">Ревидент 0,5 мл</th><td class="num">12 500 ₽</td></tr>
-          </tbody></table>
-          <div class="band-foot">
-            <a class="btn btn-clear btn-s" href="tel:+74212680898" data-book data-service="perio" data-doctor="zubova">Записаться: лечение дёсен</a>
-            <span class="muted">Ведёт Зубова Татьяна, стоматолог-пародонтолог</span>
-          </div>
-        </div>
-      </details>
-      <details class="band" style="--tint: var(--p-fri)">
-        <summary>
-          <span class="band-n">05</span>
-          <h3>Удаление зубов</h3>
-          <span class="band-s">Бережное удаление, в том числе зубов мудрости.</span>
-          <span class="band-p">от 780 ₽</span>
-          <span class="band-x" aria-hidden="true"></span>
-        </summary>
-        <div class="band-body">
-          <p>Удаляем зубы любой сложности, включая ретинированные и зубы мудрости. Одна доза анестезии включена.</p>
-          <table class="price"><caption class="visually-hidden">Удаление зубов, цены</caption><tbody>
-            <tr><th scope="row">Удаление простого зуба</th><td class="num">5 900 ₽</td></tr>
-            <tr><th scope="row">Удаление сложного зуба</th><td class="num">8 500 ₽</td></tr>
-            <tr><th scope="row">Удаление зуба мудрости</th><td class="num">10 500 ₽</td></tr>
-            <tr><th scope="row">Удаление ретинированного зуба</th><td class="num">14 300 ₽</td></tr>
-            <tr><th scope="row">Иссечение капюшона</th><td class="num">2 530 ₽</td></tr>
-          </tbody></table>
-          <div class="band-foot">
-            <a class="btn btn-clear btn-s" href="tel:+74212680898" data-book data-service="surgery" data-doctor="ibodulloev">Записаться: удаление зубов</a>
-            <span class="muted">Ведёт Ибодуллоев Комёб, стоматолог-хирург</span>
-          </div>
-        </div>
-      </details>
-      <details class="band" style="--tint: var(--p-sat)">
-        <summary>
-          <span class="band-n">06</span>
-          <h3>Гигиена</h3>
-          <span class="band-s">Ультразвук и Air Flow. По субботам 4 900 ₽.</span>
-          <span class="band-p">от 4 900 ₽</span>
-          <span class="band-x" aria-hidden="true"></span>
-        </summary>
-        <div class="band-body">
-          <p>Профессиональная чистка: ультразвук и Air Flow за один визит. По субботам действует цена 4 900 ₽.</p>
-          <table class="price"><caption class="visually-hidden">Гигиена, цены</caption><tbody>
-            <tr><th scope="row">Гигиеническая чистка (ультразвук + Air Flow)</th><td class="num">5 800 ₽</td></tr>
-            <tr><th scope="row">Профгигиена по субботам</th><td class="num">4 900 ₽</td></tr>
-          </tbody></table>
-          <div class="band-foot">
-            <a class="btn btn-clear btn-s" href="tel:+74212680898" data-book data-service="hygiene">Записаться: гигиена</a>
-            
-          </div>
-        </div>
-      </details>
-      <details class="band" style="--tint: var(--p-sun)">
-        <summary>
-          <span class="band-n">07</span>
-          <h3>Отбеливание</h3>
-          <span class="band-s">Amazing White за один визит.</span>
-          <span class="band-p">от 9 900 ₽</span>
-          <span class="band-x" aria-hidden="true"></span>
-        </summary>
-        <div class="band-body">
-          <p>Отбеливание Amazing White за один визит. Сейчас по акции 9 900 ₽ вместо 14 500 ₽.</p>
-          <table class="price"><caption class="visually-hidden">Отбеливание, цены</caption><tbody>
-            <tr><th scope="row">Отбеливание Amazing White (акция)</th><td class="num">9 900 ₽</td></tr>
-            <tr><th scope="row">Отбеливание Amazing White</th><td class="num">17 400 ₽</td></tr>
-          </tbody></table>
-          <div class="band-foot">
-            <a class="btn btn-clear btn-s" href="tel:+74212680898" data-book data-service="whitening">Записаться: отбеливание</a>
-            
-          </div>
-        </div>
-      </details>
-    </div>
-    <p class="after"><a href="https://stomatologiya-habarovsk.ru/skolko_stoit_lechenie_zubov_v_habarovske_aktualnye_ceny_v_klinike_stomekspert/" target="_blank" rel="noopener">Полный прайс клиники</a></p>
+  <div class="facts">
+    <a href="#implant"><b class="tnum">64 300 ₽</b><small>имплантация под ключ</small></a>
+    <a href="#faq"><b>Рассрочка 0%</b><small>Долями, Т-Банк, маткапитал</small></a>
+    <a href="#reviews"><b>4.9 ★</b><small>ПроДокторов, 150+ отзывов</small></a>
+    <a href="#contacts"><b>Пн–Сб 9–20</b><small>Волочаевская, 10</small></a>
   </div>
 </section>
-<section class="ink" id="implant" aria-labelledby="imp-h">
-  <div class="container ink-in">
+
+<section class="sec wrap" style="padding-top:24px" aria-labelledby="intent-h">
+  <div class="sec-head">
+    <div><p class="kicker">С чего начать</p><h2 class="h2" id="intent-h">С чем вы пришли?</h2><p class="sub">Выберите ситуацию — покажем подходящее лечение, цены и врача.</p></div>
+  </div>
+  <div class="intents" id="intents"></div>
+</section>
+
+<section class="sec wrap" id="services" style="padding-top:0" aria-labelledby="svc-h">
+  <div class="sec-head">
+    <div><p class="kicker">Основные направления</p><h2 class="h2" id="svc-h">Услуги и цены</h2><p class="sub">Цены фиксированные и включают анестезию и материалы. Прайс 2026 года.</p></div>
+    <a class="more" href="https://stomatologiya-habarovsk.ru/skolko_stoit_lechenie_zubov_v_habarovske_aktualnye_ceny_v_klinike_stomekspert/" target="_blank" rel="noopener">Весь прайс →</a>
+  </div>
+  <div class="svc-tabs" role="tablist" aria-label="Направления" id="svcTabs"></div>
+  <div class="svc-panel" role="tabpanel" id="svcPanel" tabindex="0"></div>
+</section>
+
+<section class="wrap" id="implant" aria-labelledby="imp-h">
+  <div class="imp rv">
+    <div style="position:relative">
+      <p class="kicker">Акция до 31.12.2026</p>
+      <h2 class="h2" id="imp-h" style="margin-top:12px">Имплантация зуба под ключ за 64 300 ₽</h2>
+      <p class="sub">Одна понятная цена на восстановление зуба: имплант, формирователь десны и циркониевая коронка. Необходимость диагностики и дополнительных процедур врач укажет в индивидуальном плане.</p>
+      <ul>
+        <li>Импланты ведущих производителей: Nobel, Straumann, Osstem и другие</li>
+        <li>Можно оплатить частями — рассрочка на 3, 6 или 12 месяцев</li>
+        <li>Принимаем оплату материнским капиталом</li>
+      </ul>
+    </div>
+    <div class="calc" aria-labelledby="calc-h">
+      <div class="calc-top"><b id="calc-h">Сколько зубов восстановить?</b>
+        <div class="step"><button type="button" id="minus" aria-label="Меньше">−</button><output id="cnt" aria-live="polite">1</output><button type="button" id="plus" aria-label="Больше">+</button></div>
+      </div>
+      <div id="calcRows" style="margin-top:12px"></div>
+      <div class="calc-total"><span>Итого</span><b class="tnum" id="total">64 300 ₽</b></div>
+      <div class="calc-month"><span>В рассрочку на 12 месяцев</span><span class="tnum" id="month"></span></div>
+      <button class="btn btn-main" data-book data-service="implant" data-doctor="pavlenko">Записаться к имплантологу</button>
+      <p class="fine">Расчёт предварительный. Окончательный план и стоимость — после консультации и КТ.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="doctors" aria-labelledby="doc-h">
+  <div class="sec-head">
+    <div><p class="kicker">Команда клиники</p><h2 class="h2" id="doc-h">Наши врачи</h2><p class="sub">Стоматологи с высшим медицинским образованием и стажем от 10 лет.</p></div>
+    <div class="chips" id="docFilter" role="group" aria-label="Фильтр по специализации"></div>
+  </div>
+  <div class="docs" id="docs"></div>
+</section>
+
+<section class="wrap" id="promos" aria-labelledby="pr-h">
+  <div class="sec-head">
+    <div><p class="kicker">Предложения клиники</p><h2 class="h2" id="pr-h">Акции</h2></div>
+  </div>
+  <div class="promos" id="promoList"></div>
+</section>
+
+<section class="sec wrap" aria-labelledby="tr-h">
+  <div class="trust">
     <div>
-      <h2 id="imp-h">Имплант под ключ за 64 300 ₽</h2>
-      <p class="mint">Имплант, формирователь десны и циркониевая коронка по одной цене.</p>
-      <a class="btn btn-clear" href="tel:+74212680898" data-book data-service="implant" data-doctor="pavlenko">Записаться к имплантологу</a>
+      <p class="kicker">Почему нам доверяют</p>
+      <h2 class="h2" id="tr-h" style="margin-top:12px">Честная цена и понятный план</h2>
+      <div class="trust-list">
+        <div><b>Цены под ключ</b><small>Анестезия и материалы уже в стоимости. Без скрытых доплат.</small></div>
+        <div><b>План до начала лечения</b><small>На консультации врач покажет варианты и рассчитает стоимость.</small></div>
+        <div><b>КТ-диагностика</b><small>Точная оценка кости перед имплантацией и лечением дёсен.</small></div>
+        <div><b>Лицензия Минздрава</b><small>№ Л041-01189-27/02061832 от 02.04.2025</small></div>
+      </div>
     </div>
-    <div class="label label-ink">
-      <p class="label-name">Состав пакета</p>
-      <table class="price"><tbody>
-        <tr><th scope="row">Установка импланта</th><td class="num">24 900 ₽</td></tr>
-        <tr><th scope="row">Формирователь десны</th><td class="num">4 500 ₽</td></tr>
-        <tr><th scope="row">Циркониевая коронка на имплант</th><td class="num">34 900 ₽</td></tr>
-        <tr class="sum"><th scope="row">Итого</th><td class="num">64 300 ₽</td></tr>
-      </tbody></table>
-      <p class="label-stub">Акция действует до 31.12.2026</p>
-    </div>
-  </div>
-</section>
-<section class="sec" id="doctors" aria-labelledby="doc-h">
-  <div class="container">
-    <div class="sec-head">
-      <h2 id="doc-h">Врачи клиники</h2>
-      <p>Можно записаться сразу к своему врачу.</p>
-    </div>
-    <ul class="docs" role="list">
-      <li class="doc">
-        <img src="assets/doc-zubova.webp" alt="Зубова Татьяна Ивановна" width="400" height="500" loading="lazy">
-        <h3>Зубова Татьяна Ивановна</h3>
-        <p class="muted">Главный врач, стоматолог-пародонтолог</p>
-        <p class="mono">Стаж 15+ лет</p>
-        <a class="link" href="tel:+74212680898" data-book data-doctor="zubova">Записаться к врачу</a>
-      </li>
-      <li class="doc">
-        <img src="assets/doc-pavlenko.webp" alt="Павленко Александр Александрович" width="400" height="500" loading="lazy">
-        <h3>Павленко Александр Александрович</h3>
-        <p class="muted">Стоматолог-имплантолог</p>
-        <p class="mono">Стаж 10+ лет</p>
-        <a class="link" href="tel:+74212680898" data-book data-doctor="pavlenko">Записаться к врачу</a>
-      </li>
-      <li class="doc">
-        <img src="assets/doc-opryshko.webp" alt="Опрышко Евгений Владимирович" width="400" height="500" loading="lazy">
-        <h3>Опрышко Евгений Владимирович</h3>
-        <p class="muted">Стоматолог-ортопед</p>
-        <p class="mono">Стаж 10+ лет</p>
-        <a class="link" href="tel:+74212680898" data-book data-doctor="opryshko">Записаться к врачу</a>
-      </li>
-      <li class="doc">
-        <img src="assets/doc-ibodulloev.webp" alt="Ибодуллоев Комёб Хуршедович" width="400" height="500" loading="lazy">
-        <h3>Ибодуллоев Комёб Хуршедович</h3>
-        <p class="muted">Стоматолог-хирург</p>
-        <p class="mono">Стаж 10+ лет</p>
-        <a class="link" href="tel:+74212680898" data-book data-doctor="ibodulloev">Записаться к врачу</a>
-      </li>
-      <li class="doc">
-        <img src="assets/doc-malashina.webp" alt="Малашина Диана Владиславовна" width="400" height="500" loading="lazy">
-        <h3>Малашина Диана Владиславовна</h3>
-        <p class="muted">Стоматолог-ортопед</p>
-        <p class="mono">Стаж 10+ лет</p>
-        <a class="link" href="tel:+74212680898" data-book data-doctor="malashina">Записаться к врачу</a>
-      </li>
-    </ul>
-  </div>
-</section>
-<section class="sec sec-tint" id="promos" aria-labelledby="pr-h">
-  <div class="container">
-    <div class="sec-head">
-      <h2 id="pr-h">Акции</h2>
-      <p>Скидка пенсионерам суммируется с рассрочкой.</p>
-    </div>
-    <ul class="labels" role="list">
-      <li class="label">
-        <p class="label-name">Консультация стоматолога</p>
-        <p class="label-price"><b>0 ₽</b> <s>1 000 ₽</s></p>
-        <p class="label-note">До 12:00: осмотр, диагностика и план лечения с расчётом</p>
-        <p class="label-stub"><a class="link" href="tel:+74212680898" data-book data-service="therapy">Записаться</a></p>
-      </li>
-      <li class="label">
-        <p class="label-name">Профгигиена</p>
-        <p class="label-price"><b>4 900 ₽</b> <s>5 800 ₽</s></p>
-        <p class="label-note">Ультразвук + Air Flow, только по субботам</p>
-        <p class="label-stub"><a class="link" href="tel:+74212680898" data-book data-service="hygiene">Записаться</a></p>
-      </li>
-      <li class="label">
-        <p class="label-name">Отбеливание Amazing White</p>
-        <p class="label-price"><b>9 900 ₽</b> <s>14 500 ₽</s></p>
-        <p class="label-note">Белые зубы за один визит</p>
-        <p class="label-stub"><a class="link" href="tel:+74212680898" data-book data-service="whitening">Записаться</a></p>
-      </li>
-      <li class="label">
-        <p class="label-name">Удаление зубов</p>
-        <p class="label-price"><b>8 500 ₽</b> <s>10 500 ₽</s></p>
-        <p class="label-note">Зуб мудрости. Скидка на все виды удаления</p>
-        <p class="label-stub"><a class="link" href="tel:+74212680898" data-book data-service="surgery">Записаться</a></p>
-      </li>
-      <li class="label">
-        <p class="label-name">Пенсионерам</p>
-        <p class="label-price"><b>−10%</b></p>
-        <p class="label-note">На все услуги по пенсионному. Суммируется с рассрочкой</p>
-        <p class="label-stub"><a class="link" href="tel:+74212680898" data-book>Записаться</a></p>
-      </li>
-    </ul>
-  </div>
-</section>
-<section class="sec" id="reviews" aria-labelledby="rev-h">
-  <div class="container rev">
-    <figure class="room">
-      <img src="assets/reception.webp" alt="Ресепшен клиники Стомэксперт" width="960" height="1280" loading="lazy">
-      <figcaption>Ресепшен на Волочаевской, 10</figcaption>
-    </figure>
-    <div class="rev-side">
-      <h2 id="rev-h">Отзывы пациентов</h2>
-      <p class="rating"><a href="https://prodoctorov.ru/habarovsk/lpu/107388-stomatologiya-stomekspert/#otzivi" target="_blank" rel="noopener"><b class="num">4.9</b> на ПроДокторов, 150+ отзывов</a></p>
-      <iframe class="widget" src="https://yandex.ru/maps-reviews-widget/235943403101?comments" title="Отзывы о клинике на Яндекс Картах" loading="lazy"></iframe>
-      <p class="after"><a href="https://prodoctorov.ru/new/rate/lpu/107388/" target="_blank" rel="noopener">Оставить отзыв</a></p>
+    <div class="gal">
+      <img src="assets/treatment.webp" alt="Врач клиники проводит лечение" loading="lazy">
+      <img src="assets/reception.webp" alt="Ресепшен клиники" loading="lazy" style="object-position:50% 70%">
+      <img src="assets/facade.webp" alt="Вход в клинику на Волочаевской, 10" loading="lazy">
     </div>
   </div>
 </section>
-<section class="sec" id="faq" aria-labelledby="faq-h">
-  <div class="container faq">
-    <h2 id="faq-h">Вопросы перед первым приёмом</h2>
-    <div class="qs">
-      <details class="q"><summary>Сколько стоит первая консультация?</summary><p>До 12:00 бесплатно: осмотр, диагностика и план лечения с расчётом стоимости. После 12:00 стоит 1 000 ₽.</p></details>
-      <details class="q"><summary>Цена в прайсе окончательная?</summary><p>Да, цены «под ключ»: в них входят анестезия, материалы и все этапы, указанные в услуге. Точный объём лечения врач определит после осмотра и зафиксирует в плане.</p></details>
-      <details class="q"><summary>Можно лечиться в рассрочку?</summary><p>Да: «Долями» и рассрочка через Т-Банк на 3, 6 или 12 месяцев. Одобрение примерно за 2 минуты. Также принимаем материнский капитал.</p></details>
-      <details class="q"><summary>Принимаете детей?</summary><p>Нет, клиника принимает только взрослых пациентов от 18 лет.</p></details>
-      <details class="q"><summary>Что взять на первый приём?</summary><p>Паспорт и снимки зубов, если они есть. Если снимков нет, сделаем диагностику на месте.</p></details>
-    </div>
+
+<section class="wrap" id="reviews" aria-labelledby="rv-h">
+  <div class="sec-head">
+    <div><p class="kicker">Независимые площадки</p><h2 class="h2" id="rv-h">Отзывы пациентов</h2><p class="sub">Читайте отзывы там, где их нельзя отредактировать.</p></div>
+    <a class="more" href="https://prodoctorov.ru/new/rate/lpu/107388/" target="_blank" rel="noopener">Оставить отзыв →</a>
+  </div>
+  <div class="rates" id="rates"></div>
+</section>
+
+<section class="sec wrap" id="faq" aria-labelledby="faq-h">
+  <div class="faq">
+    <div><p class="kicker">Вопросы</p><h2 class="h2" id="faq-h" style="margin-top:12px">Частые вопросы перед первым визитом</h2><p class="sub">Не нашли ответ? Позвоните — администратор подскажет и запишет к нужному врачу.</p><a class="btn btn-ghost" style="margin-top:24px" href="tel:+74212680898">+7 (4212) 68-08-98</a></div>
+    <div id="faqList"></div>
   </div>
 </section>
-<section class="sec sec-tint" id="contacts" aria-labelledby="ct-h">
-  <div class="container ct">
-    <div class="ct-side">
-      <h2 id="ct-h">Волочаевская, 10</h2>
-      <dl class="label-rows ct-rows">
-        <div><dt>Часы</dt><dd>с понедельника по субботу с 9:00 до 20:00, воскресенье выходной</dd></div>
-        <div><dt>Телефон</dt><dd><a href="tel:+74212680898">+7 (4212) 68-08-98</a></dd></div>
-        <div><dt>Max</dt><dd><a href="https://max.ru/u/f9LHodD0cOJQIaAeJLzGZn3WNg1yB6DM3z_NUYtXy8ZZ6Onxty7V4PCN0Yo" target="_blank" rel="noopener">+7 909 802-08-98</a></dd></div>
-        <div><dt>Почта</dt><dd><a href="mailto:stomekspert@mail.ru">stomekspert@mail.ru</a></dd></div>
+
+<section class="wrap" id="contacts" aria-labelledby="ct-h">
+  <div class="contact">
+    <div class="contact-info">
+      <div><p class="kicker">Контакты</p><h2 class="h2" id="ct-h" style="margin-top:12px">Как нас найти</h2></div>
+      <dl>
+        <div><dt>Адрес</dt><dd>Хабаровск, ул. Волочаевская, 10</dd></div>
+        <div><dt>Телефон</dt><dd><a class="tnum" href="tel:+74212680898">+7 (4212) 68-08-98</a></dd></div>
+        <div><dt>Написать</dt><dd><a class="maxLink" href="#" target="_blank" rel="noopener">Max · +7 909 802-08-98</a></dd></div>
+        <div><dt>Режим работы</dt><dd>Пн–Сб 9:00–20:00, Вс — выходной</dd></div>
       </dl>
-      <a class="btn btn-primary" href="tel:+74212680898" data-book>Записаться на приём</a>
-      <p class="muted"><a href="https://yandex.ru/maps/org/stomekspert/235943403101/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-main" data-book>Записаться</button><a class="btn btn-ghost" href="https://yandex.ru/maps/org/stomekspert/235943403101/" target="_blank" rel="noopener">Маршрут ↗</a></div>
     </div>
-    <iframe class="map" src="https://yandex.ru/map-widget/v1/?oid=235943403101&z=16" title="Клиника на карте" loading="lazy"></iframe>
+    <iframe title="Стомэксперт на Яндекс Картах" loading="lazy" src="https://yandex.ru/map-widget/v1/?oid=235943403101&z=16"></iframe>
   </div>
 </section>
 </main>
+
 <footer class="foot">
-  <div class="container foot-in">
-    <img src="assets/logo.png" alt="Стомэксперт" width="168" height="40" loading="lazy">
-    <nav class="foot-links" aria-label="Ссылки">
-      <a href="#services">Цены</a><a href="#doctors">Врачи</a><a href="#promos">Акции</a><a href="#faq">Вопросы</a><a href="https://vk.com/stomekspert27" target="_blank" rel="noopener">ВКонтакте</a>
-    </nav>
-    <div class="foot-legal"><p class="legal">ООО «СТОМЭКСПЕРТ»<br>ИНН 2700035549<br>ОГРН 1242700012268<br>Лицензия № Л041-01189-27/02061832 от 02.04.2025, выдана Министерством здравоохранения Хабаровского края</p>
-<p class="legal">Имеются противопоказания, необходима консультация специалиста.<br>Информация на сайте не является публичной офертой. Приём пациентов от 18 лет.</p></div>
+  <div class="wrap">
+    <div class="foot-g">
+      <div><img src="assets/logo-white.png" alt="Стомэксперт" style="height:26px;width:auto;margin-bottom:16px"><p>Стоматология для взрослых в Хабаровске. Лечение, имплантация, протезирование, пародонтология.</p></div>
+      <div><strong>Услуги</strong><a href="#services">Лечение зубов</a><a href="#implant">Имплантация</a><a href="#services">Протезирование</a><a href="#services">Лечение дёсен</a></div>
+      <div><strong>Пациентам</strong><a href="#promos">Акции</a><a href="#doctors">Врачи</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы и ответы</a></div>
+      <div><strong>Контакты</strong><a href="tel:+74212680898">+7 (4212) 68-08-98</a><a href="mailto:stomekspert@mail.ru">stomekspert@mail.ru</a><a href="https://vk.com/stomekspert27" target="_blank" rel="noopener">ВКонтакте</a><span>Волочаевская, 10</span></div>
+    </div>
+    <div class="legal">
+      <span>ООО «СТОМЭКСПЕРТ» · ИНН 2700035549 · ОГРН 1242700012268<br>Лицензия № Л041-01189-27/02061832 от 02.04.2025, выдана Министерством здравоохранения Хабаровского края</span>
+      <span>Имеются противопоказания, необходима консультация специалиста.<br>Информация на сайте не является публичной офертой. Приём пациентов от 18 лет.</span>
+    </div>
   </div>
 </footer>
+
+<div class="mbar" aria-label="Быстрые действия">
+  <a href="tel:+74212680898">Позвонить</a>
+  <a class="maxLink" href="#" target="_blank" rel="noopener">Max</a>
+  <button data-book>Записаться</button>
+</div>
+
 <script src="assets/data.js"></script>
 <script src="assets/booking.js"></script>
+<script>
+const C = CLINIC, $ = s => document.querySelector(s);
+const svcById = Object.fromEntries(C.services.map(s => [s.id, s]));
+const docById = Object.fromEntries(C.doctors.map(d => [d.id, d]));
+document.querySelectorAll('.maxLink,#maxTop').forEach(a => a.href = C.maxHref);
 
+// Открыто/закрыто сейчас (время Хабаровска, UTC+10)
+(() => {
+  const now = new Date(Date.now() + (new Date().getTimezoneOffset() + 600) * 60000);
+  const h = now.getHours() + now.getMinutes() / 60, day = now.getDay();
+  const open = day !== 0 && h >= 9 && h < 20;
+  $('#openNow').textContent = open ? 'Открыто до 20:00 · Волочаевская, 10' : 'Сейчас закрыто · откроемся в 9:00';
+  if (!open) document.querySelector('.dot').style.cssText = 'background:#9aa;box-shadow:none';
+})();
+
+// Интенты
+const icon = p => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const tooth = 'M10 5c-3 0-5 2.5-5 6 0 4 2 6 2.5 10 .4 3 1 6 2.8 6 2 0 1.7-6 5.7-6s3.7 6 5.7 6c1.8 0 2.4-3 2.8-6 .5-4 2.5-6 2.5-10 0-3.5-2-6-5-6-2.5 0-3.5 1.3-6 1.3S12.5 5 10 5z';
+const intents = [
+  ['therapy', 'Болит зуб', 'Кариес, пульпит, каналы', icon(`<path d="${tooth}"/><path d="M16 11v5M16 19v.5"/>`)],
+  ['implant', 'Нет зуба', 'Имплантация под ключ', icon(`<path d="M11 5h10M12 9h8M13 13h6M14 17h4M16 21v6"/>`)],
+  ['prosthetics', 'Нужна коронка', 'Коронки, виниры, протезы', icon(`<path d="M6 14l3-7 4 4 3-6 3 6 4-4 3 7-2 13H8z"/>`)],
+  ['perio', 'Кровоточат дёсны', 'Пародонтология', icon(`<path d="M16 4c4 6 8 10 8 15a8 8 0 01-16 0c0-5 4-9 8-15z"/>`)],
+  ['surgery', 'Удалить зуб', 'В т.ч. зуб мудрости', icon(`<path d="${tooth}"/><path d="M4 4l24 24"/>`)],
+  ['hygiene', 'Чистка и белизна', 'Гигиена, отбеливание', icon(`<path d="M16 4l2.5 7.5L26 14l-7.5 2.5L16 24l-2.5-7.5L6 14l7.5-2.5z"/>`)],
+];
+$('#intents').innerHTML = intents.map(([id, t, s, i]) => `<button class="intent rv" data-go="${id}">${i}<span><b>${t}</b><small>${s}</small></span></button>`).join('');
+$('#intents').addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  selectSvc(b.dataset.go, true);
+  $('#services').scrollIntoView();
+});
+
+// Услуги: вкладки + панель
+$('#svcTabs').innerHTML = C.services.map((s, i) => `<button class="svc-tab" role="tab" id="t-${s.id}" aria-controls="svcPanel" aria-selected="${i === 1}" tabindex="${i === 1 ? 0 : -1}" data-id="${s.id}"><span class="row"><span>${s.n}</span><span class="pill">${s.from}</span></span><b>${s.title}</b></button>`).join('');
+function selectSvc(id, focus) {
+  const s = svcById[id];
+  document.querySelectorAll('.svc-tab').forEach(t => { const on = t.dataset.id === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  const d = s.doctor && docById[s.doctor];
+  const p = $('#svcPanel');
+  p.setAttribute('aria-labelledby', 't-' + id);
+  p.removeAttribute('data-anim'); void p.offsetWidth; p.setAttribute('data-anim', '');
+  p.innerHTML = `
+    <div>
+      <p class="kicker">Направление ${s.n}</p>
+      <h3>${s.title}</h3>
+      <p class="lead">${s.lead}</p>
+      ${d ? `<div class="svc-doc"><img src="assets/${d.img}" alt=""><div><small>Ведёт приём</small><b>${d.name.split(' ').slice(0, 2).join(' ')}</b><small>${d.role}</small></div></div>` : ''}
+      <div class="svc-actions"><button class="btn btn-main" data-book data-service="${s.id}" data-doctor="${s.doctor || ''}">Записаться на приём</button><span style="color:var(--muted);font-size:14px">Консультация до 12:00 — 0 ₽</span></div>
+    </div>
+    <div class="plist"><h4>Популярные услуги и цены</h4>${s.items.map(([n, v]) => `<div class="prow"><span>${n}</span><b class="tnum">${v}</b></div>`).join('')}<p class="note">Цены фиксированы, без скрытых доплат. Точный объём лечения — после осмотра.</p></div>`;
+  if (focus) document.getElementById('t-' + id).focus({ preventScroll: true });
+}
+$('#svcTabs').addEventListener('click', e => { const t = e.target.closest('.svc-tab'); if (t) selectSvc(t.dataset.id); });
+$('#svcTabs').addEventListener('keydown', e => {
+  const tabs = [...document.querySelectorAll('.svc-tab')], i = tabs.indexOf(document.activeElement);
+  if (i < 0 || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+  selectSvc(n.dataset.id, true);
+});
+selectSvc('implant');
+
+// Калькулятор имплантации
+let cnt = 1;
+function calc() {
+  $('#cnt').value = cnt;
+  $('#calcRows').innerHTML = C.implantPack.map(([n, v]) => `<div class="prow"><span>${n}${cnt > 1 ? ` × ${cnt}` : ''}</span><b class="tnum">${rub(v * cnt)}</b></div>`).join('');
+  const t = C.implantPack.reduce((a, [, v]) => a + v, 0) * cnt;
+  $('#total').textContent = rub(t);
+  $('#month').textContent = 'от ' + rub(Math.ceil(t / 12 / 10) * 10) + ' / мес';
+  $('#minus').disabled = cnt === 1; $('#plus').disabled = cnt === 6;
+}
+$('#minus').onclick = () => { cnt = Math.max(1, cnt - 1); calc(); };
+$('#plus').onclick = () => { cnt = Math.min(6, cnt + 1); calc(); };
+calc();
+
+// Врачи + фильтр
+const filters = [['all', 'Все'], ['Имплантация', 'Имплантация'], ['Коронки', 'Протезирование'], ['Удаление', 'Хирургия'], ['Пародонтит', 'Дёсны']];
+$('#docFilter').innerHTML = filters.map(([k, l], i) => `<button class="chip" aria-pressed="${!i}" data-f="${k}">${l}</button>`).join('');
+$('#docs').innerHTML = C.doctors.map(d => `<article class="doc rv" data-tags="${d.tags.join('|')}"><img src="assets/${d.img}" alt="${d.name}" loading="lazy" width="400" height="500"><div class="doc-b"><span class="exp">${d.exp}</span><h3>${d.name}</h3><p>${d.role}</p><p>${d.about}</p><button class="btn btn-ghost" data-book data-doctor="${d.id}">Записаться к врачу</button></div></article>`).join('');
+$('#docFilter').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  document.querySelectorAll('#docFilter .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  document.querySelectorAll('.doc').forEach(d => d.hidden = b.dataset.f !== 'all' && !d.dataset.tags.split('|').includes(b.dataset.f));
+});
+
+// Акции, рейтинги, FAQ
+$('#promoList').innerHTML = C.promos.map(p => `<button class="promo rv" data-book data-service="${p.service || ''}"><span class="tag">${p.tag}</span><h3>${p.title}</h3><p>${p.note}</p><span class="pr"><b class="tnum">${p.price}</b>${p.old ? `<s class="tnum">${p.old}</s>` : ''}</span></button>`).join('');
+$('#rates').innerHTML = C.ratings.map(r => `<${r.href ? `a href="${r.href}" target="_blank" rel="noopener"` : 'div'} class="rate rv"><b class="tnum">${r.score}</b>${r.score.includes('%') ? '<span class="stars" aria-hidden="true">&nbsp;</span>' : '<span class="stars" aria-hidden="true">★★★★★</span>'}<span>${r.label}${r.href ? ' ↗' : ''}</span><small>${r.count}</small></${r.href ? 'a' : 'div'}>`).join('');
+$('#faqList').innerHTML = C.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+// Шапка, меню, появление блоков
+const hdr = $('#hdr');
+addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 40), { passive: true });
+const mm = $('#mm');
+const menu = open => { mm.hidden = !open; $('#burger').setAttribute('aria-expanded', open); document.documentElement.classList.toggle('bk-lock', open); };
+$('#burger').onclick = () => menu(true);
+$('#mmClose').onclick = () => menu(false);
+mm.addEventListener('click', e => { if (e.target.closest('a,[data-book]')) menu(false); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
