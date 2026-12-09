@@ -12,12 +12,13 @@
 :root{
   --ink:#0f2426;--muted:#5b6d6f;--line:#e2eaea;--soft:#f2f7f7;--bg:#fff;
   --teal:#00a3af;--teal-ink:#007d87;--deep:#0b3a3e;--warm:#ff8a3d;
+  --surface:#fbfdfd;--error:#ab2439;--dialog-backdrop:rgb(8 28 30 / .54);
   --r:22px;--r-s:14px;--wrap:1240px;
   --shadow:0 1px 2px rgba(15,36,38,.06),0 8px 24px -12px rgba(15,36,38,.18);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
-html.bk-lock{overflow:hidden}
+html.bk-lock,html:has(.mm[open]){overflow:hidden}
 body{margin:0;font:400 16px/1.55 Onest,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -36,8 +37,8 @@ p{margin:0}
 .more:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;border:0;font-weight:600;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s}
 .btn:active{transform:scale(.97)}
-.btn-main{background:var(--teal);color:#fff;box-shadow:0 8px 20px -8px rgba(0,163,175,.7)}
-.btn-main:hover{background:#00929d}
+.btn-main{background:var(--teal-ink);color:#fff}
+.btn-main:hover{background:var(--deep)}
 .btn-ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .tnum{font-variant-numeric:tabular-nums}
@@ -49,40 +50,49 @@ p{margin:0}
 .top .sp{margin-left:auto}
 .hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
 .hdr.scrolled{border-color:var(--line)}
-.hdr .wrap{display:flex;align-items:center;gap:28px;height:76px}
-.logo img{height:30px;width:auto}
+.hdr .wrap,.mm-top{display:flex;align-items:center;gap:clamp(16px,1.8vw,28px);height:76px}
+.logo{flex:none}
+.logo img,.mm-top img{height:30px;width:auto}
 .nav{display:flex;gap:4px}
-.nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+.nav a{padding:8px 10px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
 .nav a:hover{background:var(--soft)}
-.hdr .ph{margin-left:auto;text-align:right;text-decoration:none;line-height:1.2}
+.hdr .ph{flex:none;margin-left:auto;text-align:right;text-decoration:none;line-height:1.2}
 .hdr .ph b{display:block;font-weight:600;font-size:17px}
 .hdr .ph small{color:var(--muted);font-size:12px}
 .hdr .btn{height:46px}
-.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff}
+.burger,.mm-close{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface)}
+.burger{display:none}
+.mm-close{display:grid;place-items:center}
 
 /* hero */
-.hero{padding-top:20px}
-.hero-box{position:relative;border-radius:32px;overflow:hidden;min-height:640px;display:flex;align-items:flex-end;isolation:isolate}
-.hero-box>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;z-index:-2}
-.hero-box::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,32,34,.55),rgba(8,32,34,.05) 60%),linear-gradient(0deg,rgba(8,32,34,.45),transparent 45%)}
-.hero-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:20px;align-items:end;width:100%;padding:28px}
-.glass{background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7);border-radius:26px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
-.hero-main{padding:36px}
-.hero-main .kicker{display:inline-flex;gap:8px;align-items:center}
-.dot{width:8px;height:8px;border-radius:50%;background:#18b26b;box-shadow:0 0 0 4px rgba(24,178,107,.18)}
-.hero h1{font-size:clamp(34px,4.4vw,58px);margin:14px 0 16px}
+.hero{padding-top:28px}
+.hero-heading .kicker{display:inline-flex;gap:8px;align-items:center;color:var(--muted)}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:#18b26b;box-shadow:0 0 0 4px rgba(24,178,107,.18)}
+.hero h1{font-size:clamp(35px,3.55vw,52px);margin:10px 0 22px}
 .hero h1 span{color:var(--teal-ink)}
-.hero-main p{color:#34494b;max-width:48ch}
-.hero-cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.hero-offer{padding:26px;display:flex;flex-direction:column;gap:10px}
-.hero-offer .tag{align-self:flex-start;background:var(--teal);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;letter-spacing:.04em}
-.hero-offer .price{display:flex;align-items:baseline;gap:10px;font-size:42px;font-weight:700;letter-spacing:-.03em}
-.hero-offer s{font-size:18px;color:var(--muted);font-weight:500}
-.hero-offer a{font-weight:600;color:var(--teal-ink);text-decoration:none}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:-1px 28px 0;position:relative;z-index:2;transform:translateY(-50%);background:#fff;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
-.facts>*{padding:18px 22px;text-decoration:none;line-height:1.3}
-.facts>*+*{border-left:1px solid var(--line)}
-.facts b{display:block;font-weight:600;font-size:17px}
+.hero-photo{position:relative;height:clamp(248px,28vw,390px);overflow:hidden;border-radius:10px;background:var(--soft);touch-action:pan-y}
+.hero-slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:4px;opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s linear .32s}
+.hero-slide[aria-hidden=false]{opacity:1;visibility:visible;transition-delay:0s}
+.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.hero-slide img+img{object-position:center 55%}
+.hero-slide:last-child img:first-child{object-position:center 65%}
+.hero-slide:last-child img+img{object-position:center 38%}
+#heroGallery{position:relative}
+.hero-keys{position:absolute;inset:auto 12px 12px auto;display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 24px);padding:4px;border-radius:8px;background:var(--surface)}
+.hero-keys[hidden]{display:none}
+.hero-keys:not(:focus-within),.hero-announcement{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero-keys button{min-width:44px;min-height:44px;padding:0 8px;border:0;border-radius:4px;background:none;color:var(--teal-ink);font-size:14px;font-weight:600}
+.hero-keys button:hover{background:var(--soft)}
+.hero-keys .hero-arrow{padding:0;font-size:23px}
+.hero-details{margin-top:12px;padding-inline:clamp(16px,2.2vw,28px);border-radius:10px;background:var(--soft)}
+.hero-main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;padding-block:16px}
+.hero-main p{color:var(--ink);max-width:62ch;text-wrap:pretty}
+.hero-cta{display:flex;justify-content:flex-end}
+.hero-cta .btn-main{min-height:48px;height:auto;padding:8px 20px;border-radius:8px;text-align:center;line-height:1.25}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(12px,2vw,24px);border-top:1px solid var(--line)}
+.facts>a{min-height:48px;padding-block:12px;text-decoration:none;line-height:1.35}
+.facts b{display:block;font-weight:600;font-size:16px}
+.facts>a:hover b,.facts>a:focus-visible b{color:var(--teal-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .facts small{color:var(--muted);font-size:13px}
 
 /* intents */
@@ -103,7 +113,7 @@ p{margin:0}
 .svc-tab[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .svc-tab[aria-selected=true] .row{color:#9cc0c2}
 .svc-tab[aria-selected=true] .pill{background:rgba(255,255,255,.12);color:#fff}
-.svc-panel{margin-top:14px;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding:36px;border-radius:28px;background:linear-gradient(135deg,#f3f8f8,#eaf4f4);border:1px solid var(--line)}
+.svc-panel{margin-top:14px;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding:36px;border-radius:28px;background:var(--soft);border:1px solid var(--line)}
 .svc-panel h3{font-size:clamp(28px,3.2vw,40px);margin:10px 0 14px}
 .svc-panel .lead{color:#3c5153;max-width:50ch}
 .svc-doc{display:flex;gap:14px;align-items:center;margin-top:26px;padding:12px;background:#fff;border-radius:16px;border:1px solid var(--line);max-width:420px}
@@ -116,7 +126,6 @@ p{margin:0}
 .prow{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .prow:first-of-type{border-top:0}
 .prow b{white-space:nowrap;font-weight:600}
-.plist .note{font-size:13px;color:var(--muted);padding:12px 0 8px;border-top:1px dashed var(--line)}
 .svc-panel[data-anim]{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
 
@@ -129,17 +138,12 @@ p{margin:0}
 .imp ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
 .imp li{display:flex;gap:12px;align-items:flex-start}
 .imp li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:rgba(127,214,220,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%237fd6dc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.calc{position:relative;background:#fff;color:var(--ink);border-radius:24px;padding:28px}
-.calc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
-.step button{width:42px;height:42px;border:0;background:none;font-size:20px;border-radius:50%}
-.step button:hover{background:var(--soft)}
-.step output{min-width:28px;text-align:center;font-weight:600;font-size:18px}
-.calc .prow span{color:var(--muted)}
+.calc{position:relative;min-width:0;background:var(--surface);color:var(--ink);border-radius:24px;padding:clamp(16px,3vw,28px)}
+.calc .prow span{min-width:0;color:var(--muted);overflow-wrap:anywhere}
 .calc-total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px;border-top:2px solid var(--ink);margin-top:4px}
 .calc-total b{font-size:34px;letter-spacing:-.03em}
-.calc-month{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:18px}
-.calc .btn{width:100%}
+.calc-month{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:14px;margin-bottom:16px}
+.calc .btn{width:100%;min-height:48px;height:auto;padding:8px 12px;text-align:center}
 .calc .fine{font-size:12px;color:var(--muted);margin-top:12px}
 
 /* doctors */
@@ -149,37 +153,41 @@ p{margin:0}
 .docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
 .doc{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
 .doc:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
-.doc img{aspect-ratio:4/5;object-fit:cover;width:100%;background:#cde9eb}
+.doc img{aspect-ratio:4/5;object-fit:cover;object-position:center top;width:100%;height:auto;background:#cde9eb}
 .doc-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .doc-b .exp{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-ink)}
 .doc-b h3{font-size:18px;line-height:1.25}
-.doc-b p{font-size:14px;color:var(--muted)}
-.doc-b .btn{margin-top:auto;height:42px;font-size:14px;align-self:flex-start;margin-top:14px}
+.doc-b p{font-size:14px;color:var(--muted);margin-bottom:8px}
+.doc-chief{display:block;color:var(--ink);font-weight:600}
+.doc-b .btn{margin-top:auto;min-height:44px;font-size:14px;align-self:flex-start}
 .doc[hidden]{display:none}
 
 /* promos */
-.promos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.promo{border-radius:20px;padding:20px;background:var(--soft);display:flex;flex-direction:column;gap:8px;min-height:230px;border:1px solid transparent;text-align:left}
-.promo:hover{border-color:var(--teal)}
-.promo .tag{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff;color:var(--teal-ink)}
+.promos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;border-block:1px solid var(--line);background:var(--line)}
+.promo{padding:20px;background:var(--bg);display:flex;flex-direction:column;gap:8px;border:0;text-align:left}
+.promo:first-child{background:var(--soft)}
+.promo:hover{background:#e8f4f4}
+.promo:focus-visible{outline-offset:-3px}
+.promo .tag{font-size:12px;font-weight:600;color:var(--teal-ink)}
 .promo h3{font-size:18px;margin-top:6px}
-.promo .pr{margin-top:auto;display:flex;gap:8px;align-items:baseline}
+.promo .pr{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
 .promo .pr b{font-size:26px;letter-spacing:-.02em}
 .promo .pr s{color:var(--muted);font-size:14px}
 .promo p{font-size:13px;color:var(--muted)}
-.promo:first-child{background:var(--teal);color:#fff}
-.promo:first-child .tag{color:var(--teal-ink)}
-.promo:first-child p,.promo:first-child s{color:#d9f4f6}
 
 /* trust */
-.trust{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
-.trust-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
-.trust-list div{padding:18px;border-radius:18px;border:1px solid var(--line)}
-.trust-list b{display:block;font-weight:600;margin-bottom:4px}
+.trust{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(28px,5vw,70px);row-gap:24px;align-items:start}
+.trust-heading{grid-column:1/-1}
+.trust-heading h2{margin-top:8px}
+.trust-list{margin:0;border-bottom:1px solid var(--line)}
+.trust-list div{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.trust-list dt{font-weight:600}
+.trust-list dd{margin:0}
 .trust-list small{color:var(--muted);font-size:14px;line-height:1.45;display:block}
-.gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:12px}
-.gal img{width:100%;height:100%;object-fit:cover;border-radius:20px}
-.gal img:first-child{grid-row:span 2}
+.trust-front{margin:0}
+.trust-front img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.trust-front figcaption{padding-top:8px;font-size:13px;color:var(--muted)}
+.trust-room{width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:center 62%;border-radius:8px;margin-top:16px}
 
 /* reviews */
 .rates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -220,92 +228,112 @@ details p{padding:0 40px 22px 0;color:var(--muted)}
 .mbar{display:none}
 
 /* booking dialog */
-.bk{border:0;padding:0;border-radius:28px;width:min(520px,100% - 24px);max-height:calc(100dvh - 24px);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.4)}
-.bk::backdrop{background:rgba(8,28,30,.5);backdrop-filter:blur(4px)}
+.bk{border:0;padding:0;border-radius:var(--r-s);width:min(520px,100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:var(--surface);color:var(--ink)}
+.bk::backdrop{background:var(--dialog-backdrop)}
 .bk[open]{animation:pop .25s ease}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
-.bk-form{padding:28px}
-.bk-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:18px}
-.bk-kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink)}
-.bk h2{font-size:28px;margin-top:4px}
-.bk-x{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-size:22px}
-.bk-body{display:grid;gap:14px}
-.bk-f{display:grid;gap:6px;font-size:14px;font-weight:500;border:0;padding:0;margin:0}
-.bk-f b{color:#d14}
-.bk-f input,.bk-f select{height:50px;border-radius:14px;border:1px solid var(--line);padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
-.bk-f input:focus,.bk-f select:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,163,175,.15)}
-.bk-f input[aria-invalid=true]{border-color:#d14}
-.bk-time{grid-template-columns:repeat(3,1fr);gap:8px}
-.bk-time legend{margin-bottom:6px}
+.bk-form{padding:clamp(16px,5vw,28px)}
+.bk-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.bk h2{font-size:clamp(23px,5vw,28px);min-width:0;overflow-wrap:break-word;text-wrap:balance}
+.bk-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px}
+.bk-body{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.bk-guide{color:var(--muted);font-size:14px;text-wrap:pretty}
+.bk-f{display:grid;gap:4px;min-width:0;font-size:14px;font-weight:500;border:0;padding:0;margin:0}
+.bk-f input:not([type=radio]),.bk-f select,.bk-message{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
+.bk-f input:not([type=radio]),.bk-f select{min-height:48px}
+.bk-f input[aria-invalid=true]{border-color:var(--error)}
+.bk-time{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bk-time legend{margin-bottom:4px}
 .bk-time label{position:relative}
 .bk-time input{position:absolute;opacity:0}
-.bk-time span{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:14px;font-weight:600;cursor:pointer;line-height:1.25}
+.bk-time span{display:block;min-height:44px;height:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-weight:600;cursor:pointer;line-height:1.25}
 .bk-time small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.bk-time input:checked+span{border-color:var(--teal);background:#eef9fa;box-shadow:inset 0 0 0 1px var(--teal)}
+.bk-time input:checked+span{border-color:var(--teal-ink);background:var(--soft)}
 .bk-time input:focus-visible+span{outline:2px solid var(--teal-ink);outline-offset:2px}
-.bk-err{color:#c0112b;font-size:14px;min-height:0}
+.bk-err{color:var(--error);font-size:14px}
 .bk-err:empty{display:none}
-.bk-submit{height:54px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:600;font-size:16px}
-.bk-submit:hover{background:#00929d}
-.bk-fine{font-size:12px;color:var(--muted)}
-.bk-done{text-align:center;padding:12px 0;display:grid;gap:12px;justify-items:center}
+.bk-submit{min-height:48px;padding:8px 12px;border-radius:8px;border:0;background:var(--teal-ink);color:var(--soft);font-weight:600;font-size:16px}
+.bk-submit:hover{background:var(--deep)}
+.bk-fine{font-size:13px;color:var(--muted)}
+.bk-done{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .bk-done[hidden],.bk-body[hidden]{display:none}
-.bk-check{width:64px;height:64px;border-radius:50%;background:#e4f7f0;color:#18a065;font-size:30px;display:grid;place-items:center}
-.bk-done h3{font-size:24px}
+.bk-done h3{font-size:22px;min-width:0;overflow-wrap:break-word;text-wrap:balance}
 .bk-done p{color:var(--muted)}
-.bk-done .bk-submit{width:100%;margin-top:8px}
-.bk-done a.bk-submit{display:grid;place-items:center}
-.bk-done .bk-close{border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.bk-done a.bk-submit{display:grid;place-items:center;text-decoration:none}
+.bk-message{resize:vertical}
+.bk-close,.bk-draft-actions a{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--teal-ink);font:inherit;text-decoration:underline;text-underline-offset:3px}
+.bk-close:hover,.bk-draft-actions a:hover{color:var(--deep)}
+.bk-draft-actions{display:flex;flex-wrap:wrap;gap:0 16px}
+.bk-copy-status:empty{position:absolute}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 
-@media (max-width:1100px){
+@media (max-width:1200px){
   .nav{display:none}.burger{display:grid;place-items:center}
+}
+@media (max-width:1100px){
   .intents{grid-template-columns:repeat(3,1fr)}
   .promos{grid-template-columns:repeat(2,1fr)}
   .promo:first-child{grid-column:span 2}
 }
 @media (max-width:860px){
+  html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
   .top{display:none}
-  .hdr .wrap{height:64px;gap:12px}
+  .hdr .wrap,.mm-top{height:64px;gap:12px}
   .hdr .ph,.hdr .btn{display:none}
   .burger{margin-left:auto}
-  .hero{padding-top:8px}
-  .hero-box{min-height:auto;border-radius:24px}
-  .hero-box>img{position:relative;height:280px;z-index:0}
-  .hero-box{flex-direction:column;align-items:stretch;background:var(--soft)}
-  .hero-box::after{display:none}
-  .hero-in{grid-template-columns:1fr;padding:12px;margin-top:-60px}
-  .hero-main{padding:24px}
-  .facts{grid-template-columns:1fr 1fr;transform:none;margin:12px 0 0}
-  .facts>*:nth-child(3){border-left:0}
-  .facts>*:nth-child(n+3){border-top:1px solid var(--line)}
+  .hero{padding-top:12px}
+  .hero-heading .kicker{font-size:12px;letter-spacing:.04em}
+  .hero h1{font-size:clamp(29px,5.3vw,44px);margin-bottom:16px}
+  .hero h1 span{display:block}
+  .hero-photo{height:clamp(184px,47vw,310px)}
+  .hero-main{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:16px 8px}
+  .hero-cta{justify-content:flex-start}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts>a:nth-child(n+3){border-top:1px solid var(--line)}
   .intents{grid-template-columns:repeat(2,1fr)}
   .svc-panel,.imp,.trust,.faq,.contact{grid-template-columns:1fr}
   .svc-panel{padding:22px}
   .rates{grid-template-columns:1fr}
-  .gal{grid-template-rows:160px 160px}
+  .trust-room{aspect-ratio:2/1}
   .foot-g{grid-template-columns:1fr 1fr}
-  .mbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;padding:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);border:1px solid var(--line)}
-  .mbar a,.mbar button{height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px;text-decoration:none;border:0;background:var(--soft)}
-  .mbar button{background:var(--teal);color:#fff}
+  .mbar{display:block;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:50;padding:8px;background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
+  .mbar button{width:100%;min-height:48px;border-radius:16px;font-weight:600;font-size:14px;border:0;background:var(--teal-ink);color:var(--soft)}
+  .mbar button:hover{background:var(--deep)}
+}
+@media (min-width:600px) and (max-width:860px) and (max-height:520px) and (orientation:landscape){
+  .hero h1{font-size:clamp(28px,4vw,34px)}
+  .hero-photo{height:180px}
 }
 @media (max-width:520px){
+  .hero-cta .btn-main{width:100%;padding-inline:16px}
+  .docs{grid-template-columns:minmax(0,1fr)}
+  .doc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start;gap:14px;padding-bottom:16px;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:visible}
+  .doc:hover{box-shadow:none;transform:none}
+  .doc img{border-radius:10px}
+  .doc-b{padding:0;min-width:0}
+  .doc-b h3{font-size:16px;overflow-wrap:anywhere}
+  .doc-b .btn{height:auto;max-width:100%;padding:6px 10px;text-align:center;line-height:1.2}
   .promos{grid-template-columns:1fr}.promo:first-child{grid-column:auto}
-  .trust-list{grid-template-columns:1fr}
-  .bk-time{grid-template-columns:1fr}
+  .trust-list div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .bk-time span{font-size:13px;padding:8px 4px}
   .foot-g{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 /* mobile menu */
-.mm{position:fixed;inset:0;z-index:60;background:#fff;padding:20px;display:flex;flex-direction:column;gap:8px;overflow:auto}
-.mm[hidden]{display:none}
-.mm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.mm a.l{font-size:24px;font-weight:600;padding:10px 0;text-decoration:none;border-bottom:1px solid var(--line)}
-.mm .btn{margin-top:16px}
+.mm{position:fixed;inset:var(--menu-top,0px) 0 0;width:100%;height:calc(100dvh - var(--menu-top,0px));max-width:none;max-height:none;margin:0;border:0;background:var(--surface);color:var(--ink);padding:0;overflow:clip}
+.mm::backdrop{background:transparent}
+.mm[open]{display:flex;flex-direction:column}
+.mm-top{flex:none;justify-content:space-between}
+.mm-top img{flex:none}
+.mm-content{display:flex;flex-direction:column;gap:8px;min-height:0;padding:4px 0 20px;overflow-y:auto;overscroll-behavior:contain}
+.mm-content :focus-visible{outline-offset:-2px}
+.mm-links{display:grid;gap:8px}
+.mm a.l{font-size:24px;font-weight:600;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.mm-content>.btn{flex:none;margin-top:8px}
 </style>
 </head>
 <body>
@@ -326,44 +354,60 @@ details p{padding:0 40px 22px 0;color:var(--muted)}
   </nav>
   <a class="ph" href="tel:+74212680898"><b class="tnum">+7 (4212) 68-08-98</b><small>поможем записаться к врачу</small></a>
   <button class="btn btn-main" data-book>Записаться</button>
-  <button class="burger" aria-label="Открыть меню" aria-controls="mm" aria-expanded="false" id="burger"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg></button>
+  <button class="burger" aria-label="Открыть меню" aria-controls="mm" aria-expanded="false" aria-haspopup="dialog" id="burger"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg></button>
 </div></header>
 
-<nav class="mm" id="mm" hidden aria-label="Мобильное меню">
-  <div class="mm-top"><img src="assets/logo.png" alt="Стомэксперт" height="26" style="height:26px;width:auto"><button class="bk-x" id="mmClose" aria-label="Закрыть меню">×</button></div>
-  <a class="l" href="#services">Услуги и цены</a><a class="l" href="#implant">Имплантация под ключ</a><a class="l" href="#doctors">Врачи</a><a class="l" href="#promos">Акции</a><a class="l" href="#reviews">Отзывы</a><a class="l" href="#faq">Вопросы</a><a class="l" href="#contacts">Контакты</a>
-  <a class="btn btn-ghost" href="tel:+74212680898">+7 (4212) 68-08-98</a>
-  <button class="btn btn-main" data-book>Записаться на приём</button>
-</nav>
+<dialog class="mm" id="mm" aria-label="Мобильное меню">
+  <div class="mm-top wrap">
+    <img src="assets/logo.png" alt="Стомэксперт" width="200" height="30">
+    <button class="mm-close" type="button" id="mmClose" aria-label="Закрыть меню" autofocus><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  </div>
+  <div class="mm-content wrap">
+    <nav class="mm-links" aria-label="Разделы сайта">
+      <a class="l" href="#services">Услуги и цены</a><a class="l" href="#implant">Имплантация под ключ</a><a class="l" href="#doctors">Врачи</a><a class="l" href="#promos">Акции</a><a class="l" href="#reviews">Отзывы</a><a class="l" href="#faq">Вопросы</a><a class="l" href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-ghost" href="tel:+74212680898">+7 (4212) 68-08-98</a>
+    <button class="btn btn-main" data-book>Записаться на приём</button>
+  </div>
+</dialog>
 
 <main id="main">
 <section class="hero wrap" aria-label="О клинике">
-  <div class="hero-box">
-    <img src="assets/cabinet-orange.webp" alt="Лечебный кабинет клиники Стомэксперт" fetchpriority="high">
-    <div class="hero-in">
-      <div class="glass hero-main">
-        <p class="kicker"><i class="dot" aria-hidden="true"></i><span id="openNow">Хабаровск · Волочаевская, 10</span></p>
-        <h1>Стоматология для взрослых <span>с ценами под ключ</span></h1>
-        <p>Лечим зубы и дёсны, ставим импланты и коронки. На первом приёме врач покажет варианты лечения и рассчитает стоимость — без доплат на кресле.</p>
-        <div class="hero-cta">
-          <button class="btn btn-main" data-book>Записаться на консультацию</button>
-          <a class="btn btn-ghost" href="#services">Смотреть цены</a>
-        </div>
+  <div class="hero-heading">
+    <p class="kicker"><i class="dot" aria-hidden="true"></i><span id="openNow">Хабаровск · Волочаевская, 10</span></p>
+    <h1>Стоматология для&nbsp;взрослых <span>с&nbsp;ценами под&nbsp;ключ</span></h1>
+  </div>
+  <div id="heroGallery" role="region" aria-roledescription="карусель" aria-label="Фотографии клиники">
+    <div class="hero-photo" id="heroPhotos">
+      <div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="1 из 2" aria-hidden="false" data-caption="Приём и ресепшен">
+        <img src="assets/treatment.webp" alt="Стоматолог на приёме в клинике Стомэксперт" width="960" height="1280" fetchpriority="high">
+        <img src="assets/reception.webp" alt="Ресепшен клиники Стомэксперт" width="960" height="1280">
       </div>
-      <div class="glass hero-offer">
-        <span class="tag">До 12:00</span>
-        <p><b>Консультация стоматолога</b></p>
-        <div class="price tnum">0 ₽ <s>1 000 ₽</s></div>
-        <p style="color:var(--muted);font-size:14px">Осмотр, диагностика и план лечения с расчётом стоимости</p>
-        <a href="#" data-book>Записаться на утро →</a>
+      <div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="2 из 2" aria-hidden="true" data-caption="Кабинет и врач клиники">
+        <img src="assets/cabinet-orange.webp" alt="Лечебный кабинет с оранжевым креслом" width="960" height="1280" loading="lazy" decoding="async">
+        <img src="assets/zubova-work.webp" alt="Врач клиники в кабинете" width="960" height="1280" loading="lazy" decoding="async">
       </div>
     </div>
+    <div class="hero-keys" id="heroKeys" hidden>
+      <button type="button" id="heroRotation" aria-controls="heroPhotos">Остановить автосмену</button>
+      <button type="button" class="hero-arrow" id="heroPrev" aria-controls="heroPhotos" aria-label="Предыдущий кадр">←</button>
+      <button type="button" class="hero-arrow" id="heroNext" aria-controls="heroPhotos" aria-label="Следующий кадр">→</button>
+      <p class="hero-announcement" id="heroAnnouncement" role="status"></p>
+    </div>
   </div>
-  <div class="facts">
-    <a href="#implant"><b class="tnum">64 300 ₽</b><small>имплантация под ключ</small></a>
-    <a href="#faq"><b>Рассрочка 0%</b><small>Долями, Т-Банк, маткапитал</small></a>
-    <a href="#reviews"><b>4.9 ★</b><small>ПроДокторов, 150+ отзывов</small></a>
-    <a href="#contacts"><b>Пн–Сб 9–20</b><small>Волочаевская, 10</small></a>
+  <div class="hero-details">
+    <div class="hero-main">
+      <p>Лечим зубы и дёсны, ставим импланты и коронки. На первом приёме врач покажет варианты лечения и рассчитает стоимость — без доплат на кресле.</p>
+      <div class="hero-cta">
+        <button class="btn btn-main" data-book>Записаться на консультацию</button>
+      </div>
+    </div>
+    <div class="facts">
+      <a href="#implant"><b class="tnum">64 300 ₽</b><small>имплантация под ключ</small></a>
+      <a href="#faq"><b>Рассрочка 0%</b><small>Долями, Т-Банк, маткапитал</small></a>
+      <a href="#reviews"><b>4.9 ★</b><small>ПроДокторов, 150+ отзывов</small></a>
+      <a href="#contacts"><b>Пн–Сб 9–20</b><small>Волочаевская, 10</small></a>
+    </div>
   </div>
 </section>
 
@@ -395,11 +439,8 @@ details p{padding:0 40px 22px 0;color:var(--muted)}
         <li>Принимаем оплату материнским капиталом</li>
       </ul>
     </div>
-    <div class="calc" aria-labelledby="calc-h">
-      <div class="calc-top"><b id="calc-h">Сколько зубов восстановить?</b>
-        <div class="step"><button type="button" id="minus" aria-label="Меньше">−</button><output id="cnt" aria-live="polite">1</output><button type="button" id="plus" aria-label="Больше">+</button></div>
-      </div>
-      <div id="calcRows" style="margin-top:12px"></div>
+    <div class="calc">
+      <div id="calcRows"></div>
       <div class="calc-total"><span>Итого</span><b class="tnum" id="total">64 300 ₽</b></div>
       <div class="calc-month"><span>В рассрочку на 12 месяцев</span><span class="tnum" id="month"></span></div>
       <button class="btn btn-main" data-book data-service="implant" data-doctor="pavlenko">Записаться к имплантологу</button>
@@ -425,20 +466,22 @@ details p{padding:0 40px 22px 0;color:var(--muted)}
 
 <section class="sec wrap" aria-labelledby="tr-h">
   <div class="trust">
-    <div>
+    <div class="trust-heading">
       <p class="kicker">Почему нам доверяют</p>
-      <h2 class="h2" id="tr-h" style="margin-top:12px">Честная цена и понятный план</h2>
-      <div class="trust-list">
-        <div><b>Цены под ключ</b><small>Анестезия и материалы уже в стоимости. Без скрытых доплат.</small></div>
-        <div><b>План до начала лечения</b><small>На консультации врач покажет варианты и рассчитает стоимость.</small></div>
-        <div><b>КТ-диагностика</b><small>Точная оценка кости перед имплантацией и лечением дёсен.</small></div>
-        <div><b>Лицензия Минздрава</b><small>№ Л041-01189-27/02061832 от 02.04.2025</small></div>
-      </div>
+      <h2 class="h2" id="tr-h">Честная цена и понятный план</h2>
     </div>
-    <div class="gal">
-      <img src="assets/treatment.webp" alt="Врач клиники проводит лечение" loading="lazy">
-      <img src="assets/reception.webp" alt="Ресепшен клиники" loading="lazy" style="object-position:50% 70%">
-      <img src="assets/facade.webp" alt="Вход в клинику на Волочаевской, 10" loading="lazy">
+    <figure class="trust-front">
+      <img src="assets/facade.webp" alt="Фасад здания с вывеской Стомэксперт" width="800" height="601" loading="lazy">
+      <figcaption>Вход в клинику на Волочаевской, 10</figcaption>
+    </figure>
+    <div>
+      <dl class="trust-list">
+        <div><dt>Цены под ключ</dt><dd><small>Анестезия и материалы уже в стоимости. Без скрытых доплат.</small></dd></div>
+        <div><dt>План до начала лечения</dt><dd><small>На консультации врач покажет варианты и рассчитает стоимость.</small></dd></div>
+        <div><dt>КТ-диагностика</dt><dd><small>Точная оценка кости перед имплантацией и лечением дёсен.</small></dd></div>
+        <div><dt>Лицензия Минздрава</dt><dd><small>№ Л041-01189-27/02061832 от 02.04.2025</small></dd></div>
+      </dl>
+      <img class="trust-room" src="assets/cabinet.webp" alt="Лечебный кабинет клиники с синим креслом" width="960" height="1280" loading="lazy">
     </div>
   </div>
 </section>
@@ -491,15 +534,81 @@ details p{padding:0 40px 22px 0;color:var(--muted)}
 </footer>
 
 <div class="mbar" aria-label="Быстрые действия">
-  <a href="tel:+74212680898">Позвонить</a>
-  <a class="maxLink" href="#" target="_blank" rel="noopener">Max</a>
   <button data-book>Записаться</button>
 </div>
 
 <script src="assets/data.js"></script>
-<script src="assets/booking.js"></script>
+<script src="assets/booking.js" data-max-draft></script>
 <script>
 const C = CLINIC, $ = s => document.querySelector(s);
+
+// Фотографии клиники
+{
+  const gallery = $('#heroGallery');
+  const stage = $('#heroPhotos');
+  const slides = [...stage.querySelectorAll('.hero-slide')];
+  const rotation = $('#heroRotation');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0;
+  let timer;
+  let inView = false;
+  let rotating = true;
+  let swipe;
+
+  function showSlide(offset, announce = false) {
+    index = (index + offset + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.setAttribute('aria-hidden', i !== index));
+    if (announce) $('#heroAnnouncement').textContent = `Кадр ${index + 1} из ${slides.length}. ${slides[index].dataset.caption}`;
+  }
+
+  function scheduleRotation() {
+    clearTimeout(timer);
+    if (!rotating || motion.matches || !inView || document.hidden) return;
+    timer = setTimeout(() => {
+      showSlide(1);
+      scheduleRotation();
+    }, 7500);
+  }
+
+  function setRotation(active) {
+    rotating = active;
+    rotation.hidden = motion.matches;
+    rotation.textContent = rotating ? 'Остановить автосмену' : 'Продолжить автосмену';
+    scheduleRotation();
+  }
+
+  function selectSlide(offset) {
+    showSlide(offset, true);
+    scheduleRotation();
+  }
+
+  $('#heroPrev').onclick = () => selectSlide(-1);
+  $('#heroNext').onclick = () => selectSlide(1);
+  rotation.onclick = () => setRotation(!rotating);
+  gallery.addEventListener('focusin', e => {
+    if (e.target.matches(':focus-visible')) setRotation(false);
+  });
+  stage.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    swipe = { id: e.pointerId, x: e.clientX };
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointerup', e => {
+    if (swipe?.id !== e.pointerId) return;
+    const distance = e.clientX - swipe.x;
+    swipe = undefined;
+    if (Math.abs(distance) >= 44) selectSlide(distance < 0 ? 1 : -1);
+  });
+  stage.addEventListener('lostpointercapture', () => { swipe = undefined; });
+  document.addEventListener('visibilitychange', scheduleRotation);
+  motion.addEventListener('change', () => setRotation(rotating));
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .4;
+    scheduleRotation();
+  }, { threshold: .4 }).observe(stage);
+  setRotation(rotating);
+  $('#heroKeys').hidden = false;
+}
 const svcById = Object.fromEntries(C.services.map(s => [s.id, s]));
 const docById = Object.fromEntries(C.doctors.map(d => [d.id, d]));
 document.querySelectorAll('.maxLink,#maxTop').forEach(a => a.href = C.maxHref);
@@ -548,7 +657,7 @@ function selectSvc(id, focus) {
       ${d ? `<div class="svc-doc"><img src="assets/${d.img}" alt=""><div><small>Ведёт приём</small><b>${d.name.split(' ').slice(0, 2).join(' ')}</b><small>${d.role}</small></div></div>` : ''}
       <div class="svc-actions"><button class="btn btn-main" data-book data-service="${s.id}" data-doctor="${s.doctor || ''}">Записаться на приём</button><span style="color:var(--muted);font-size:14px">Консультация до 12:00 — 0 ₽</span></div>
     </div>
-    <div class="plist"><h4>Популярные услуги и цены</h4>${s.items.map(([n, v]) => `<div class="prow"><span>${n}</span><b class="tnum">${v}</b></div>`).join('')}<p class="note">Цены фиксированы, без скрытых доплат. Точный объём лечения — после осмотра.</p></div>`;
+    <div class="plist"><h4>Популярные услуги и цены</h4>${s.items.map(([n, v]) => `<div class="prow"><span>${n}</span><b class="tnum">${v}</b></div>`).join('')}</div>`;
   if (focus) document.getElementById('t-' + id).focus({ preventScroll: true });
 }
 $('#svcTabs').addEventListener('click', e => { const t = e.target.closest('.svc-tab'); if (t) selectSvc(t.dataset.id); });
@@ -560,24 +669,19 @@ $('#svcTabs').addEventListener('keydown', e => {
 });
 selectSvc('implant');
 
-// Калькулятор имплантации
-let cnt = 1;
-function calc() {
-  $('#cnt').value = cnt;
-  $('#calcRows').innerHTML = C.implantPack.map(([n, v]) => `<div class="prow"><span>${n}${cnt > 1 ? ` × ${cnt}` : ''}</span><b class="tnum">${rub(v * cnt)}</b></div>`).join('');
-  const t = C.implantPack.reduce((a, [, v]) => a + v, 0) * cnt;
-  $('#total').textContent = rub(t);
-  $('#month').textContent = 'от ' + rub(Math.ceil(t / 12 / 10) * 10) + ' / мес';
-  $('#minus').disabled = cnt === 1; $('#plus').disabled = cnt === 6;
-}
-$('#minus').onclick = () => { cnt = Math.max(1, cnt - 1); calc(); };
-$('#plus').onclick = () => { cnt = Math.min(6, cnt + 1); calc(); };
-calc();
+// Расчёт восстановления одного зуба
+$('#calcRows').innerHTML = C.implantPack.map(([name, price]) => `<div class="prow"><span>${name}</span><b class="tnum">${rub(price)}</b></div>`).join('');
+const implantTotal = C.implantPack.reduce((total, [, price]) => total + price, 0);
+$('#total').textContent = rub(implantTotal);
+$('#month').textContent = 'от ' + rub(Math.ceil(implantTotal / 12 / 10) * 10) + ' / мес';
 
 // Врачи + фильтр
 const filters = [['all', 'Все'], ['Имплантация', 'Имплантация'], ['Коронки', 'Протезирование'], ['Удаление', 'Хирургия'], ['Пародонтит', 'Дёсны']];
 $('#docFilter').innerHTML = filters.map(([k, l], i) => `<button class="chip" aria-pressed="${!i}" data-f="${k}">${l}</button>`).join('');
-$('#docs').innerHTML = C.doctors.map(d => `<article class="doc rv" data-tags="${d.tags.join('|')}"><img src="assets/${d.img}" alt="${d.name}" loading="lazy" width="400" height="500"><div class="doc-b"><span class="exp">${d.exp}</span><h3>${d.name}</h3><p>${d.role}</p><p>${d.about}</p><button class="btn btn-ghost" data-book data-doctor="${d.id}">Записаться к врачу</button></div></article>`).join('');
+$('#docs').innerHTML = C.doctors.map(d => {
+  const role = d.role.replace(/^Главный врач, /, '<strong class="doc-chief">Главный врач</strong>');
+  return `<article class="doc rv" data-tags="${d.tags.join('|')}"><img src="assets/${d.img}" alt="${d.name}" loading="lazy" width="400" height="500"><div class="doc-b"><span class="exp">${d.exp}</span><h3>${d.name}</h3><p>${role}</p><p>${d.about}</p><button class="btn btn-ghost" data-book data-doctor="${d.id}">Записаться к врачу</button></div></article>`;
+}).join('');
 $('#docFilter').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   document.querySelectorAll('#docFilter .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
@@ -592,11 +696,19 @@ $('#faqList').innerHTML = C.faq.map(([q, a], i) => `<details${i ? '' : ' open'}>
 // Шапка, меню, появление блоков
 const hdr = $('#hdr');
 addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 40), { passive: true });
-const mm = $('#mm');
-const menu = open => { mm.hidden = !open; $('#burger').setAttribute('aria-expanded', open); document.documentElement.classList.toggle('bk-lock', open); };
-$('#burger').onclick = () => menu(true);
-$('#mmClose').onclick = () => menu(false);
-mm.addEventListener('click', e => { if (e.target.closest('a,[data-book]')) menu(false); });
+const mm = $('#mm'), burger = $('#burger');
+burger.onclick = () => {
+  mm.style.setProperty('--menu-top', `${hdr.getBoundingClientRect().top}px`);
+  mm.showModal();
+  $('.mm-content').scrollTop = 0;
+  burger.setAttribute('aria-expanded', 'true');
+};
+$('#mmClose').onclick = () => mm.close();
+mm.addEventListener('close', () => burger.setAttribute('aria-expanded', mm.open));
+mm.addEventListener('click', e => { if (e.target.closest('a,[data-book]')) mm.close(); });
+matchMedia('(max-width:1200px)').addEventListener('change', e => {
+  if (!e.matches && mm.open) mm.close();
+});
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 </script>
