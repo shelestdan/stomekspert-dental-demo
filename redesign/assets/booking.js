@@ -20,7 +20,7 @@
       <label class="bk-f"><span>Имя</span><input name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
       <label class="bk-f"><span>Телефон ${maxDraft ? '(необязательно)' : '<b aria-hidden="true">*</b>'}</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"${maxDraft ? '' : ' required'} aria-describedby="bk-err"></label>
       <label class="bk-f"><span>Направление</span><select name="service">${opt('', maxDraft ? 'Нужна консультация' : 'Пока не знаю, нужна консультация')}${C.services.map(s => opt(s.id, s.title)).join('')}</select></label>
-      <label class="bk-f"><span>Врач</span><select name="doctor">${opt('', 'Любой подходящий')}${C.doctors.map(d => opt(d.id, maxDraft ? d.name.split(' ').slice(0, 2).join(' ') : d.name + ', ' + d.role.split(',').pop().trim())).join('')}</select></label>
+      <label class="bk-f"><span>Врач</span><select name="doctor">${opt('', 'Любой подходящий')}${C.doctors.map(d => opt(d.id, maxDraft ? d.name : d.name + ', ' + d.role.split(',').pop().trim())).join('')}</select></label>
       <fieldset class="bk-f bk-time"><legend>Когда удобно</legend>
         <label><input type="radio" name="time" value="morning"${maxDraft ? '' : ' checked'}><span>Утро<small>${maxDraft ? 'до 12:00' : 'до 12:00, консультация 0 ₽'}</small></span></label>
         <label><input type="radio" name="time" value="day"><span>День<small>с 12:00 до 16:00</small></span></label>
@@ -64,11 +64,16 @@
     phone.removeAttribute('aria-invalid');
   });
 
+  let launcher;
   const close = () => dlg.close();
   dlg.querySelector('[aria-label="Закрыть"]').onclick = close;
   dlg.querySelector('[data-close]')?.addEventListener('click', close);
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-  dlg.addEventListener('close', () => document.documentElement.classList.remove('bk-lock'));
+  dlg.addEventListener('close', () => {
+    if (dlg.open) return;
+    document.documentElement.classList.remove('bk-lock');
+    launcher?.focus({preventScroll:true});
+  });
 
   f.addEventListener('submit', e => {
     e.preventDefault();
@@ -120,7 +125,8 @@
     };
   }
 
-  window.openBooking = (service = '', doctor = '') => {
+  window.openBooking = (service = '', doctor = '', trigger = document.activeElement) => {
+    launcher = trigger?.closest('#mm') ? document.getElementById('burger') : trigger;
     f.reset();
     formBody.hidden = false;
     result.hidden = true;
@@ -131,13 +137,13 @@
     document.documentElement.classList.add('bk-lock');
     dlg.showModal();
     if (maxDraft) f.elements.namedItem('name').focus();
-    else setTimeout(() => (service || doctor ? phone : f.name).focus(), 30);
+    else (service || doctor ? phone : f.elements.namedItem('name')).focus();
   };
 
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-book]');
     if (!b) return;
     e.preventDefault();
-    openBooking(b.dataset.service || '', b.dataset.doctor || '');
+    openBooking(b.dataset.service || '', b.dataset.doctor || '', b);
   });
 })();

@@ -6,19 +6,26 @@
 <title>Стомэксперт, стоматология для взрослых в Хабаровске (вариант B)</title>
 <meta name="description" content="Стоматология «Стомэксперт» на Волочаевской, 10: цены под ключ, имплант за 64 300 ₽, консультация до 12:00 бесплатно.">
 <link rel="icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/b/page.css">
+<link rel="stylesheet" href="../assets/design.css?rev=20261210">
+<link rel="stylesheet" href="css/b/tokens.css?rev=20261210">
+<link rel="stylesheet" href="css/b/base.css?rev=20261210">
+<link rel="stylesheet" href="css/b/page.css?rev=20261210">
+<link rel="preload" as="image" href="assets/cabinet-landscape.webp" media="(max-width:960px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-cabinet.webp" media="(min-width:961px)" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/booking.css?rev=20261210">
 </head>
 <body>
+<a class="skip-b" href="#main">К содержанию</a>
 <header class="top">
   <div class="container top-in">
     <a class="brand" href="#main"><img src="assets/logo.png" alt="Стомэксперт" width="168" height="40"></a>
     <nav class="links" aria-label="Разделы">
       <a href="#pay">Первый визит</a><a href="#prices">Цены</a><a href="#doctors">Врачи</a><a href="#promos">Акции</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
     </nav>
+    <details class="section-menu"><summary>Меню</summary><nav aria-label="Разделы сайта">
+      <a href="#pay">Первый визит</a><a href="#prices">Цены</a><a href="#doctors">Врачи</a><a href="#promos">Акции</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    </nav></details>
     <a class="phone" href="tel:+74212680898">+7 (4212) 68-08-98</a>
     <a class="btn" href="tel:+74212680898" data-book>Записаться</a>
   </div>
@@ -35,7 +42,10 @@
     <p class="cap">Хабаровск, ул. Волочаевская, 10. Приём с 18 лет.</p>
   </div>
   <figure class="hero-pic">
-    <img src="assets/hero-cabinet.webp" alt="Кабинет клиники Стомэксперт" width="787" height="1050" fetchpriority="high">
+    <picture>
+      <source media="(max-width:960px)" srcset="assets/cabinet-landscape.webp" width="768" height="576">
+      <img src="assets/hero-cabinet.webp" alt="Кабинет клиники Стомэксперт" width="787" height="1050" fetchpriority="high">
+    </picture>
   </figure>
 </section>
 <section class="sec" id="pay" aria-labelledby="visit-h">
@@ -57,7 +67,7 @@
   <div class="container">
     <div class="two head">
       <h2 id="pr-h">Цены на лечение</h2>
-      <p class="muted">Анестезия, материалы и все этапы услуги уже в цене. Откройте строку, чтобы увидеть прайс.</p>
+      <p class="muted">Демонстрационный прайс. Выберите направление, чтобы увидеть стоимость отдельных услуг.</p>
     </div>
     <div class="index">
       <details class="row">
@@ -182,7 +192,7 @@
       <div class="chief-text">
         <p class="cap">Главный врач, стоматолог-пародонтолог</p>
         <p class="chief-name">Зубова Татьяна Ивановна</p>
-        <p>Лечение дёсен, пародонтита и рецессий. Стаж 15+ лет.</p>
+        <p>Лечение дёсен, пародонтита и рецессий.</p>
         <a class="tlink" href="tel:+74212680898" data-book data-doctor="zubova">Записаться к главному врачу</a>
       </div>
     </div>
@@ -190,25 +200,25 @@
       <li>
         <img src="assets/doc-pavlenko.webp" alt="Павленко Александр Александрович" width="400" height="500" loading="lazy">
         <h3>Павленко Александр</h3>
-        <p class="cap">Стоматолог-имплантолог, стаж 10+ лет</p>
+        <p class="cap">Стоматолог-имплантолог</p>
         <a class="tlink" href="tel:+74212680898" data-book data-doctor="pavlenko">Записаться</a>
       </li>
       <li>
         <img src="assets/doc-opryshko.webp" alt="Опрышко Евгений Владимирович" width="400" height="500" loading="lazy">
         <h3>Опрышко Евгений</h3>
-        <p class="cap">Стоматолог-ортопед, стаж 10+ лет</p>
+        <p class="cap">Стоматолог-ортопед</p>
         <a class="tlink" href="tel:+74212680898" data-book data-doctor="opryshko">Записаться</a>
       </li>
       <li>
         <img src="assets/doc-ibodulloev.webp" alt="Ибодуллоев Комёб Хуршедович" width="400" height="500" loading="lazy">
         <h3>Ибодуллоев Комёб</h3>
-        <p class="cap">Стоматолог-хирург, стаж 10+ лет</p>
+        <p class="cap">Стоматолог-хирург</p>
         <a class="tlink" href="tel:+74212680898" data-book data-doctor="ibodulloev">Записаться</a>
       </li>
       <li>
         <img src="assets/doc-malashina.webp" alt="Малашина Диана Владиславовна" width="400" height="500" loading="lazy">
         <h3>Малашина Диана</h3>
-        <p class="cap">Стоматолог-ортопед, стаж 10+ лет</p>
+        <p class="cap">Стоматолог-ортопед</p>
         <a class="tlink" href="tel:+74212680898" data-book data-doctor="malashina">Записаться</a>
       </li>
     </ul>
@@ -216,10 +226,10 @@
 </section>
 <section class="sec" id="promos" aria-labelledby="promo-h">
   <div class="container two">
-    <h2 id="promo-h">Акции</h2>
+    <h2 id="promo-h">Акции в демоверсии</h2>
     <ul class="ruled" role="list">
       <li>
-        <div><h3>Консультация стоматолога</h3><p class="muted">До 12:00: осмотр, диагностика и план лечения с расчётом</p></div>
+        <div><h3>Консультация стоматолога</h3><p class="muted">До 12:00: осмотр и план лечения с расчётом</p></div>
         <p class="row-p">0 ₽ <s>1 000 ₽</s></p>
         <a class="tlink" href="tel:+74212680898" data-book data-service="therapy">Записаться</a>
       </li>
@@ -263,11 +273,16 @@
   <div class="container two">
     <div>
       <h2 id="rev-h">Отзывы</h2>
-      <p class="big">4.9</p>
-      <p class="muted">на ПроДокторов, 150+ отзывов</p>
-      <p class="links-v"><a class="tlink" href="https://prodoctorov.ru/habarovsk/lpu/107388-stomatologiya-stomekspert/#otzivi" target="_blank" rel="noopener">Читать на ПроДокторов</a><a class="tlink" href="https://prodoctorov.ru/new/rate/lpu/107388/" target="_blank" rel="noopener">Оставить отзыв</a></p>
+
+
+      <p class="links-v"><a class="tlink" href="https://prodoctorov.ru/habarovsk/lpu/107388-stomekspert/#otzivi" target="_blank" rel="noopener">Читать на ПроДокторов</a><a class="tlink" href="https://prodoctorov.ru/habarovsk/lpu/107388-stomekspert/" target="_blank" rel="noopener">Оставить отзыв через профиль</a></p>
     </div>
-    <iframe class="widget" src="https://yandex.ru/maps-reviews-widget/235943403101?comments" title="Отзывы о клинике на Яндекс Картах" loading="lazy"></iframe>
+    <div class="review-source">
+        <a href="https://yandex.ru/maps/org/stomekspert/235943403101/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах ↗</a>
+        <details class="external-widget"><summary>Показать отзывы здесь</summary>
+          <template><iframe src="https://yandex.ru/maps-reviews-widget/235943403101?comments" title="Отзывы о клинике на Яндекс Картах" loading="lazy"></iframe></template>
+        </details>
+      </div>
   </div>
 </section>
 <section class="sec sec-rule" id="contacts" aria-labelledby="ct-h">
@@ -277,12 +292,17 @@
       <dl class="spec">
         <div><dt>Часы</dt><dd>С понедельника по субботу с 9:00 до 20:00, воскресенье выходной</dd></div>
         <div><dt>Телефон</dt><dd><a href="tel:+74212680898">+7 (4212) 68-08-98</a></dd></div>
-        <div><dt>Max</dt><dd><a href="https://max.ru/u/f9LHodD0cOJQIaAeJLzGZn3WNg1yB6DM3z_NUYtXy8ZZ6Onxty7V4PCN0Yo" target="_blank" rel="noopener">+7 909 802-08-98</a></dd></div>
+        <div><dt>MAX</dt><dd><a href="https://max.ru/u/f9LHodD0cOJQIaAeJLzGZn3WNg1yB6DM3z_NUYtXy8ZZ6Onxty7V4PCN0Yo" target="_blank" rel="noopener">+7 909 802-08-98</a></dd></div>
         <div><dt>Почта</dt><dd><a href="mailto:stomekspert@mail.ru">stomekspert@mail.ru</a></dd></div>
       </dl>
       <div class="actions"><a class="btn" href="tel:+74212680898" data-book>Записаться на приём</a><a class="tlink" href="https://yandex.ru/maps/org/stomekspert/235943403101/" target="_blank" rel="noopener">Маршрут в Яндекс Картах</a></div>
     </div>
-    <iframe class="map" src="https://yandex.ru/map-widget/v1/?oid=235943403101&z=16" title="Клиника на карте" loading="lazy"></iframe>
+    <div class="location-view">
+        <img src="assets/facade.webp" alt="Вход в клинику со стороны Волочаевской улицы" width="800" height="601" loading="lazy">
+        <details class="external-widget"><summary>Показать карту здесь</summary>
+          <template><iframe src="https://yandex.ru/map-widget/v1/?oid=235943403101&amp;z=16" title="Стомэксперт на Яндекс Картах" loading="lazy"></iframe></template>
+        </details>
+      </div>
   </div>
 </section>
 </main>
@@ -291,11 +311,12 @@
     <img src="assets/logo.png" alt="Стомэксперт" width="168" height="40" loading="lazy">
     <div class="foot-legal"><p class="legal">ООО «СТОМЭКСПЕРТ»<br>ИНН 2700035549<br>ОГРН 1242700012268<br>Лицензия № Л041-01189-27/02061832 от 02.04.2025, выдана Министерством здравоохранения Хабаровского края</p>
 <p class="legal">Имеются противопоказания, необходима консультация специалиста.<br>Информация на сайте не является публичной офертой. Приём пациентов от 18 лет.</p></div>
-    <nav class="foot-links" aria-label="Ссылки"><a href="#prices">Цены</a><a href="#doctors">Врачи</a><a href="#contacts">Контакты</a><a href="https://vk.com/stomekspert27" target="_blank" rel="noopener">ВКонтакте</a></nav>
+    <nav class="foot-links" aria-label="Ссылки"><a href="#prices">Цены</a><a href="#doctors">Врачи</a><a href="#contacts">Контакты</a><a href="../pacientam/">Документы клиники</a><a href="../#patient">Демокабинет пациента</a><a href="https://vk.com/stomekspert27" target="_blank" rel="noopener">ВКонтакте</a></nav>
   </div>
 </footer>
-<script src="assets/data.js"></script>
-<script src="assets/booking.js"></script>
+<script src="assets/visit.js?rev=20261210" defer></script>
+<script src="assets/data.js?rev=20261210"></script>
+<script src="assets/booking.js?rev=20261210" data-max-draft></script>
 
 </body>
 </html>

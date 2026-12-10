@@ -3,83 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex,nofollow">
   <title>Стомэксперт · Варианты сайта</title>
+  <link rel="icon" href="../redesign/assets/logo.png">
+  <link rel="stylesheet" href="../assets/design.css?rev=20261210">
   <style>
-    :root {
-      --paper: #fcfdfd;
-      --ink: #0f2426;
-      --rule: #dce8e8;
-      --accent: #00747e;
-      --hover: #edf5f5;
-    }
-
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 16px/1.5 system-ui, sans-serif;
+    body { margin: 0; background: var(--clinic-paper); color: var(--clinic-ink); font: 1.1rem/1.45 var(--clinic-sans); }
+    main { width: min(1120px, calc(100% - 2 * var(--clinic-gutter))); margin: auto; padding-block: clamp(24px, 4vw, 56px); }
+    header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--clinic-ink); }
+    header > * { min-width: 0; max-width: 100%; }
+    header img { width: 168px; height: auto; }
+    h1 { margin: 0; font-size: clamp(2.2rem,4vw,3.8rem); line-height: 1; font-weight: 560; letter-spacing: -.045em; }
+    h2 { margin: 0; font-size: clamp(1.7rem,2.4vw,2.45rem); line-height: 1.1; font-weight: 560; letter-spacing: -.035em; }
+    p { margin: .55rem 0 0; color: var(--clinic-muted); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--clinic-focus); outline-offset: 4px; }
+    a:hover h2 { color: var(--clinic-accent); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+    .feature { display: grid; grid-template-columns: minmax(0,1.8fr) minmax(0,1fr); align-items: center; gap: var(--clinic-gap); padding-block: 28px; border-bottom: 1px solid var(--clinic-line); }
+    .shot { display: block; width: 100%; height: auto; border: 1px solid var(--clinic-line); border-radius: var(--clinic-radius-photo); }
+    .feature h2 { font-size: clamp(2rem,3.7vw,3.25rem); }
+    .open { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin-top: 12px; color: var(--clinic-accent); font-weight: 600; }
+    .others { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--clinic-gap); padding-top: 28px; }
+    .others .shot { margin-bottom: 16px; }
+    @media (min-width: 960px) {
+      .others { grid-template-columns: repeat(3, minmax(0,1fr)); }
     }
-
-    main {
-      width: min(660px, 100% - 40px);
-      margin-inline: auto;
-      padding-block: clamp(32px, 8vw, 88px);
+    @media (max-width: 650px) {
+      header { align-items: start; flex-direction: column-reverse; gap: 24px; }
+      .feature, .others { grid-template-columns: minmax(0,1fr); }
+      .feature { gap: 16px; padding-block: 20px; }
+      .others { gap: 30px; padding-top: 22px; }
+      .others a + a { border-top: 1px solid var(--clinic-line); padding-top: 20px; }
     }
-
-    .logo {
-      display: block;
-      width: 200px;
-      height: auto;
-    }
-
-    h1 {
-      margin: 28px 0 24px;
-      font-size: clamp(29px, 5vw, 45px);
-      line-height: 1.12;
-      letter-spacing: -.025em;
-      overflow-wrap: break-word;
-      text-wrap: balance;
-    }
-
-    ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      border-block-start: 1px solid var(--rule);
-    }
-
-    li {
-      border-block-end: 1px solid var(--rule);
-    }
-
-    a {
-      display: block;
-      padding: 14px 12px;
-      color: var(--accent);
-      text-underline-offset: 3px;
-    }
-
-    a:hover { background: var(--hover); }
-
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
-    }
-
   </style>
 </head>
 <body>
   <main>
-    <img class="logo" src="../redesign/assets/logo.png" width="200" height="30" alt="Стомэксперт">
-    <h1>Варианты сайта</h1>
-    <ul>
-      <li><a href="../redesign/">Светлый вариант A</a></li>
-      <li><a href="../redesign/variant-c.html">Тёмный вариант C</a></li>
-      <li><a href="../">Многостраничное демо</a></li>
-    </ul>
+    <header>
+      <h1>Варианты сайта</h1>
+      <img src="../redesign/assets/logo.png" width="300" height="45" alt="Стомэксперт">
+    </header>
+    <a class="feature" href="../redesign/">
+      <img class="shot" src="light.webp?rev=d2855116f1" width="960" height="600" alt="">
+      <div><h2>Светлый вариант A</h2><p>Клиника на Волочаевской. Фотографии приёма, каталог услуг с ценами и выбор врача.</p><span class="open">Открыть вариант A <span aria-hidden="true">→</span></span></div>
+    </a>
+    <div class="others">
+      <a href="../redesign/variant-b.html">
+        <img class="shot" src="cabinet.webp" width="960" height="600" alt="" loading="lazy">
+        <h2>Светлый вариант B</h2><p>Крупный снимок кабинета, цены и памятка перед первым визитом.</p><span class="open">Открыть вариант B <span aria-hidden="true">→</span></span>
+      </a>
+      <a href="../redesign/variant-c.html">
+        <img class="shot" src="dark.webp" width="960" height="600" alt="" loading="lazy">
+        <h2>Тёмный вариант C</h2><p>Три вопроса для выбора направления и расчёт стоимости имплантации.</p><span class="open">Открыть вариант C <span aria-hidden="true">→</span></span>
+      </a>
+      <a href="../">
+        <img class="shot" src="clinic.webp" width="960" height="600" alt="" loading="lazy">
+        <h2>Многостраничное демо</h2><p>Страницы направлений, поиск, кабинет пациента и рабочее место администратора.</p><span class="open">Открыть демо <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
   </main>
 </body>
 </html>

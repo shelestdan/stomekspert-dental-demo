@@ -6,354 +6,35 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Стомэксперт — стоматология для взрослых в Хабаровске · Вариант A</title>
 <meta name="description" content="Стоматология «Стомэксперт» на Волочаевской, 10: лечение, имплантация под ключ за 64 300 ₽, протезирование, пародонтология. Консультация до 12:00 бесплатно.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#0f2426;--muted:#5b6d6f;--line:#e2eaea;--soft:#f2f7f7;--bg:#fff;
-  --teal:#00a3af;--teal-ink:#007d87;--deep:#0b3a3e;--warm:#ff8a3d;
-  --surface:#fbfdfd;--error:#ab2439;--dialog-backdrop:rgb(8 28 30 / .54);
-  --r:22px;--r-s:14px;--wrap:1240px;
-  --shadow:0 1px 2px rgba(15,36,38,.06),0 8px 24px -12px rgba(15,36,38,.18);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-html.bk-lock,html:has(.mm[open]){overflow:hidden}
-body{margin:0;font:400 16px/1.55 Onest,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;font-weight:600}
-p{margin:0}
-.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
-:focus-visible{outline:2px solid var(--teal-ink);outline-offset:3px}
-.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink)}
-.h2{font-size:clamp(30px,4vw,46px)}
-.sub{color:var(--muted);max-width:60ch;margin-top:12px}
-.sec{padding:clamp(64px,8vw,112px) 0}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
-.more{font-weight:600;color:var(--teal-ink);text-decoration:none;white-space:nowrap}
-.more:hover{text-decoration:underline}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;border:0;font-weight:600;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s}
-.btn:active{transform:scale(.97)}
-.btn-main{background:var(--teal-ink);color:#fff}
-.btn-main:hover{background:var(--deep)}
-.btn-ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
-.tnum{font-variant-numeric:tabular-nums}
-
-/* top + header */
-.top{background:var(--deep);color:#cfe3e4;font-size:13px}
-.top .wrap{display:flex;gap:24px;align-items:center;height:36px}
-.top a{text-decoration:none}.top a:hover{color:#fff}
-.top .sp{margin-left:auto}
-.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
-.hdr.scrolled{border-color:var(--line)}
-.hdr .wrap,.mm-top{display:flex;align-items:center;gap:clamp(16px,1.8vw,28px);height:76px}
-.logo{flex:none}
-.logo img,.mm-top img{height:30px;width:auto}
-.nav{display:flex;gap:4px}
-.nav a{padding:8px 10px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
-.nav a:hover{background:var(--soft)}
-.hdr .ph{flex:none;margin-left:auto;text-align:right;text-decoration:none;line-height:1.2}
-.hdr .ph b{display:block;font-weight:600;font-size:17px}
-.hdr .ph small{color:var(--muted);font-size:12px}
-.hdr .btn{height:46px}
-.burger,.mm-close{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface)}
-.burger{display:none}
-.mm-close{display:grid;place-items:center}
-
-/* hero */
-.hero{padding-top:28px}
-.hero-heading .kicker{display:inline-flex;gap:8px;align-items:center;color:var(--muted)}
-.dot{flex:none;width:8px;height:8px;border-radius:50%;background:#18b26b;box-shadow:0 0 0 4px rgba(24,178,107,.18)}
-.hero h1{font-size:clamp(35px,3.55vw,52px);margin:10px 0 22px}
-.hero h1 span{color:var(--teal-ink)}
-.hero-photo{position:relative;height:clamp(248px,28vw,390px);overflow:hidden;border-radius:10px;background:var(--soft);touch-action:pan-y}
-.hero-slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:4px;opacity:0;visibility:hidden;transition:opacity .32s ease,visibility 0s linear .32s}
-.hero-slide[aria-hidden=false]{opacity:1;visibility:visible;transition-delay:0s}
-.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
-.hero-slide img+img{object-position:center 55%}
-.hero-slide:last-child img:first-child{object-position:center 65%}
-.hero-slide:last-child img+img{object-position:center 38%}
-#heroGallery{position:relative}
-.hero-keys{position:absolute;inset:auto 12px 12px auto;display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 24px);padding:4px;border-radius:8px;background:var(--surface)}
-.hero-keys[hidden]{display:none}
-.hero-keys:not(:focus-within),.hero-announcement{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.hero-keys button{min-width:44px;min-height:44px;padding:0 8px;border:0;border-radius:4px;background:none;color:var(--teal-ink);font-size:14px;font-weight:600}
-.hero-keys button:hover{background:var(--soft)}
-.hero-keys .hero-arrow{padding:0;font-size:23px}
-.hero-details{margin-top:12px;padding-inline:clamp(16px,2.2vw,28px);border-radius:10px;background:var(--soft)}
-.hero-main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;padding-block:16px}
-.hero-main p{color:var(--ink);max-width:62ch;text-wrap:pretty}
-.hero-cta{display:flex;justify-content:flex-end}
-.hero-cta .btn-main{min-height:48px;height:auto;padding:8px 20px;border-radius:8px;text-align:center;line-height:1.25}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(12px,2vw,24px);border-top:1px solid var(--line)}
-.facts>a{min-height:48px;padding-block:12px;text-decoration:none;line-height:1.35}
-.facts b{display:block;font-weight:600;font-size:16px}
-.facts>a:hover b,.facts>a:focus-visible b{color:var(--teal-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.facts small{color:var(--muted);font-size:13px}
-
-/* intents */
-.intents{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.intent{display:flex;flex-direction:column;gap:22px;justify-content:space-between;text-align:left;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;min-height:150px;transition:border-color .15s,transform .15s,box-shadow .15s}
-.intent:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:var(--shadow)}
-.intent svg{width:30px;height:30px;color:var(--teal-ink)}
-.intent b{font-weight:600;font-size:16px;line-height:1.25}
-.intent small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-
-/* services */
-.svc-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-.svc-tab{display:flex;flex-direction:column;justify-content:space-between;gap:28px;text-align:left;padding:16px;border-radius:18px;border:1px solid var(--line);background:#fff;transition:background .2s,color .2s,border-color .2s}
-.svc-tab .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.svc-tab .pill{background:var(--soft);color:var(--teal-ink);padding:3px 8px;border-radius:999px;font-weight:600;white-space:nowrap}
-.svc-tab b{font-weight:600;font-size:17px;line-height:1.2}
-.svc-tab:hover{border-color:#bcd3d4}
-.svc-tab[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
-.svc-tab[aria-selected=true] .row{color:#9cc0c2}
-.svc-tab[aria-selected=true] .pill{background:rgba(255,255,255,.12);color:#fff}
-.svc-panel{margin-top:14px;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding:36px;border-radius:28px;background:var(--soft);border:1px solid var(--line)}
-.svc-panel h3{font-size:clamp(28px,3.2vw,40px);margin:10px 0 14px}
-.svc-panel .lead{color:#3c5153;max-width:50ch}
-.svc-doc{display:flex;gap:14px;align-items:center;margin-top:26px;padding:12px;background:#fff;border-radius:16px;border:1px solid var(--line);max-width:420px}
-.svc-doc img{width:56px;height:56px;border-radius:12px;object-fit:cover}
-.svc-doc small{display:block;color:var(--muted);font-size:13px}
-.svc-doc b{font-weight:600}
-.svc-actions{display:flex;gap:16px;align-items:center;margin-top:26px;flex-wrap:wrap}
-.plist{background:#fff;border-radius:20px;padding:10px 22px;border:1px solid var(--line);align-self:start}
-.plist h4{margin:12px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.prow{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.prow:first-of-type{border-top:0}
-.prow b{white-space:nowrap;font-weight:600}
-.svc-panel[data-anim]{animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}}
-
-/* implant */
-.imp{background:var(--deep);color:#e8f2f2;border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;overflow:hidden}
-.imp::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(0,163,175,.45),transparent 70%)}
-.imp .kicker{color:#7fd6dc}
-.imp h2{color:#fff}
-.imp .sub{color:#a9c4c6}
-.imp ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
-.imp li{display:flex;gap:12px;align-items:flex-start}
-.imp li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:rgba(127,214,220,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%237fd6dc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.calc{position:relative;min-width:0;background:var(--surface);color:var(--ink);border-radius:24px;padding:clamp(16px,3vw,28px)}
-.calc .prow span{min-width:0;color:var(--muted);overflow-wrap:anywhere}
-.calc-total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px;border-top:2px solid var(--ink);margin-top:4px}
-.calc-total b{font-size:34px;letter-spacing:-.03em}
-.calc-month{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:14px;margin-bottom:16px}
-.calc .btn{width:100%;min-height:48px;height:auto;padding:8px 12px;text-align:center}
-.calc .fine{font-size:12px;color:var(--muted);margin-top:12px}
-
-/* doctors */
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
-.doc{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
-.doc:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
-.doc img{aspect-ratio:4/5;object-fit:cover;object-position:center top;width:100%;height:auto;background:#cde9eb}
-.doc-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.doc-b .exp{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-ink)}
-.doc-b h3{font-size:18px;line-height:1.25}
-.doc-b p{font-size:14px;color:var(--muted);margin-bottom:8px}
-.doc-chief{display:block;color:var(--ink);font-weight:600}
-.doc-b .btn{margin-top:auto;min-height:44px;font-size:14px;align-self:flex-start}
-.doc[hidden]{display:none}
-
-/* promos */
-.promos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;border-block:1px solid var(--line);background:var(--line)}
-.promo{padding:20px;background:var(--bg);display:flex;flex-direction:column;gap:8px;border:0;text-align:left}
-.promo:first-child{background:var(--soft)}
-.promo:hover{background:#e8f4f4}
-.promo:focus-visible{outline-offset:-3px}
-.promo .tag{font-size:12px;font-weight:600;color:var(--teal-ink)}
-.promo h3{font-size:18px;margin-top:6px}
-.promo .pr{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
-.promo .pr b{font-size:26px;letter-spacing:-.02em}
-.promo .pr s{color:var(--muted);font-size:14px}
-.promo p{font-size:13px;color:var(--muted)}
-
-/* trust */
-.trust{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(28px,5vw,70px);row-gap:24px;align-items:start}
-.trust-heading{grid-column:1/-1}
-.trust-heading h2{margin-top:8px}
-.trust-list{margin:0;border-bottom:1px solid var(--line)}
-.trust-list div{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
-.trust-list dt{font-weight:600}
-.trust-list dd{margin:0}
-.trust-list small{color:var(--muted);font-size:14px;line-height:1.45;display:block}
-.trust-front{margin:0}
-.trust-front img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
-.trust-front figcaption{padding-top:8px;font-size:13px;color:var(--muted)}
-.trust-room{width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:center 62%;border-radius:8px;margin-top:16px}
-
-/* reviews */
-.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.rate{padding:26px;border-radius:22px;border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;gap:6px}
-a.rate:hover{border-color:var(--teal)}
-.rate b{font-size:52px;font-weight:600;letter-spacing:-.04em;line-height:1}
-.rate .stars{color:#f5a524;letter-spacing:2px}
-.rate span{font-weight:600}
-.rate small{color:var(--muted)}
-
-/* faq */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:18px;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:400;color:var(--teal-ink);transition:transform .2s}
-details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-details p{padding:0 40px 22px 0;color:var(--muted)}
-
-/* contacts */
-.contact{display:grid;grid-template-columns:1fr 1.3fr;border-radius:28px;overflow:hidden;border:1px solid var(--line)}
-.contact-info{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:22px}
-.contact dl{margin:0;display:grid;gap:16px}
-.contact dt{font-size:13px;color:var(--muted)}
-.contact dd{margin:2px 0 0;font-weight:600;font-size:18px}
-.contact dd a{text-decoration:none}
-.contact iframe{width:100%;height:100%;min-height:420px;border:0;display:block;background:var(--soft)}
-
-/* footer */
-.foot{background:#0a1f21;color:#a3b7b8;margin-top:clamp(64px,8vw,112px);padding:56px 0 110px;font-size:14px}
-.foot-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
-.foot strong{color:#fff;display:block;margin-bottom:12px;font-weight:600}
-.foot a{text-decoration:none;display:block;padding:3px 0}.foot a:hover{color:#fff}
-.foot .legal{border-top:1px solid #1d3638;margin-top:40px;padding-top:24px;font-size:12px;line-height:1.6;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-
-/* mobile bar */
-.mbar{display:none}
-
-/* booking dialog */
-.bk{border:0;padding:0;border-radius:var(--r-s);width:min(520px,100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:var(--surface);color:var(--ink)}
-.bk::backdrop{background:var(--dialog-backdrop)}
-.bk[open]{animation:pop .25s ease}
-@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
-.bk-form{padding:clamp(16px,5vw,28px)}
-.bk-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.bk h2{font-size:clamp(23px,5vw,28px);min-width:0;overflow-wrap:break-word;text-wrap:balance}
-.bk-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px}
-.bk-body{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.bk-guide{color:var(--muted);font-size:14px;text-wrap:pretty}
-.bk-f{display:grid;gap:4px;min-width:0;font-size:14px;font-weight:500;border:0;padding:0;margin:0}
-.bk-f input:not([type=radio]),.bk-f select,.bk-message{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;font-size:16px;background:var(--surface);color:var(--ink)}
-.bk-f input:not([type=radio]),.bk-f select{min-height:48px}
-.bk-f input[aria-invalid=true]{border-color:var(--error)}
-.bk-time{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.bk-time legend{margin-bottom:4px}
-.bk-time label{position:relative}
-.bk-time input{position:absolute;opacity:0}
-.bk-time span{display:block;min-height:44px;height:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-weight:600;cursor:pointer;line-height:1.25}
-.bk-time small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.bk-time input:checked+span{border-color:var(--teal-ink);background:var(--soft)}
-.bk-time input:focus-visible+span{outline:2px solid var(--teal-ink);outline-offset:2px}
-.bk-err{color:var(--error);font-size:14px}
-.bk-err:empty{display:none}
-.bk-submit{min-height:48px;padding:8px 12px;border-radius:8px;border:0;background:var(--teal-ink);color:var(--soft);font-weight:600;font-size:16px}
-.bk-submit:hover{background:var(--deep)}
-.bk-fine{font-size:13px;color:var(--muted)}
-.bk-done{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.bk-done[hidden],.bk-body[hidden]{display:none}
-.bk-done h3{font-size:22px;min-width:0;overflow-wrap:break-word;text-wrap:balance}
-.bk-done p{color:var(--muted)}
-.bk-done a.bk-submit{display:grid;place-items:center;text-decoration:none}
-.bk-message{resize:vertical}
-.bk-close,.bk-draft-actions a{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--teal-ink);font:inherit;text-decoration:underline;text-underline-offset:3px}
-.bk-close:hover,.bk-draft-actions a:hover{color:var(--deep)}
-.bk-draft-actions{display:flex;flex-wrap:wrap;gap:0 16px}
-.bk-copy-status:empty{position:absolute}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:1200px){
-  .nav{display:none}.burger{display:grid;place-items:center}
-}
-@media (max-width:1100px){
-  .intents{grid-template-columns:repeat(3,1fr)}
-  .promos{grid-template-columns:repeat(2,1fr)}
-  .promo:first-child{grid-column:span 2}
-}
-@media (max-width:860px){
-  html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-  .top{display:none}
-  .hdr .wrap,.mm-top{height:64px;gap:12px}
-  .hdr .ph,.hdr .btn{display:none}
-  .burger{margin-left:auto}
-  .hero{padding-top:12px}
-  .hero-heading .kicker{font-size:12px;letter-spacing:.04em}
-  .hero h1{font-size:clamp(29px,5.3vw,44px);margin-bottom:16px}
-  .hero h1 span{display:block}
-  .hero-photo{height:clamp(184px,47vw,310px)}
-  .hero-main{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:16px 8px}
-  .hero-cta{justify-content:flex-start}
-  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .facts>a:nth-child(n+3){border-top:1px solid var(--line)}
-  .intents{grid-template-columns:repeat(2,1fr)}
-  .svc-panel,.imp,.trust,.faq,.contact{grid-template-columns:1fr}
-  .svc-panel{padding:22px}
-  .rates{grid-template-columns:1fr}
-  .trust-room{aspect-ratio:2/1}
-  .foot-g{grid-template-columns:1fr 1fr}
-  .mbar{display:block;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:50;padding:8px;background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
-  .mbar button{width:100%;min-height:48px;border-radius:16px;font-weight:600;font-size:14px;border:0;background:var(--teal-ink);color:var(--soft)}
-  .mbar button:hover{background:var(--deep)}
-}
-@media (min-width:600px) and (max-width:860px) and (max-height:520px) and (orientation:landscape){
-  .hero h1{font-size:clamp(28px,4vw,34px)}
-  .hero-photo{height:180px}
-}
-@media (max-width:520px){
-  .hero-cta .btn-main{width:100%;padding-inline:16px}
-  .docs{grid-template-columns:minmax(0,1fr)}
-  .doc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start;gap:14px;padding-bottom:16px;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:visible}
-  .doc:hover{box-shadow:none;transform:none}
-  .doc img{border-radius:10px}
-  .doc-b{padding:0;min-width:0}
-  .doc-b h3{font-size:16px;overflow-wrap:anywhere}
-  .doc-b .btn{height:auto;max-width:100%;padding:6px 10px;text-align:center;line-height:1.2}
-  .promos{grid-template-columns:1fr}.promo:first-child{grid-column:auto}
-  .trust-list div{grid-template-columns:minmax(0,1fr);gap:4px}
-  .bk-time span{font-size:13px;padding:8px 4px}
-  .foot-g{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-
-/* mobile menu */
-.mm{position:fixed;inset:var(--menu-top,0px) 0 0;width:100%;height:calc(100dvh - var(--menu-top,0px));max-width:none;max-height:none;margin:0;border:0;background:var(--surface);color:var(--ink);padding:0;overflow:clip}
-.mm::backdrop{background:transparent}
-.mm[open]{display:flex;flex-direction:column}
-.mm-top{flex:none;justify-content:space-between}
-.mm-top img{flex:none}
-.mm-content{display:flex;flex-direction:column;gap:8px;min-height:0;padding:4px 0 20px;overflow-y:auto;overscroll-behavior:contain}
-.mm-content :focus-visible{outline-offset:-2px}
-.mm-links{display:grid;gap:8px}
-.mm a.l{font-size:24px;font-weight:600;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--line)}
-.mm-content>.btn{flex:none;margin-top:8px}
-</style>
+<link rel="icon" href="assets/logo.png">
+<link rel="preload" as="image" href="assets/treatment.webp" imagesrcset="assets/treatment-480.webp 480w, assets/treatment.webp 960w" imagesizes="(max-width:760px) 60vw, (max-width:1500px) 55vw, 800px" fetchpriority="high">
+<link rel="stylesheet" href="../assets/design.css?rev=20261210">
+<link rel="stylesheet" href="css/a/tokens.css?rev=20261210">
+<link rel="stylesheet" href="css/a/base.css?rev=20261210">
+<link rel="stylesheet" href="css/a/page.css?rev=ee9f1b29b5">
+<link rel="stylesheet" href="css/booking.css?rev=20261210">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 
-<div class="top"><div class="wrap">
-  <span>Хабаровск, Волочаевская, 10</span>
-  <span>Пн–Сб 9:00–20:00</span>
-  <span>Только взрослые пациенты, 18+</span>
-  <a class="sp" id="maxTop" href="#" target="_blank" rel="noopener">Написать в Max</a>
-  <a href="#reviews">★ 4.9 на ПроДокторов</a>
-</div></div>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M7.7 3.8 10 8.3 7.9 10a14.6 14.6 0 0 0 6.1 6.1l1.7-2.1 4.5 2.3-.5 3.2c-.1.7-.7 1.2-1.4 1.2A17.2 17.2 0 0 1 3.3 5.7c0-.7.5-1.3 1.2-1.4z"/></symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19.2 9.8c0 5-7.2 11-7.2 11s-7.2-6-7.2-11a7.2 7.2 0 1 1 14.4 0z"/><circle cx="12" cy="9.8" r="2.35"/></symbol>
+  <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.3 2"/></symbol>
+  <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M5.2 16.8a7.8 7.8 0 0 1-1.6-4.9C3.6 7.3 7.2 4 12.1 4s8.4 3.3 8.4 7.9-3.5 8-8.4 8c-1.6 0-3.1-.4-4.4-1.1l-4.1 1.3z"/></symbol>
+  <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m8.4 5 7.2 7-7.2 7"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.4 4.4 4.4L19 7.2"/></symbol>
+  <symbol id="icon-external" viewBox="0 0 24 24"><path d="m6.8 17.2 10.4-10.4M7.3 6.8h9.9v9.9"/></symbol>
+</svg>
 
 <header class="hdr" id="hdr"><div class="wrap">
-  <a class="logo" href="#" aria-label="Стомэксперт — на главную"><img src="assets/logo.png" alt="Стомэксперт" width="200" height="30"></a>
+  <a class="logo" href="#main" aria-label="Стомэксперт — на главную"><img src="assets/logo.png" alt="Стомэксперт" width="200" height="30"></a>
   <nav class="nav" aria-label="Основное меню">
     <a href="#services">Услуги и цены</a><a href="#implant">Имплантация</a><a href="#doctors">Врачи</a><a href="#promos">Акции</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
   </nav>
-  <a class="ph" href="tel:+74212680898"><b class="tnum">+7 (4212) 68-08-98</b><small>поможем записаться к врачу</small></a>
+  <a class="ph icon-link" href="tel:+74212680898"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-phone"/></svg><b class="tnum">+7 (4212) 68-08-98</b></a>
   <button class="btn btn-main" data-book>Записаться</button>
+  <a class="mobile-price" href="#services">Цены</a>
   <button class="burger" aria-label="Открыть меню" aria-controls="mm" aria-expanded="false" aria-haspopup="dialog" id="burger"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 14h14"/></svg></button>
 </div></header>
 
@@ -367,79 +48,93 @@ details p{padding:0 40px 22px 0;color:var(--muted)}
       <a class="l" href="#services">Услуги и цены</a><a class="l" href="#implant">Имплантация под ключ</a><a class="l" href="#doctors">Врачи</a><a class="l" href="#promos">Акции</a><a class="l" href="#reviews">Отзывы</a><a class="l" href="#faq">Вопросы</a><a class="l" href="#contacts">Контакты</a>
     </nav>
     <a class="btn btn-ghost" href="tel:+74212680898">+7 (4212) 68-08-98</a>
+    <a class="more maxLink" href="#contacts">Написать в MAX</a>
     <button class="btn btn-main" data-book>Записаться на приём</button>
   </div>
 </dialog>
 
 <main id="main">
-<section class="hero wrap" aria-label="О клинике">
-  <div class="hero-heading">
-    <p class="kicker"><i class="dot" aria-hidden="true"></i><span id="openNow">Хабаровск · Волочаевская, 10</span></p>
-    <h1>Стоматология для&nbsp;взрослых <span>с&nbsp;ценами под&nbsp;ключ</span></h1>
+<section class="welcome wrap" aria-labelledby="hero-title">
+  <div class="welcome-card">
+    <p class="welcome-place">Хабаровск <span>Приём взрослых</span></p>
+    <h1 id="hero-title">Стоматология<br><span>на Волочаевской</span></h1>
+    <p class="welcome-intro">Лечим зубы и дёсны, ставим импланты и коронки. На консультации врач объяснит варианты и рассчитает стоимость лечения.</p>
+    <button class="btn btn-main" data-book>Записаться на приём</button>
+    <a class="visit-hours" href="#contacts"><span class="visit-address"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg>Волочаевская, 10</span><span id="openNow">Пн–сб, 9:00–20:00</span></a>
   </div>
-  <div id="heroGallery" role="region" aria-roledescription="карусель" aria-label="Фотографии клиники">
-    <div class="hero-photo" id="heroPhotos">
-      <div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="1 из 2" aria-hidden="false" data-caption="Приём и ресепшен">
-        <img src="assets/treatment.webp" alt="Стоматолог на приёме в клинике Стомэксперт" width="960" height="1280" fetchpriority="high">
-        <img src="assets/reception.webp" alt="Ресепшен клиники Стомэксперт" width="960" height="1280">
+  <div class="welcome-gallery" id="heroGallery" role="region" aria-roledescription="карусель" aria-label="Фотографии клиники">
+    <div class="welcome-photos" id="heroPhotos">
+      <div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="1 из 2" aria-hidden="false" data-caption="На приёме в клинике">
+        <img class="place-photo" src="assets/reception.webp" srcset="assets/reception-480.webp 480w, assets/reception.webp 960w" sizes="(max-width:760px) 34vw, (max-width:1500px) 40vw, 580px" alt="Ресепшен на Волочаевской" width="960" height="1280">
+        <img class="care-photo" src="assets/treatment.webp" srcset="assets/treatment-480.webp 480w, assets/treatment.webp 960w" sizes="(max-width:760px) 60vw, (max-width:1500px) 55vw, 800px" alt="Стоматолог осматривает пациента" width="960" height="1280" fetchpriority="high">
       </div>
-      <div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="2 из 2" aria-hidden="true" data-caption="Кабинет и врач клиники">
-        <img src="assets/cabinet-orange.webp" alt="Лечебный кабинет с оранжевым креслом" width="960" height="1280" loading="lazy" decoding="async">
-        <img src="assets/zubova-work.webp" alt="Врач клиники в кабинете" width="960" height="1280" loading="lazy" decoding="async">
-      </div>
-    </div>
-    <div class="hero-keys" id="heroKeys" hidden>
-      <button type="button" id="heroRotation" aria-controls="heroPhotos">Остановить автосмену</button>
-      <button type="button" class="hero-arrow" id="heroPrev" aria-controls="heroPhotos" aria-label="Предыдущий кадр">←</button>
-      <button type="button" class="hero-arrow" id="heroNext" aria-controls="heroPhotos" aria-label="Следующий кадр">→</button>
-      <p class="hero-announcement" id="heroAnnouncement" role="status"></p>
-    </div>
-  </div>
-  <div class="hero-details">
-    <div class="hero-main">
-      <p>Лечим зубы и дёсны, ставим импланты и коронки. На первом приёме врач покажет варианты лечения и рассчитает стоимость — без доплат на кресле.</p>
-      <div class="hero-cta">
-        <button class="btn btn-main" data-book>Записаться на консультацию</button>
+      <div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="2 из 2" aria-hidden="true" data-caption="Кабинет и главный врач">
+        <template>
+        <img class="place-photo" src="assets/cabinet-orange.webp" srcset="assets/cabinet-orange-480.webp 480w, assets/cabinet-orange.webp 960w" sizes="(max-width:760px) 34vw, (max-width:1500px) 40vw, 580px" alt="Кабинет с оранжевым стоматологическим креслом" width="960" height="1280" decoding="async">
+        <img class="care-photo" src="assets/zubova-work.webp" srcset="assets/zubova-work-480.webp 480w, assets/zubova-work.webp 960w" sizes="(max-width:760px) 60vw, (max-width:1500px) 55vw, 800px" alt="Главный врач Татьяна Зубова в кабинете" width="960" height="1280" decoding="async">
+        </template>
       </div>
     </div>
-    <div class="facts">
-      <a href="#implant"><b class="tnum">64 300 ₽</b><small>имплантация под ключ</small></a>
-      <a href="#faq"><b>Рассрочка 0%</b><small>Долями, Т-Банк, маткапитал</small></a>
-      <a href="#reviews"><b>4.9 ★</b><small>ПроДокторов, 150+ отзывов</small></a>
-      <a href="#contacts"><b>Пн–Сб 9–20</b><small>Волочаевская, 10</small></a>
+    <div class="gallery-controls" id="heroKeys" hidden>
+      <span class="gallery-caption" id="photoCaption">На приёме в клинике</span>
+      <button id="heroRotation" type="button" aria-controls="heroPhotos">Остановить автосмену</button>
+      <button id="heroPrev" type="button" aria-controls="heroPhotos" aria-label="Предыдущий кадр"><svg class="ui-icon previous" aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg></button>
+      <button id="heroNext" type="button" aria-controls="heroPhotos" aria-label="Следующий кадр"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg></button>
+      <span class="hero-announcement" id="heroAnnouncement" role="status"></span>
     </div>
   </div>
 </section>
-
-<section class="sec wrap" style="padding-top:24px" aria-labelledby="intent-h">
-  <div class="sec-head">
-    <div><p class="kicker">С чего начать</p><h2 class="h2" id="intent-h">С чем вы пришли?</h2><p class="sub">Выберите ситуацию — покажем подходящее лечение, цены и врача.</p></div>
-  </div>
+<section class="intent-section wrap" aria-labelledby="intent-h">
+  <h2 id="intent-h">Что вас беспокоит?</h2>
   <div class="intents" id="intents"></div>
 </section>
-
-<section class="sec wrap" id="services" style="padding-top:0" aria-labelledby="svc-h">
+<section class="sec wrap" id="services" aria-labelledby="svc-h">
   <div class="sec-head">
-    <div><p class="kicker">Основные направления</p><h2 class="h2" id="svc-h">Услуги и цены</h2><p class="sub">Цены фиксированные и включают анестезию и материалы. Прайс 2026 года.</p></div>
-    <a class="more" href="https://stomatologiya-habarovsk.ru/skolko_stoit_lechenie_zubov_v_habarovske_aktualnye_ceny_v_klinike_stomekspert/" target="_blank" rel="noopener">Весь прайс →</a>
+    <h2 class="h2" id="svc-h">Услуги и цены</h2>
   </div>
-  <div class="svc-tabs" role="tablist" aria-label="Направления" id="svcTabs"></div>
-  <div class="svc-panel" role="tabpanel" id="svcPanel" tabindex="0"></div>
+  <div class="service-directory">
+    <div class="svc-picker" hidden>
+      <label for="svcChoice">Направление лечения</label>
+      <div class="svc-picker-field">
+        <select id="svcChoice" aria-controls="svcPanel"></select>
+        <span class="svc-picker-value" id="svcChoiceText" aria-hidden="true"></span>
+        <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg>
+      </div>
+    </div>
+    <div class="svc-tabs" role="tablist" aria-label="Направления" aria-orientation="vertical" id="svcTabs"></div>
+    <div class="svc-panel" role="tabpanel" id="svcPanel" tabindex="0">
+      <h3 id="svcTitle"></h3>
+      <div class="plist" data-price-list>
+        <div class="plist-head">
+          <h4>Цены в демоверсии</h4>
+          <a class="more icon-link" href="https://stomatologiya-habarovsk.ru/skolko_stoit_lechenie_zubov_v_habarovske_aktualnye_ceny_v_klinike_stomekspert/" target="_blank" rel="noopener" aria-label="Полный прайс на сайте клиники">Полный прайс<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-external"/></svg></a>
+        </div>
+        <dl id="svcPrices"></dl>
+      </div>
+      <p class="lead" id="svcLead"></p>
+      <div class="svc-booking">
+        <div class="svc-doc" id="svcDoctor" hidden>
+          <img alt="" width="46" height="60">
+          <div><b id="svcDoctorName"></b><small id="svcDoctorRole"></small></div>
+        </div>
+        <button class="btn btn-main" type="button" data-book id="svcBook">Записаться на приём</button>
+      </div>
+    </div>
+  </div>
 </section>
-
 <section class="wrap" id="implant" aria-labelledby="imp-h">
-  <div class="imp rv">
+  <div class="imp">
     <div style="position:relative">
       <p class="kicker">Акция до 31.12.2026</p>
-      <h2 class="h2" id="imp-h" style="margin-top:12px">Имплантация зуба под ключ за 64 300 ₽</h2>
-      <p class="sub">Одна понятная цена на восстановление зуба: имплант, формирователь десны и циркониевая коронка. Необходимость диагностики и дополнительных процедур врач укажет в индивидуальном плане.</p>
+      <h2 class="h2" id="imp-h" style="margin-top:12px">Имплантация зуба под ключ</h2>
+      <p class="sub">В пакет входят установка импланта, формирователь десны и циркониевая коронка. Необходимость диагностики и дополнительных процедур врач укажет в индивидуальном плане.</p>
       <ul>
-        <li>Импланты ведущих производителей: Nobel, Straumann, Osstem и другие</li>
+        <li>Системы имплантации: Nobel, Straumann, Osstem и другие</li>
         <li>Можно оплатить частями — рассрочка на 3, 6 или 12 месяцев</li>
         <li>Принимаем оплату материнским капиталом</li>
       </ul>
     </div>
-    <div class="calc">
+    <div class="calc" data-price-list>
       <div id="calcRows"></div>
       <div class="calc-total"><span>Итого</span><b class="tnum" id="total">64 300 ₽</b></div>
       <div class="calc-month"><span>В рассрочку на 12 месяцев</span><span class="tnum" id="month"></span></div>
@@ -451,7 +146,7 @@ details p{padding:0 40px 22px 0;color:var(--muted)}
 
 <section class="sec wrap" id="doctors" aria-labelledby="doc-h">
   <div class="sec-head">
-    <div><p class="kicker">Команда клиники</p><h2 class="h2" id="doc-h">Наши врачи</h2><p class="sub">Стоматологи с высшим медицинским образованием и стажем от 10 лет.</p></div>
+    <h2 class="h2" id="doc-h">Врачи клиники</h2>
     <div class="chips" id="docFilter" role="group" aria-label="Фильтр по специализации"></div>
   </div>
   <div class="docs" id="docs"></div>
@@ -459,44 +154,37 @@ details p{padding:0 40px 22px 0;color:var(--muted)}
 
 <section class="wrap" id="promos" aria-labelledby="pr-h">
   <div class="sec-head">
-    <div><p class="kicker">Предложения клиники</p><h2 class="h2" id="pr-h">Акции</h2></div>
+    <div><h2 class="h2" id="pr-h">Акции в демоверсии</h2></div>
   </div>
-  <div class="promos" id="promoList"></div>
+  <div class="promos" id="promoList" data-price-list></div>
 </section>
 
 <section class="sec wrap" aria-labelledby="tr-h">
   <div class="trust">
-    <div class="trust-heading">
-      <p class="kicker">Почему нам доверяют</p>
-      <h2 class="h2" id="tr-h">Честная цена и понятный план</h2>
-    </div>
+    <div class="trust-heading"><h2 class="h2" id="tr-h">Первый приём</h2></div>
     <figure class="trust-front">
-      <img src="assets/facade.webp" alt="Фасад здания с вывеской Стомэксперт" width="800" height="601" loading="lazy">
-      <figcaption>Вход в клинику на Волочаевской, 10</figcaption>
+      <img src="assets/cabinet.webp" alt="Стоматологическое кресло и оборудование клиники" width="960" height="1280" loading="lazy">
+      <figcaption>Кабинет на Волочаевской, 10</figcaption>
     </figure>
     <div>
       <dl class="trust-list">
-        <div><dt>Цены под ключ</dt><dd><small>Анестезия и материалы уже в стоимости. Без скрытых доплат.</small></dd></div>
-        <div><dt>План до начала лечения</dt><dd><small>На консультации врач покажет варианты и рассчитает стоимость.</small></dd></div>
-        <div><dt>КТ-диагностика</dt><dd><small>Точная оценка кости перед имплантацией и лечением дёсен.</small></dd></div>
-        <div><dt>Лицензия Минздрава</dt><dd><small>№ Л041-01189-27/02061832 от 02.04.2025</small></dd></div>
+        <div><dt>Что взять с собой</dt><dd>Паспорт и снимки зубов, если они у вас есть.</dd></div>
+        <div><dt>Осмотр</dt><dd>Врач выслушает вас и осмотрит зубы и дёсны. Дополнительные исследования обсудит с вами отдельно.</dd></div>
+        <div><dt>План лечения</dt><dd>Вы узнаете, какие есть варианты, сколько стоит каждый этап и с чего можно начать.</dd></div>
+        <div><dt>Лицензия</dt><dd>№ Л041-01189-27/02061832 от 02.04.2025</dd></div>
       </dl>
-      <img class="trust-room" src="assets/cabinet.webp" alt="Лечебный кабинет клиники с синим креслом" width="960" height="1280" loading="lazy">
+      <a class="more" href="../pacientam/">Документы для пациентов →</a>
     </div>
   </div>
 </section>
-
-<section class="wrap" id="reviews" aria-labelledby="rv-h">
-  <div class="sec-head">
-    <div><p class="kicker">Независимые площадки</p><h2 class="h2" id="rv-h">Отзывы пациентов</h2><p class="sub">Читайте отзывы там, где их нельзя отредактировать.</p></div>
-    <a class="more" href="https://prodoctorov.ru/new/rate/lpu/107388/" target="_blank" rel="noopener">Оставить отзыв →</a>
-  </div>
-  <div class="rates" id="rates"></div>
+<section class="wrap review-band" id="reviews" aria-labelledby="rv-h">
+  <h2 class="h2" id="rv-h">Отзывы пациентов</h2>
+  <div class="review-links"><a class="more icon-link" href="https://prodoctorov.ru/habarovsk/lpu/107388-stomekspert/#otzivi" target="_blank" rel="noopener">Читать на ПроДокторов<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-external"/></svg></a>
+  <a class="more icon-link" href="https://prodoctorov.ru/habarovsk/lpu/107388-stomekspert/" target="_blank" rel="noopener">Оставить отзыв через профиль<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-external"/></svg></a></div>
 </section>
-
 <section class="sec wrap" id="faq" aria-labelledby="faq-h">
   <div class="faq">
-    <div><p class="kicker">Вопросы</p><h2 class="h2" id="faq-h" style="margin-top:12px">Частые вопросы перед первым визитом</h2><p class="sub">Не нашли ответ? Позвоните — администратор подскажет и запишет к нужному врачу.</p><a class="btn btn-ghost" style="margin-top:24px" href="tel:+74212680898">+7 (4212) 68-08-98</a></div>
+    <div><h2 class="h2" id="faq-h" style="margin-top:12px">Вопросы перед приёмом</h2><p class="sub">Другой вопрос можно задать администратору по телефону.</p><a class="btn btn-ghost" style="margin-top:24px" href="tel:+74212680898">+7 (4212) 68-08-98</a></div>
     <div id="faqList"></div>
   </div>
 </section>
@@ -504,16 +192,21 @@ details p{padding:0 40px 22px 0;color:var(--muted)}
 <section class="wrap" id="contacts" aria-labelledby="ct-h">
   <div class="contact">
     <div class="contact-info">
-      <div><p class="kicker">Контакты</p><h2 class="h2" id="ct-h" style="margin-top:12px">Как нас найти</h2></div>
+      <div><h2 class="h2" id="ct-h" style="margin-top:12px">Как нас найти</h2></div>
       <dl>
-        <div><dt>Адрес</dt><dd>Хабаровск, ул. Волочаевская, 10</dd></div>
-        <div><dt>Телефон</dt><dd><a class="tnum" href="tel:+74212680898">+7 (4212) 68-08-98</a></dd></div>
-        <div><dt>Написать</dt><dd><a class="maxLink" href="#" target="_blank" rel="noopener">Max · +7 909 802-08-98</a></dd></div>
-        <div><dt>Режим работы</dt><dd>Пн–Сб 9:00–20:00, Вс — выходной</dd></div>
+        <div><dt><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg><span class="sr-only">Адрес</span></dt><dd>Хабаровск, ул. Волочаевская, 10</dd></div>
+        <div><dt><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-phone"/></svg><span class="sr-only">Телефон</span></dt><dd><a class="tnum" href="tel:+74212680898">+7 (4212) 68-08-98</a></dd></div>
+        <div><dt><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-chat"/></svg><span class="sr-only">Написать</span></dt><dd><a class="maxLink" href="#" target="_blank" rel="noopener">MAX · +7 909 802-08-98</a></dd></div>
+        <div><dt><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-clock"/></svg><span class="sr-only">Режим работы</span></dt><dd>Пн–сб, 9:00–20:00<span class="closed-day">В воскресенье закрыто</span></dd></div>
       </dl>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-main" data-book>Записаться</button><a class="btn btn-ghost" href="https://yandex.ru/maps/org/stomekspert/235943403101/" target="_blank" rel="noopener">Маршрут ↗</a></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-main" data-book>Записаться</button><a class="btn btn-ghost icon-link" href="https://yandex.ru/maps/org/stomekspert/235943403101/" target="_blank" rel="noopener">Маршрут<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-external"/></svg></a></div>
     </div>
-    <iframe title="Стомэксперт на Яндекс Картах" loading="lazy" src="https://yandex.ru/map-widget/v1/?oid=235943403101&z=16"></iframe>
+    <div class="location-view">
+        <img src="assets/facade.webp" alt="Вход в клинику со стороны Волочаевской улицы" width="800" height="601" loading="lazy">
+        <details class="external-widget"><summary>Показать карту здесь</summary>
+          <template><iframe src="https://yandex.ru/map-widget/v1/?oid=235943403101&amp;z=16" title="Стомэксперт на Яндекс Картах" loading="lazy"></iframe></template>
+        </details>
+      </div>
   </div>
 </section>
 </main>
@@ -522,8 +215,8 @@ details p{padding:0 40px 22px 0;color:var(--muted)}
   <div class="wrap">
     <div class="foot-g">
       <div><img src="assets/logo-white.png" alt="Стомэксперт" style="height:26px;width:auto;margin-bottom:16px"><p>Стоматология для взрослых в Хабаровске. Лечение, имплантация, протезирование, пародонтология.</p></div>
-      <div><strong>Услуги</strong><a href="#services">Лечение зубов</a><a href="#implant">Имплантация</a><a href="#services">Протезирование</a><a href="#services">Лечение дёсен</a></div>
-      <div><strong>Пациентам</strong><a href="#promos">Акции</a><a href="#doctors">Врачи</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы и ответы</a></div>
+      <div><strong>Услуги</strong><a href="#services" data-direction="therapy">Лечение зубов</a><a href="#implant">Имплантация</a><a href="#services" data-direction="prosthetics">Протезирование</a><a href="#services" data-direction="perio">Лечение дёсен</a></div>
+      <div><strong>Пациентам</strong><a href="#promos">Акции</a><a href="#doctors">Врачи</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы и ответы</a><a href="../pacientam/">Документы клиники</a><a href="../#patient">Демокабинет пациента</a></div>
       <div><strong>Контакты</strong><a href="tel:+74212680898">+7 (4212) 68-08-98</a><a href="mailto:stomekspert@mail.ru">stomekspert@mail.ru</a><a href="https://vk.com/stomekspert27" target="_blank" rel="noopener">ВКонтакте</a><span>Волочаевская, 10</span></div>
     </div>
     <div class="legal">
@@ -533,12 +226,13 @@ details p{padding:0 40px 22px 0;color:var(--muted)}
   </div>
 </footer>
 
-<div class="mbar" aria-label="Быстрые действия">
+<div class="mbar" hidden aria-label="Быстрые действия">
   <button data-book>Записаться</button>
 </div>
 
-<script src="assets/data.js"></script>
-<script src="assets/booking.js" data-max-draft></script>
+<script src="assets/visit.js?rev=20261210" defer></script>
+<script src="assets/data.js?rev=20261210"></script>
+<script src="assets/booking.js?rev=20261210" data-max-draft></script>
 <script>
 const C = CLINIC, $ = s => document.querySelector(s);
 
@@ -550,14 +244,33 @@ const C = CLINIC, $ = s => document.querySelector(s);
   const rotation = $('#heroRotation');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0;
+  let requestedIndex = 0;
+  let lastRequest = 0;
   let timer;
   let inView = false;
   let rotating = true;
   let swipe;
 
-  function showSlide(offset, announce = false) {
-    index = (index + offset + slides.length) % slides.length;
+  async function showSlide(offset, announce = false) {
+    requestedIndex = (requestedIndex + offset + slides.length) % slides.length;
+    const next = requestedIndex;
+    const request = ++lastRequest;
+    const slide = slides[next];
+    const template = slide.querySelector('template');
+    if (template) template.replaceWith(template.content.cloneNode(true));
+    try {
+      await Promise.all([...slide.querySelectorAll('img')].map(img => img.decode()));
+    } catch {
+      if (request === lastRequest) {
+        requestedIndex = index;
+        $('#heroAnnouncement').textContent = 'Не удалось загрузить фото. Попробуйте переключить кадр ещё раз.';
+      }
+      return;
+    }
+    if (request !== lastRequest) return;
+    index = next;
     slides.forEach((slide, i) => slide.setAttribute('aria-hidden', i !== index));
+    $('#photoCaption').textContent = slides[index].dataset.caption;
     if (announce) $('#heroAnnouncement').textContent = `Кадр ${index + 1} из ${slides.length}. ${slides[index].dataset.caption}`;
   }
 
@@ -611,63 +324,99 @@ const C = CLINIC, $ = s => document.querySelector(s);
 }
 const svcById = Object.fromEntries(C.services.map(s => [s.id, s]));
 const docById = Object.fromEntries(C.doctors.map(d => [d.id, d]));
-document.querySelectorAll('.maxLink,#maxTop').forEach(a => a.href = C.maxHref);
+document.querySelectorAll('.maxLink').forEach(a => a.href = C.maxHref);
 
-// Открыто/закрыто сейчас (время Хабаровска, UTC+10)
-(() => {
-  const now = new Date(Date.now() + (new Date().getTimezoneOffset() + 600) * 60000);
-  const h = now.getHours() + now.getMinutes() / 60, day = now.getDay();
-  const open = day !== 0 && h >= 9 && h < 20;
-  $('#openNow').textContent = open ? 'Открыто до 20:00 · Волочаевская, 10' : 'Сейчас закрыто · откроемся в 9:00';
-  if (!open) document.querySelector('.dot').style.cssText = 'background:#9aa;box-shadow:none';
-})();
+const clock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Vladivostok', weekday: 'short', hour: '2-digit', hourCycle: 'h23'});
+const localTime = Object.fromEntries(clock.formatToParts(new Date()).map(part => [part.type, part.value]));
+if (localTime.weekday !== 'Sun' && Number(localTime.hour) >= 9 && Number(localTime.hour) < 20) {
+  $('#openNow').textContent = 'Сегодня до 20:00';
+}
 
-// Интенты
-const icon = p => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const tooth = 'M10 5c-3 0-5 2.5-5 6 0 4 2 6 2.5 10 .4 3 1 6 2.8 6 2 0 1.7-6 5.7-6s3.7 6 5.7 6c1.8 0 2.4-3 2.8-6 .5-4 2.5-6 2.5-10 0-3.5-2-6-5-6-2.5 0-3.5 1.3-6 1.3S12.5 5 10 5z';
 const intents = [
-  ['therapy', 'Болит зуб', 'Кариес, пульпит, каналы', icon(`<path d="${tooth}"/><path d="M16 11v5M16 19v.5"/>`)],
-  ['implant', 'Нет зуба', 'Имплантация под ключ', icon(`<path d="M11 5h10M12 9h8M13 13h6M14 17h4M16 21v6"/>`)],
-  ['prosthetics', 'Нужна коронка', 'Коронки, виниры, протезы', icon(`<path d="M6 14l3-7 4 4 3-6 3 6 4-4 3 7-2 13H8z"/>`)],
-  ['perio', 'Кровоточат дёсны', 'Пародонтология', icon(`<path d="M16 4c4 6 8 10 8 15a8 8 0 01-16 0c0-5 4-9 8-15z"/>`)],
-  ['surgery', 'Удалить зуб', 'В т.ч. зуб мудрости', icon(`<path d="${tooth}"/><path d="M4 4l24 24"/>`)],
-  ['hygiene', 'Чистка и белизна', 'Гигиена, отбеливание', icon(`<path d="M16 4l2.5 7.5L26 14l-7.5 2.5L16 24l-2.5-7.5L6 14l7.5-2.5z"/>`)],
+  ['therapy', 'Болит зуб'], ['implant', 'Не хватает зуба'],
+  ['prosthetics', 'Нужна коронка'], ['perio', 'Кровоточат дёсны'],
+  ['surgery', 'Нужно удалить зуб'], ['hygiene', 'Нужна чистка'],
 ];
-$('#intents').innerHTML = intents.map(([id, t, s, i]) => `<button class="intent rv" data-go="${id}">${i}<span><b>${t}</b><small>${s}</small></span></button>`).join('');
+$('#intents').innerHTML = intents.map(([id, title]) =>
+  `<button type="button" class="intent" data-go="${id}">${title}</button>`
+).join('');
 $('#intents').addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return;
   selectSvc(b.dataset.go, true);
   $('#services').scrollIntoView();
 });
 
-// Услуги: вкладки + панель
-$('#svcTabs').innerHTML = C.services.map((s, i) => `<button class="svc-tab" role="tab" id="t-${s.id}" aria-controls="svcPanel" aria-selected="${i === 1}" tabindex="${i === 1 ? 0 : -1}" data-id="${s.id}"><span class="row"><span>${s.n}</span><span class="pill">${s.from}</span></span><b>${s.title}</b></button>`).join('');
-function selectSvc(id, focus) {
-  const s = svcById[id];
-  document.querySelectorAll('.svc-tab').forEach(t => { const on = t.dataset.id === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
-  const d = s.doctor && docById[s.doctor];
-  const p = $('#svcPanel');
-  p.setAttribute('aria-labelledby', 't-' + id);
-  p.removeAttribute('data-anim'); void p.offsetWidth; p.setAttribute('data-anim', '');
-  p.innerHTML = `
-    <div>
-      <p class="kicker">Направление ${s.n}</p>
-      <h3>${s.title}</h3>
-      <p class="lead">${s.lead}</p>
-      ${d ? `<div class="svc-doc"><img src="assets/${d.img}" alt=""><div><small>Ведёт приём</small><b>${d.name.split(' ').slice(0, 2).join(' ')}</b><small>${d.role}</small></div></div>` : ''}
-      <div class="svc-actions"><button class="btn btn-main" data-book data-service="${s.id}" data-doctor="${s.doctor || ''}">Записаться на приём</button><span style="color:var(--muted);font-size:14px">Консультация до 12:00 — 0 ₽</span></div>
-    </div>
-    <div class="plist"><h4>Популярные услуги и цены</h4>${s.items.map(([n, v]) => `<div class="prow"><span>${n}</span><b class="tnum">${v}</b></div>`).join('')}</div>`;
-  if (focus) document.getElementById('t-' + id).focus({ preventScroll: true });
+const serviceChoice = $('#svcChoice');
+const servicePicker = $('.svc-picker');
+const serviceTabs = $('#svcTabs');
+const servicePanel = $('#svcPanel');
+const compactServices = matchMedia('(max-width: 700px)');
+serviceChoice.replaceChildren(...C.services.map(service => new Option(service.title, service.id)));
+serviceTabs.innerHTML = C.services.map(service => `
+  <button type="button" class="svc-tab" role="tab" id="t-${service.id}" aria-controls="svcPanel" data-id="${service.id}">
+    <b>${service.title}</b><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>
+  </button>`).join('');
+const tabs = [...serviceTabs.querySelectorAll('.svc-tab')];
+
+function syncServiceControls() {
+  const compact = compactServices.matches;
+  const transferFocus = compact ? serviceTabs.contains(document.activeElement) : document.activeElement === serviceChoice;
+  servicePicker.hidden = !compact;
+  serviceTabs.hidden = compact;
+  servicePanel.setAttribute('role', compact ? 'region' : 'tabpanel');
+  servicePanel.setAttribute('aria-labelledby', compact ? 'svcTitle' : 't-' + serviceChoice.value);
+  servicePanel.tabIndex = compact ? -1 : 0;
+  if (transferFocus) {
+    const target = compact ? serviceChoice : document.getElementById('t-' + serviceChoice.value);
+    target.focus({preventScroll: true});
+  }
 }
-$('#svcTabs').addEventListener('click', e => { const t = e.target.closest('.svc-tab'); if (t) selectSvc(t.dataset.id); });
-$('#svcTabs').addEventListener('keydown', e => {
-  const tabs = [...document.querySelectorAll('.svc-tab')], i = tabs.indexOf(document.activeElement);
-  if (i < 0 || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
-  const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+
+function selectSvc(id, focus = false) {
+  const service = svcById[id];
+  if (!service) return;
+  serviceChoice.value = id;
+  $('#svcChoiceText').textContent = service.title;
+  for (const tab of tabs) {
+    const active = tab.dataset.id === id;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
+  $('#svcTitle').textContent = service.title;
+  $('#svcLead').textContent = service.lead;
+  $('#svcPrices').innerHTML = service.items.map(([name, amount]) => {
+    const price = amount.replace(/(\d) (?=\d|₽)/g, '$1\u00a0');
+    return `<div class="prow"><dt>${name}</dt><dd class="tnum">${price}</dd></div>`;
+  }).join('');
+  const doctor = docById[service.doctor];
+  $('#svcDoctor').hidden = !doctor;
+  if (doctor) {
+    $('#svcDoctor img').src = 'assets/' + doctor.img;
+    $('#svcDoctorName').textContent = doctor.name;
+    $('#svcDoctorRole').textContent = doctor.role;
+  }
+  $('#svcBook').dataset.service = id;
+  $('#svcBook').dataset.doctor = service.doctor || '';
+  syncServiceControls();
+  if (focus) {
+    const target = compactServices.matches ? servicePanel : document.getElementById('t-' + id);
+    target.focus({preventScroll: true});
+  }
+}
+serviceChoice.addEventListener('change', () => selectSvc(serviceChoice.value));
+compactServices.addEventListener('change', syncServiceControls);
+serviceTabs.addEventListener('click', e => { const t = e.target.closest('.svc-tab'); if (t) selectSvc(t.dataset.id); });
+serviceTabs.addEventListener('keydown', e => {
+  const i = tabs.indexOf(document.activeElement);
+  if (i < 0 || !['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+  e.preventDefault();
+  const forward = e.key === 'ArrowRight' || e.key === 'ArrowDown';
+  const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (forward ? 1 : -1) + tabs.length) % tabs.length;
+  const n = tabs[next];
   selectSvc(n.dataset.id, true);
 });
 selectSvc('implant');
+document.querySelectorAll('[data-direction]').forEach(link => link.addEventListener('click', () => selectSvc(link.dataset.direction, true)));
 
 // Расчёт восстановления одного зуба
 $('#calcRows').innerHTML = C.implantPack.map(([name, price]) => `<div class="prow"><span>${name}</span><b class="tnum">${rub(price)}</b></div>`).join('');
@@ -680,17 +429,24 @@ const filters = [['all', 'Все'], ['Имплантация', 'Импланта
 $('#docFilter').innerHTML = filters.map(([k, l], i) => `<button class="chip" aria-pressed="${!i}" data-f="${k}">${l}</button>`).join('');
 $('#docs').innerHTML = C.doctors.map(d => {
   const role = d.role.replace(/^Главный врач, /, '<strong class="doc-chief">Главный врач</strong>');
-  return `<article class="doc rv" data-tags="${d.tags.join('|')}"><img src="assets/${d.img}" alt="${d.name}" loading="lazy" width="400" height="500"><div class="doc-b"><span class="exp">${d.exp}</span><h3>${d.name}</h3><p>${role}</p><p>${d.about}</p><button class="btn btn-ghost" data-book data-doctor="${d.id}">Записаться к врачу</button></div></article>`;
+  return `<article class="doc" data-tags="${d.tags.join('|')}"><img src="assets/${d.id === 'zubova' ? 'zubova-work.webp' : d.img}" alt="${d.name}" loading="lazy" width="400" height="500"><div class="doc-b"><h3>${d.name}</h3><p>${role}</p><p>${d.about}</p><button class="btn btn-ghost" data-book data-doctor="${d.id}">Записаться к врачу</button></div></article>`;
 }).join('');
 $('#docFilter').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
+  $('#docs').toggleAttribute('data-filtered', b.dataset.f !== 'all');
   document.querySelectorAll('#docFilter .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
   document.querySelectorAll('.doc').forEach(d => d.hidden = b.dataset.f !== 'all' && !d.dataset.tags.split('|').includes(b.dataset.f));
 });
 
-// Акции, рейтинги, FAQ
-$('#promoList').innerHTML = C.promos.map(p => `<button class="promo rv" data-book data-service="${p.service || ''}"><span class="tag">${p.tag}</span><h3>${p.title}</h3><p>${p.note}</p><span class="pr"><b class="tnum">${p.price}</b>${p.old ? `<s class="tnum">${p.old}</s>` : ''}</span></button>`).join('');
-$('#rates').innerHTML = C.ratings.map(r => `<${r.href ? `a href="${r.href}" target="_blank" rel="noopener"` : 'div'} class="rate rv"><b class="tnum">${r.score}</b>${r.score.includes('%') ? '<span class="stars" aria-hidden="true">&nbsp;</span>' : '<span class="stars" aria-hidden="true">★★★★★</span>'}<span>${r.label}${r.href ? ' ↗' : ''}</span><small>${r.count}</small></${r.href ? 'a' : 'div'}>`).join('');
+// Условия и размер скидки остаются в строке предложения.
+$('#promoList').innerHTML = C.promos.map(promo => {
+  const discount = promo.tag.endsWith('%') && promo.tag !== promo.price ? promo.tag + ' · ' : '';
+  return `<button type="button" class="promo" data-book data-service="${promo.service || ''}">
+    <strong class="promo-title"><span class="sr-only">Записаться по акции. </span>${promo.title}</strong>
+    <span class="promo-note">${discount}${promo.note}</span>
+    <span class="pr"><b class="tnum">${promo.price}</b>${promo.old ? `<s class="tnum"><span class="sr-only">Прежняя цена </span>${promo.old}</s>` : ''}</span>
+  </button>`;
+}).join('');
 $('#faqList').innerHTML = C.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 // Шапка, меню, появление блоков
@@ -704,13 +460,44 @@ burger.onclick = () => {
   burger.setAttribute('aria-expanded', 'true');
 };
 $('#mmClose').onclick = () => mm.close();
-mm.addEventListener('close', () => burger.setAttribute('aria-expanded', mm.open));
-mm.addEventListener('click', e => { if (e.target.closest('a,[data-book]')) mm.close(); });
+let menuTarget;
+mm.addEventListener('close', () => {
+  burger.setAttribute('aria-expanded', String(mm.open));
+  if (!mm.open && !document.querySelector('.bk[open]')) (menuTarget || burger).focus({preventScroll: true});
+  menuTarget = null;
+});
+mm.addEventListener('click', e => {
+  const action = e.target.closest('a,[data-book]');
+  if (!action) return;
+  if (action.hash && action.origin === location.origin) {
+    menuTarget = document.getElementById(action.hash.slice(1));
+    if (menuTarget) menuTarget.tabIndex = -1;
+  }
+  mm.close();
+});
 matchMedia('(max-width:1200px)').addEventListener('change', e => {
   if (!e.matches && mm.open) mm.close();
 });
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
+const dock = $('.mbar');
+const introButton = $('.welcome-card [data-book]');
+const visibleDockExclusions = new Set();
+let pastIntro = false;
+function updateDock() {
+  if (!dock.querySelector(':focus-visible')) dock.hidden = !pastIntro || visibleDockExclusions.size > 0;
+}
+const dockObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.target === introButton) {
+      pastIntro = entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 0);
+    }
+    const hideDock = entry.target.hasAttribute('data-price-list') ? entry.isIntersecting : entry.intersectionRatio >= .9;
+    if (hideDock) visibleDockExclusions.add(entry.target);
+    else visibleDockExclusions.delete(entry.target);
+  }
+  updateDock();
+}, {rootMargin: '-68px 0px 0px', threshold: [0, .9]});
+document.querySelectorAll('main .btn[data-book], main [data-price-list]').forEach(element => dockObserver.observe(element));
+dock.addEventListener('focusout', () => requestAnimationFrame(updateDock));
 </script>
 </body>
 </html>

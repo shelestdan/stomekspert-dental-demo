@@ -1,0 +1,59 @@
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../redesign/assets/fonts/onest-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../redesign/assets/fonts/onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --clinic-paper: #fcfdfc;
+  --clinic-surface: #fff;
+  --clinic-ink: #183337;
+  --clinic-text: #40585a;
+  --clinic-muted: #51666a;
+  --clinic-accent: #086c73;
+  --clinic-dark: #123f45;
+  --clinic-tint: #edf5f3;
+  --clinic-line: #d3e2e0;
+  --clinic-focus: #ab471f;
+  --clinic-error: #9c2e28;
+  --clinic-sans: "Onest", "Segoe UI", Arial, sans-serif;
+  --clinic-serif: Georgia, "Times New Roman", serif;
+  --clinic-gutter: clamp(16px, 4vw, 72px);
+  --clinic-width: 1376px;
+  --clinic-section: clamp(3.75rem, 7.3vw, 7rem);
+  --clinic-title: clamp(2.2rem, 4.1vw, 3.75rem);
+  --clinic-lead: clamp(1.125rem, 1.65vw, 1.5rem);
+  --clinic-space: 1rem;
+  --clinic-gap: clamp(1.25rem, 3vw, 3rem);
+  --clinic-radius: 13px;
+  --clinic-radius-photo: clamp(22px,2.4vw,36px);
+  --clinic-radius-panel: clamp(24px,3vw,46px);
+  --clinic-radius-action: 999px;
+  --clinic-control: 46px;
+  --clinic-speed: 160ms;
+  --clinic-ease: ease-out;
+}
+
+/* Фото входа и прямые ссылки доступны до загрузки внешней карты. */
+.location-view { min-width: 0; align-self: stretch; }
+.location-view > img { display: block; width: 100%; height: auto; aspect-ratio: 1.94; object-fit: cover; object-position: center 61%; }
+.location-view .external-widget, .review-source .external-widget { margin: 0; border: 0; color: inherit; background: transparent; }
+.external-widget summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 0; font: 600 1rem/1.35 var(--clinic-sans); color: inherit; list-style: none; cursor: pointer; }
+.external-widget summary::-webkit-details-marker { display: none; }
+.external-widget summary::after { content: ''; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-right: 6px; }
+.external-widget[open] > summary::after { transform: rotate(225deg); }
+.external-widget iframe { display: block; width: 100%; height: min(390px,65vh); border: 0; }
+
+/* При увеличении текста длинные русские слова переносятся внутри своей колонки. */
+body { overflow-wrap: anywhere; }
+:is(h1,h2,h3,button,summary) { hyphens: manual; }
