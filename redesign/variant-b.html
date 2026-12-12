@@ -7,18 +7,19 @@
   <title>Стоматология для взрослых в Хабаровске | Стомэксперт · B</title>
   <meta name="description" content="Клиника «Стомэксперт» на Волочаевской, 10. Услуги и цены, команда врачей, условия первого визита и оплаты лечения. Демоверсия.">
   <link rel="icon" href="assets/logo.png">
+  <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/design.css?rev=20261210">
-  <link rel="stylesheet" href="css/b/tokens.css?rev=20261212">
-  <link rel="stylesheet" href="css/b/base.css?rev=20261212">
+  <link rel="stylesheet" href="css/b/tokens.css?rev=20261212b">
+  <link rel="stylesheet" href="css/b/base.css?rev=20261212b">
   <link rel="stylesheet" href="css/booking.css?rev=20261210">
-  <link rel="stylesheet" href="css/b/page.css?rev=20261212">
+  <link rel="stylesheet" href="css/b/page.css?rev=20261212b">
 </head>
 <body>
   <a class="skip-b" href="#main">К содержанию</a>
   <header class="top">
     <div class="container top-in">
-      <a class="brand" href="#main" aria-label="Стомэксперт, на главную"><img src="assets/logo.png" alt="Стомэксперт" width="300" height="45"></a>
+      <a class="brand" href="#main" aria-label="Стомэксперт, на главную"><img src="assets/logo-white.png" alt="Стомэксперт" width="300" height="45"></a>
       <nav class="links" aria-label="Разделы сайта">
         <a href="#prices">Услуги и цены</a>
         <a href="#implant">Имплантация</a>
@@ -45,51 +46,55 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="cover" aria-labelledby="hero-h">
-      <div class="cover-art">
-        <img src="css/b/opal.webp" srcset="css/b/opal-720.webp 720w, css/b/opal-960.webp 960w, css/b/opal.webp 1536w" sizes="(max-width:760px) 100vw, 61vw" alt="" width="1536" height="1024" fetchpriority="high">
-      </div>
-      <div class="container cover-in">
-        <div class="cover-text">
-          <a class="location" href="#contacts">
-            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>
-            Хабаровск, Волочаевская, 10
-          </a>
-          <h1 id="hero-h">Стоматология<br>для взрослых</h1>
-          <p>Лечим зубы и дёсны, устанавливаем импланты и коронки. На первом приёме составим план и рассчитаем стоимость.</p>
-          <div class="actions">
-            <a class="btn" href="#prices">Услуги и цены</a>
-            <a class="text-link" href="#pay">Первый приём</a>
-          </div>
+    <div class="container cover">
+      <div class="cover-text">
+        <div class="location">
+          <a href="#contacts">Хабаровск, Волочаевская, 10</a>
+          <span>Пн–сб, 9:00–20:00</span>
         </div>
+        <h1>Стоматология <br>для взрослых</h1>
       </div>
-    </section>
-
-    <section id="prices" class="container treatment-index section" aria-labelledby="pr-h">
-      <div class="index-lead">
-        <h2 id="pr-h">Стоимость лечения</h2>
-        <p>Выберите направление, чтобы узнать цены и записаться к врачу.</p>
-        <a class="text-link" href="https://stomatologiya-habarovsk.ru/skolko_stoit_lechenie_zubov_v_habarovske_aktualnye_ceny_v_klinike_stomekspert/" target="_blank" rel="noopener">Полный прайс клиники</a>
-      </div>
-      <div class="index" id="priceIndex">
-        <noscript>Стоимость процедур указана в полном прайсе клиники. Для записи позвоните по телефону <a href="tel:+74212680898">+7 (4212) 68-08-98</a>.</noscript>
-      </div>
-    </section>
+      <figure class="cover-art">
+        <picture>
+          <source type="image/avif" media="(max-width: 540px)" srcset="css/b/zubova-720.avif">
+          <img src="assets/zubova-work.webp" srcset="assets/zubova-work-480.webp 480w, assets/zubova-work.webp 960w" sizes="(max-width:620px) 90vw, (max-width:900px) 40vw, (max-width:1540px) 43vw, 650px" width="960" height="1280" fetchpriority="high" alt="Татьяна Ивановна Зубова в кабинете на Волочаевской">
+        </picture>
+        <figcaption>
+          <a href="#team-zubova">
+            <span>Татьяна Ивановна Зубова<small>Главный врач, пародонтолог</small></span>
+            <svg class="chevron" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </figcaption>
+      </figure>
+      <section id="prices" class="treatment-index" aria-labelledby="pr-h">
+        <div class="index-lead">
+          <h2 id="pr-h">Услуги и цены</h2>
+          <a class="text-link" href="#pay">Первый приём <svg class="chevron" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <div id="priceIndex">
+          <noscript>Для записи позвоните по телефону <a href="tel:+74212680898">+7 (4212) 68-08-98</a>.</noscript>
+        </div>
+        <a class="text-link full-price" href="https://stomatologiya-habarovsk.ru/skolko_stoit_lechenie_zubov_v_habarovske_aktualnye_ceny_v_klinike_stomekspert/" target="_blank" rel="noopener">Полный прайс клиники <svg class="chevron" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </section>
+    </div>
 
     <section id="implant" class="restoration" aria-labelledby="imp-h">
       <div class="container restoration-in">
-        <div class="model"><img src="css/b/implant.webp" alt="Иллюстрация импланта с коронкой" width="800" height="1000" loading="lazy"></div>
+        <div>
+          <h2 id="imp-h">Имплантация <br>под&nbsp;ключ</h2>
+          <p>Восстановление одного зуба по акции до&nbsp;31&nbsp;декабря 2026 года. Если понадобится дополнительное лечение, врач укажет его в плане отдельно.</p>
+        </div>
         <div class="breakdown">
-          <h2 id="imp-h">Восстановление одного зуба</h2>
-          <p>В стоимость входят три этапа. Если потребуется дополнительное лечение, врач объяснит его на консультации.</p>
           <dl>
             <div><dt>Установка импланта</dt><dd>24 900 ₽</dd></div>
             <div><dt>Формирователь десны</dt><dd>4 500 ₽</dd></div>
             <div><dt>Циркониевая коронка на имплант</dt><dd>34 900 ₽</dd></div>
-            <div class="sum"><dt>Под ключ</dt><dd>64 300 ₽</dd></div>
+            <div class="sum"><dt>Итого за зуб</dt><dd>64 300 ₽</dd></div>
           </dl>
-          <p class="terms">По акции до 31 декабря 2026 года включительно. Условия оплаты частями можно уточнить у администратора.</p>
-          <a class="btn inverse" href="tel:+74212680898" data-book data-service="implant" data-doctor="pavlenko">Записаться к имплантологу</a>
+          <div class="actions">
+            <a class="btn inverse" href="tel:+74212680898" data-book data-service="implant" data-doctor="pavlenko">Записаться к имплантологу</a>
+            <a class="text-link" href="#payment">Условия рассрочки</a>
+          </div>
         </div>
       </div>
     </section>
@@ -98,7 +103,7 @@
       <h2 id="doc-h">Врачи клиники</h2>
       <div class="specialists">
         <figure class="portrait">
-          <img id="portrait" src="assets/zubova-work.webp" width="960" height="1280" alt="Татьяна Ивановна Зубова" loading="lazy">
+          <img id="portrait" src="assets/doc-zubova.webp" width="400" height="500" alt="Татьяна Ивановна Зубова" loading="lazy">
           <figcaption role="status"></figcaption>
         </figure>
         <div id="team">
@@ -115,7 +120,7 @@
           <dl class="visit-info">
             <div><dt>Что взять с собой</dt><dd>Паспорт и снимки зубов, если они у вас есть.</dd></div>
             <div><dt>Что входит</dt><dd>Осмотр, обсуждение вариантов лечения и план с расчётом стоимости. Снимки оплачиваются отдельно.</dd></div>
-            <div><dt>Как оплатить</dt><dd>Для лечения от 50 000 ₽ доступна рассрочка на 6–12 месяцев. Также можно оплатить частями через «Долями» или Т-Банк и использовать материнский капитал.</dd></div>
+            <div id="payment"><dt>Как оплатить</dt><dd>Для лечения от 50 000 ₽ доступна рассрочка на 6–12 месяцев. Также можно оплатить частями через «Долями» или Т-Банк и использовать материнский капитал.</dd></div>
           </dl>
           <div class="actions">
             <a class="btn" data-book href="tel:+74212680898">Записаться на приём</a>
@@ -134,26 +139,30 @@
     </section>
 
     <section id="promos" class="container section offers" aria-labelledby="promo-h">
-      <div class="index-lead">
+      <div class="offer-heading">
         <h2 id="promo-h">Акции</h2>
-        <p>Демонстрационная версия. Уточните условия при записи в клинику.</p>
-        <a class="text-link" href="https://stomatologiya-habarovsk.ru/akcii-i-specialnye-predlozheniya-v-stomatologii-habarovska-stomekspert-2026/" target="_blank" rel="noopener">Условия на сайте клиники</a>
+        <a class="text-link" href="https://stomatologiya-habarovsk.ru/akcii-i-specialnye-predlozheniya-v-stomatologii-habarovska-stomekspert-2026/" target="_blank" rel="noopener">Условия на сайте клиники <svg class="chevron" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
       <ul class="offer-list" id="offerList"></ul>
+      <p class="terms">Демонстрационная версия. Уточните условия при записи в клинику.</p>
     </section>
 
-    <section class="container reviews" id="reviews" aria-labelledby="rev-h">
-      <div>
+    <section class="reviews" id="reviews" aria-labelledby="rev-h">
+      <div class="container review-in">
         <h2 id="rev-h">Отзывы пациентов</h2>
-        <a class="text-link" href="https://prodoctorov.ru/habarovsk/lpu/107388-stomekspert/" target="_blank" rel="noopener">Оставить отзыв на ПроДокторов</a>
-      </div>
-      <div class="review-source">
-        <a class="source" href="https://prodoctorov.ru/habarovsk/lpu/107388-stomekspert/#otzivi" target="_blank" rel="noopener">Читать на ПроДокторов</a>
-        <a class="source" href="https://yandex.ru/maps/org/stomekspert/235943403101/reviews/" target="_blank" rel="noopener">Читать на Яндекс Картах</a>
-        <details class="external-widget">
-          <summary>Показать отзывы здесь</summary>
-          <template><iframe loading="lazy" src="https://yandex.ru/maps-reviews-widget/235943403101?comments" title="Отзывы о клинике на Яндекс Картах"></iframe></template>
-        </details>
+        <figure>
+          <blockquote cite="https://prodoctorov.ru/habarovsk/lpu/107388-stomekspert/otzivi/">«Я лечила зубы у Зубовой Татьяны Ивановны и протезировалась у Опрышко Евгения Владимировича. Приемы всегда начинались в назначенное время».</blockquote>
+          <figcaption><a href="https://prodoctorov.ru/habarovsk/lpu/107388-stomekspert/otzivi/#:~:text=%D0%AF%20%D0%BB%D0%B5%D1%87%D0%B8%D0%BB%D0%B0%20%D0%B7%D1%83%D0%B1%D1%8B%20%D1%83%20%D0%97%D1%83%D0%B1%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D1%8B%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B" target="_blank" rel="noopener">Из отзыва на ПроДокторов, 2 октября 2026 года</a></figcaption>
+        </figure>
+        <div class="review-source">
+          <details class="external-widget">
+            <summary>Показать отзывы с Яндекс Карт</summary>
+            <template><iframe loading="lazy" src="https://yandex.ru/maps-reviews-widget/235943403101?comments" title="Отзывы о клинике на Яндекс Картах"></iframe></template>
+          </details>
+          <a href="https://prodoctorov.ru/habarovsk/lpu/107388-stomekspert/otzivi/" target="_blank" rel="noopener">Все отзывы на ПроДокторов</a>
+          <a href="https://yandex.ru/maps/org/stomekspert/235943403101/reviews/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a>
+          <a href="https://prodoctorov.ru/habarovsk/lpu/107388-stomekspert/" target="_blank" rel="noopener">Оставить отзыв</a>
+        </div>
       </div>
     </section>
 
@@ -190,6 +199,6 @@
   <script src="catalog.js?rev=20261212"></script>
   <script src="assets/booking.js?rev=20261210" data-max-draft></script>
   <script src="assets/visit.js?rev=20261210"></script>
-  <script src="variant-b.js?rev=20261212"></script>
+  <script src="variant-b.js?rev=20261212b"></script>
 </body>
 </html>

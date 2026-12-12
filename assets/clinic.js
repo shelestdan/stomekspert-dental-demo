@@ -1,7 +1,15 @@
 const $ = id => document.getElementById(id);
 const services = [
-  {slug:'implantation', name:'Имплантация', clinician:'Ибодуллоев', role:'Стоматолог-хирург', keywords:'имплант имплантолог восстановить зуб хирург'},
-  {slug:'prosthetics', name:'Протезирование', clinician:'Опрышко', role:'Стоматолог-ортопед', keywords:'коронка протез мост цирконий ортопед'},
+  {
+    slug:'implantation', name:'Имплантация', clinician:'Ибодуллоев', role:'Стоматолог-хирург',
+    practice:'Установка имплантов, удаление зубов и синус-лифтинг.',
+    keywords:'имплант имплантолог восстановить зуб хирург'
+  },
+  {
+    slug:'prosthetics', name:'Протезирование', clinician:'Опрышко', role:'Стоматолог-ортопед',
+    practice:'Коронки на зубы и импланты, мосты и съёмные протезы.',
+    keywords:'коронка протез мост цирконий ортопед'
+  },
   {slug:'therapy', name:'Лечение зубов', keywords:'кариес болит боль пломба терапевт'}
 ];
 const prices = [
@@ -172,11 +180,19 @@ function render() {
 }
 
 
-const searchItems=[
- ...services.map(s=>({label:s.name,h:s.slug,keys:s.keywords})),
- ...prices.map((p,i)=>({label:p.name,h:services[p.group].slug,keys:'цена стоимость '+services[p.group].keywords,item:i})),
- ...Object.entries(names).map(([name,label])=>({label,h:doctorAnchors[name],keys:services.find(s=>s.clinician===name).role})),
- ...[['Цены на услуги','prices','прайс стоимость'],['Адрес и телефон','contacts','контакты карта маршрут'],['Личный кабинет','patient','мои записи'],['Памятка и документы','patients','лицензия политика карта сайта']].map(([label,h,keys])=>({label,h,keys}))
+const searchItems = [
+  ...services.map(s => ({label:s.name, h:s.slug, keys:s.keywords})),
+  ...prices.map((p,i) => ({label:p.name, h:services[p.group].slug, keys:'цена цены стоимость '+services[p.group].keywords, item:i})),
+  {label:'Уточнить стоимость лечения зубов', h:'therapy', keys:'цена цены прайс сколько стоит лечение кариеса', detailPrice:true},
+  ...services.filter(s => s.clinician).map(s => ({
+    label:names[s.clinician], h:doctorAnchors[s.clinician], keys:s.role+' '+s.practice, practice:s.practice
+  })),
+  {label:'Направления лечения', h:'services', keys:'услуги'},
+  {label:'Врачи клиники', h:'doctors', keys:'специалисты стоматологи'},
+  {label:'Цены на услуги', h:'prices', keys:'цена прайс стоимость'},
+  {label:'Адрес и телефон', h:'contacts', keys:'контакты карта маршрут как добраться часы работы график Волочаевская 10'},
+  {label:'Личный кабинет', h:'patient', keys:'мои записи'},
+  {label:'Памятка и документы', h:'patients', keys:'пациентам приём лицензия политика карта сайта'}
 ];
 const sitePaths={
   implantation:'implantaciya-zubov-v-habarovske-59800-pod-klyuch-stomekspert/',
@@ -192,14 +208,22 @@ function publicLinks(root){
     else if(['home','services','prices','contacts','doctors',...Object.values(doctorAnchors)].includes(name)&&document.body.dataset.page!=='home')a.href=dir+(name==='home'?'':'#'+name);
   }
 }
-function normalize(s){return s.toLowerCase().replaceAll('ё','е').trim()}
+function normalize(s) {
+  return s.toLowerCase().replaceAll('ё','е').replace(/зуб(?:а|ов|ы)(?![а-я])/g,'зуб').trim();
+}
 function showResults(){
   const tokens=normalize($('query').value).split(/\s+/).filter(Boolean);
   const hits=searchItems.filter(x=>tokens.every(t=>normalize(x.label+' '+x.keys).includes(t)));
   $('found').textContent=hits.length?'Найдено: '+hits.length:'Совпадений нет. Попробуйте название услуги или фамилию врача.';
+  if (!hits.length) $('found').insertAdjacentHTML('beforeend','<br><a class="plain" href="#contacts">Адрес и телефон клиники</a>');
   $('results').innerHTML=hits.map(x=>{
-    if(x.item==null)return '<a href="#'+x.h+'"><span>'+x.label+'</span><b aria-hidden="true">→</b></a>';
-    const destination=(document.body.dataset.base || './')+sitePaths[x.h]+'#detail-prices';
+    const destination = x.item != null || x.detailPrice
+      ? (document.body.dataset.base || './')+sitePaths[x.h]+'#detail-prices'
+      : '#'+x.h;
+    if (x.item == null) {
+      const description = x.practice ? `<br><small>${x.practice}</small>` : '';
+      return `<a href="${destination}"><span>${x.label}${description}</span><b aria-hidden="true">→</b></a>`;
+    }
     const amount = money(currentPrice(x.item));
     return `<div class="search-price">
       <a href="${destination}">${x.label}</a>
@@ -208,7 +232,7 @@ function showResults(){
       </button>
     </div>`;
   }).join('');
-  publicLinks($('results'));
+  publicLinks($('finder'));
 }
 function isClosedDay(date) {
   return new Date(date + 'T12:00:00Z').getUTCDay() === 0;
@@ -230,21 +254,25 @@ function refreshTimes(){
   }
   $('formMessage').textContent=free.length?'Это демозапись. Заявка сохранится в этом браузере. В клинику она не отправляется.':'На эту дату нет доступного времени. Выберите другой день.';
 }
-function openBooking(group=0,doctor='',item=null,record=null){
+function openBooking(group,doctor='',item=null,record=null){
   state=readState();
   flow={id:record?.id,doctor:Object.hasOwn(names,doctor)?doctor:'',item:prices[item]?.group===group?item:null,previousTime:record?.t};
   $('booking-title').textContent=record?'Перенести приём':'Заявка на приём';
   $('submitRequest').textContent=record?'Сохранить новое время':'Оставить демозаявку';
-  $('service').value=String(group);$('service').disabled=Boolean(flow.doctor||flow.item!==null||record);
+  $('service').value = serviceIndex(group) ? String(group) : '';
+  $('service').disabled = Boolean(flow.doctor || flow.item !== null || record);
   $('chosen').textContent=[names[flow.doctor],flow.item!==null?prices[flow.item].name+' · '+money(currentPrice(flow.item)):''].filter(Boolean).join(' · ');
   $('chosen').hidden=!$('chosen').textContent;
   $('day').min=dayOffset(0);$('day').max=dayOffset(60);$('day').value=record?.d || dayOffset(isClosedDay(dayOffset(1)) ? 2 : 1);
   $('hours').replaceChildren();refreshTimes();$('booking').showModal();
 }
 $('day').oninput=refreshTimes;
-$('service').innerHTML=services.map((s,i)=>'<option value="'+i+'">'+s.name+'</option>').join('');
+$('service').required = true;
+$('service').innerHTML = '<option value="" disabled>Выберите направление</option>' +
+  services.map((s,i) => `<option value="${i}">${s.name}</option>`).join('');
 $('request').onsubmit=async e=>{
   e.preventDefault();
+  if (!$('service').value) return;
   const d=$('day').value,t=$('hours').querySelector(':checked')?.value,s=Number($('service').value);
   if(!flow||!serviceIndex(s)||!times.includes(t)||d<dayOffset(0)||d>dayOffset(60))return;
   const action={...flow};const inAdmin=location.hash==='#admin';
@@ -337,8 +365,8 @@ document.addEventListener('click',async e=>{
   if ('book' in a) {
     if ($('finder').open) $('finder').close();
     toggleDirectory(false);
-    const pageGroup = services.findIndex(s => s.slug === document.body.dataset.page);
-    const group = a.book === '' ? Math.max(pageGroup, 0) : Number(a.book);
+    const pageGroup = publicPage.hidden ? -1 : services.findIndex(s => s.slug === document.body.dataset.page);
+    const group = a.book === '' ? pageGroup : Number(a.book);
     openBooking(group, a.doctor, a.item == null ? null : Number(a.item));
   }
   if('endOffer'in a){await commit(data=>{data.offer=null});note('Акция снята')}

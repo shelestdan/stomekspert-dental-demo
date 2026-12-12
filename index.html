@@ -9,7 +9,7 @@
   <link rel="icon" href="./redesign/assets/logo.png">
   <link rel="preload" href="./redesign/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/design.css?rev=20261210">
-  <link rel="stylesheet" href="./assets/clinic.css?rev=20261212">
+  <link rel="stylesheet" href="./assets/clinic.css?rev=20261212b">
 </head>
 <body data-page="home" data-base="./">
   <a class="skip" href="#main">К содержанию</a>
@@ -60,45 +60,53 @@
     <div id="home">
       <section class="intro wrap" aria-labelledby="mainTitle">
         <h1 id="mainTitle">Стома&shy;тология<br>в&nbsp;Хаба&shy;ровске</h1>
-        <div>
-          <p>Принимаем взрослых на Волочаевской,&nbsp;10. На консультации врач объяснит варианты лечения и составит план.</p>
-          <a class="plain" href="#contacts">Как добраться <svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <div class="intro-contact">
+          <a class="arrival-link" href="#contacts">
+            <span>Волочаевская, 10 <svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            <small>Вход со двора</small>
+          </a>
+          <div class="quick-call">
+            <a href="tel:+74212680898"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-4l-5-2-2 2c-2-1-5-4-6-6l2-2z"/></svg> +7 (4212) 68-08-98</a>
+            <span>Пн–сб, 9:00–20:00</span>
+          </div>
         </div>
       </section>
       <section class="wrap treatments" id="services" aria-label="Направления лечения">
         <a class="treatment" href="./implantaciya-zubov-v-habarovske-59800-pod-klyuch-stomekspert/">
           <span aria-hidden="true" class="study implant"></span>
-          <div><h2>Имплантация</h2><p>Восстановить утраченный зуб</p></div>
+          <div><h2>Имплантация</h2><p>Восстановление зуба</p></div>
           <svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
         <a class="treatment" href="./protezirovanie-zubov-v-habarovske-ot-24-900-stomekspert/">
           <span aria-hidden="true" class="study prosthetics"></span>
-          <div><h2>Протезирование</h2><p>Подобрать коронку или протез</p></div>
+          <div><h2>Протезирование</h2><p>Коронки, мосты и протезы</p></div>
           <svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
         <a class="treatment" href="./lechenie-zubov/">
           <span aria-hidden="true" class="study therapy"></span>
-          <div><h2>Лечение зубов</h2><p>Обратиться с болью или кариесом</p></div>
+          <div><h2>Лечение зубов</h2><p>Лечение кариеса и каналов</p></div>
           <svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </section>
       <section class="wrap appointment" aria-labelledby="visit-title">
         <div class="visit-guide">
           <h2 id="visit-title">Первый приём</h2>
-          <p>Возьмите паспорт и снимки зубов, если они у вас есть. На приёме можно обсудить стоимость и сроки каждого этапа.</p>
-          <div class="actions">
-            <button type="button" class="btn primary" data-book>Записаться</button>
-            <a class="plain" href="./pacientam/">Памятка и документы</a>
-          </div>
+          <p>Принимаем с 18 лет. Возьмите паспорт и снимки зубов, если они у вас есть.</p>
+          <a class="plain" href="./pacientam/">Памятка и документы <svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
         <figure class="clinic-gallery">
           <div class="clinic-photos">
-            <img id="photo-0" src="./redesign/assets/cabinet-orange.webp" srcset="./redesign/assets/cabinet-orange-480.webp 480w, ./redesign/assets/cabinet-orange.webp 960w" sizes="(max-width:740px) 92vw, 46vw" width="960" height="1280" alt="Лечебный кабинет клиники" loading="lazy">
+            <picture>
+              <source type="image/avif" media="(max-width: 540px)" srcset="./assets/treatment-720.avif">
+              <img id="photo-0" src="./redesign/assets/treatment.webp" srcset="./redesign/assets/treatment-480.webp 480w, ./redesign/assets/treatment.webp 960w" sizes="(max-width:740px) 92vw, (max-width: 1540px) 43vw, 680px" width="960" height="1280" alt="Врач и пациент в кабинете на Волочаевской" fetchpriority="high">
+            </picture>
+            <img id="photo-3" data-src="./redesign/assets/cabinet-orange.webp" alt="Лечебный кабинет клиники" hidden>
             <img id="photo-1" data-src="./assets/11c4e33d5ffb82.webp" alt="Стойка регистрации клиники" hidden>
             <img id="photo-2" data-src="./assets/bc242232fe56c7.webp" alt="Вход в клинику на Волочаевской, 10" hidden>
           </div>
           <figcaption class="photo-strip" role="group" aria-label="Фотографии клиники">
-            <button type="button" data-photo="0" aria-pressed="true">Кабинет</button>
+            <button type="button" data-photo="0" aria-pressed="true">Приём</button>
+            <button type="button" data-photo="3" aria-pressed="false">Кабинет</button>
             <button type="button" data-photo="1" aria-pressed="false">Ресепшен</button>
             <button type="button" data-photo="2" aria-pressed="false">Вход</button>
           </figcaption>
@@ -106,9 +114,10 @@
       </section>
       <section class="pricing" id="prices">
         <div class="wrap split">
-          <div><h2>Цены на услуги</h2>
-            <p class="small">Демонстрационный прайс. Выберите сумму, чтобы записаться на конкретную услугу.</p>
-            <a class="plain" href="./pacientam/#documents">Все документы и прайс <svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <div>
+            <h2>Примеры цен</h2>
+            <p class="small">Демопрайс для записи на установку импланта или коронки.</p>
+            <a class="plain" href="https://stomatologiya-habarovsk.ru/skolko_stoit_lechenie_zubov_v_habarovske_aktualnye_ceny_v_klinike_stomekspert/" target="_blank" rel="noopener">Полный прайс клиники <svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           </div>
           <div id="pricelist">
             <div class="price">
@@ -163,7 +172,7 @@
         <img src="./assets/bc242232fe56c7.webp" alt="Вход в клинику на Волочаевской улице" width="800" height="601" loading="lazy">
         <div>
           <h2>Как нас найти</h2>
-          <p><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>Хабаровск, ул. Волочаевская, 10</p>
+          <p><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>Хабаровск, ул. Волочаевская, 10. Вход со двора.</p>
           <p><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>Пн–сб, 9:00–20:00</p>
           <a class="phone" href="tel:+74212680898"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-4l-5-2-2 2c-2-1-5-4-6-6l2-2z"/></svg>+7 (4212) 68-08-98</a>
           <div class="actions"><a class="btn primary" href="https://yandex.ru/maps/org/stomekspert/235943403101/" target="_blank" rel="noopener">Открыть на карте <svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
@@ -212,6 +221,6 @@
     </form>
   </dialog>
   <div id="notice" class="toast" role="status"></div>
-  <script defer src="./assets/clinic.js?rev=20261212"></script>
+  <script defer src="./assets/clinic.js?rev=20261212b"></script>
 </body>
 </html>

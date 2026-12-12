@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: max(calc(var(--header) + 12px), 4.25rem); }
+html { scroll-padding-top: max(var(--header), 4.25rem); }
 body { margin: 0; color: var(--ink); background: var(--paper); font: 1.05rem/1.53 var(--body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .21em; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -26,6 +26,9 @@ summary::-webkit-details-marker { display: none; }
 .btn:active { transform: translateY(1px); }
 .text-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; color: var(--blue); }
 .text-link:hover { color: var(--ink); }
+.chevron { flex: none; }
+.text-link .chevron { margin-left: 8px; width: 18px; height: 18px; }
+.text-link[target="_blank"] .chevron { transform: rotate(-45deg); margin-right: 5px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

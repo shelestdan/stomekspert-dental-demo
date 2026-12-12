@@ -19,10 +19,10 @@
   color-scheme: light;
   --paper: #fcfcfa;
   --ink: #122541;
-  --blue: #123d98;
-  --blue-hover: #082965;
+  --blue: #124480;
+  --blue-hover: #0c2e58;
   --mist: #e7f2fa;
-  --ice: #d3e6f4;
+  --ice: #d6eaf6;
   --line: #c3d1db;
   --muted: #465e75;
   --white: #fff;
@@ -32,8 +32,8 @@
   --measure: 1392px;
   --gutter: clamp(18px, 5vw, 88px);
   --gap: clamp(24px, 5.2vw, 88px);
-  --section: clamp(56px, 7.5vw, 112px);
-  --heading: clamp(2.6rem, 4.65vw, 4.75rem);
+  --section: clamp(44px, 5.3vw, 88px);
+  --heading: clamp(2.35rem, 4.35vw, 4.25rem);
   --body-lg: clamp(1.125rem, 1.5vw, 1.45rem);
   --timing: 170ms ease-out;
   --header: 80px;

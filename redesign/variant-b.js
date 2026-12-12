@@ -25,12 +25,12 @@
 
   const team = document.getElementById('team');
   const portrait = document.getElementById('portrait');
-  const portraitPath = doctor => 'assets/' + (doctor.id === 'zubova' ? 'zubova-work.webp' : doctor.img);
+  const portraitPath = doctor => 'assets/' + doctor.img;
   team.innerHTML = doctors.map((doctor, i) => `
     <details class="specialist" name="clinician" id="team-${doctor.id}"${i === 0 ? ' open' : ''}>
       <summary>
         <img src="${portraitPath(doctor)}" alt="" width="80" height="100" loading="lazy">
-        <span>${doctor.name}<small>${doctor.role}</small></span>
+        <span>${doctor.name}<small>${doctor.id === 'zubova' ? '<strong>Главный врач</strong> · Стоматолог-пародонтолог' : doctor.role}</small></span>
       </summary>
       <div class="bio">
         <p>${doctor.about}</p>
@@ -81,15 +81,16 @@
   menu.addEventListener('focusout', event => {
     if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
   });
-  priceIndex.addEventListener('click', event => {
+  document.querySelector('.cover').addEventListener('click', event => {
     const link = event.target.closest('a');
     if (link && link.hash === location.hash) revealLinkedPanel();
   });
 
   document.getElementById('offerList').innerHTML = promos.map(promo => `
     <li>
-      <div><h3>${promo.title}</h3><p>${promo.note}</p></div>
+      <h3>${promo.title}</h3>
       <div class="cost"><strong>${promo.price}</strong>${promo.old ? `<s>${promo.old}</s>` : ''}</div>
+      <p>${promo.note}</p>
       <button class="text-link" data-book data-service="${promo.service || ''}" aria-label="Записаться по акции «${promo.title}»">Записаться</button>
     </li>`).join('');
   revealLinkedPanel();
