@@ -5,36 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Стомэксперт · Варианты сайта</title>
+  <meta name="description" content="Демонстрационные версии сайта стоматологического центра «Стомэксперт».">
   <link rel="icon" href="../redesign/assets/logo.png">
   <link rel="stylesheet" href="../assets/design.css?rev=20261210">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--clinic-paper); color: var(--clinic-ink); font: 1.1rem/1.45 var(--clinic-sans); }
-    main { width: min(1120px, calc(100% - 2 * var(--clinic-gutter))); margin: auto; padding-block: clamp(24px, 4vw, 56px); }
-    header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--clinic-ink); }
-    header > * { min-width: 0; max-width: 100%; }
-    header img { width: 168px; height: auto; }
-    h1 { margin: 0; font-size: clamp(2.2rem,4vw,3.8rem); line-height: 1; font-weight: 560; letter-spacing: -.045em; }
-    h2 { margin: 0; font-size: clamp(1.7rem,2.4vw,2.45rem); line-height: 1.1; font-weight: 560; letter-spacing: -.035em; }
-    p { margin: .55rem 0 0; color: var(--clinic-muted); }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 3px solid var(--clinic-focus); outline-offset: 4px; }
-    a:hover h2 { color: var(--clinic-accent); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
-    .feature { display: grid; grid-template-columns: minmax(0,1.8fr) minmax(0,1fr); align-items: center; gap: var(--clinic-gap); padding-block: 28px; border-bottom: 1px solid var(--clinic-line); }
-    .shot { display: block; width: 100%; height: auto; border: 1px solid var(--clinic-line); border-radius: var(--clinic-radius-photo); }
-    .feature h2 { font-size: clamp(2rem,3.7vw,3.25rem); }
-    .open { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin-top: 12px; color: var(--clinic-accent); font-weight: 600; }
-    .others { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--clinic-gap); padding-top: 28px; }
-    .others .shot { margin-bottom: 16px; }
-    @media (min-width: 960px) {
-      .others { grid-template-columns: repeat(3, minmax(0,1fr)); }
-    }
-    @media (max-width: 650px) {
-      header { align-items: start; flex-direction: column-reverse; gap: 24px; }
-      .feature, .others { grid-template-columns: minmax(0,1fr); }
-      .feature { gap: 16px; padding-block: 20px; }
-      .others { gap: 30px; padding-top: 22px; }
-      .others a + a { border-top: 1px solid var(--clinic-line); padding-top: 20px; }
+    body { margin: 0; font: 1rem/1.45 var(--clinic-sans); color: var(--clinic-ink); background: var(--clinic-paper); }
+    main { width: min(1120px, 100% - var(--clinic-gutter) * 2); margin: 0 auto; padding-block: clamp(24px, 3.2vw, 48px) 56px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 32px; }
+    h1 { margin: 0; font-size: clamp(2rem, 3.4vw, 3.1rem); line-height: 1.12; font-weight: 560; letter-spacing: -.04em; }
+    img { display: block; max-width: 100%; height: auto; }
+    header img { width: 184px; }
+    nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    a { display: grid; align-content: start; color: inherit; text-decoration: none; }
+    a img { width: 100%; border: 1px solid var(--clinic-line); }
+    a:focus-visible { outline: 3px solid var(--clinic-focus); outline-offset: 6px; }
+    a:is(:hover, :focus-visible) strong { color: var(--clinic-accent); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    strong { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; font-size: clamp(1.2rem, 1.8vw, 1.6rem); font-weight: 570; line-height: 1.25; letter-spacing: -.025em; }
+    strong::after { content: ''; width: 10px; height: 10px; flex: none; margin-right: 4px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+    p { margin: 5px 0 0; color: var(--clinic-muted); text-wrap: pretty; }
+    @media (max-width: 720px) {
+      header { flex-direction: column-reverse; align-items: start; margin-bottom: 20px; }
+      header img { width: 144px; }
+      nav { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     }
   </style>
 </head>
@@ -44,24 +37,28 @@
       <h1>Варианты сайта</h1>
       <img src="../redesign/assets/logo.png" width="300" height="45" alt="Стомэксперт">
     </header>
-    <a class="feature" href="../redesign/">
-      <img class="shot" src="light.webp?rev=d2855116f1" width="960" height="600" alt="">
-      <div><h2>Светлый вариант A</h2><p>Клиника на Волочаевской. Фотографии приёма, каталог услуг с ценами и выбор врача.</p><span class="open">Открыть вариант A <span aria-hidden="true">→</span></span></div>
-    </a>
-    <div class="others">
+    <nav aria-label="Демонстрационные версии">
+      <a href="../redesign/">
+        <img src="light.webp?rev=20261212" width="960" height="600" alt="">
+        <strong>Светлый вариант A</strong>
+        <p>Фотографии клиники и выбор услуги по ситуации.</p>
+      </a>
       <a href="../redesign/variant-b.html">
-        <img class="shot" src="cabinet.webp" width="960" height="600" alt="" loading="lazy">
-        <h2>Светлый вариант B</h2><p>Крупный снимок кабинета, цены и памятка перед первым визитом.</p><span class="open">Открыть вариант B <span aria-hidden="true">→</span></span>
+        <img src="cabinet.webp?rev=20261212" width="960" height="600" alt="">
+        <strong>Вариант B</strong>
+        <p>Иллюстрации, цены по направлениям и знакомство с врачами.</p>
       </a>
       <a href="../redesign/variant-c.html">
-        <img class="shot" src="dark.webp" width="960" height="600" alt="" loading="lazy">
-        <h2>Тёмный вариант C</h2><p>Три вопроса для выбора направления и расчёт стоимости имплантации.</p><span class="open">Открыть вариант C <span aria-hidden="true">→</span></span>
+        <img src="dark.webp" width="960" height="600" alt="" loading="lazy">
+        <strong>Тёмный вариант C</strong>
+        <p>Подбор врача за три вопроса и расчёт стоимости имплантации.</p>
       </a>
       <a href="../">
-        <img class="shot" src="clinic.webp" width="960" height="600" alt="" loading="lazy">
-        <h2>Многостраничное демо</h2><p>Страницы направлений, поиск, кабинет пациента и рабочее место администратора.</p><span class="open">Открыть демо <span aria-hidden="true">→</span></span>
+        <img src="clinic.webp?rev=20261212" width="960" height="600" alt="" loading="lazy">
+        <strong>Многостраничный сайт</strong>
+        <p>Каталог, поиск, демозапись и кабинеты пациента и администратора.</p>
       </a>
-    </div>
+    </nav>
   </main>
 </body>
 </html>

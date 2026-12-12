@@ -10,4 +10,12 @@
   --deep: var(--clinic-dark);
   --error: var(--clinic-error);
   --dialog-backdrop: rgb(18 37 32 / 55%);
+  --clinic-section: clamp(3.5rem, 6vw, 5.75rem);
+  --clinic-title: clamp(2rem, 3.7vw, 3.5rem);
+  --clinic-radius-panel: clamp(20px, 2.5vw, 36px);
+  --clinic-radius-photo: clamp(16px, 1.65vw, 24px);
+  --text-link-rule: #90b4b1;
+  --text-on-dark: #dcebe6;
+  --welcome-surface: #fafdfb;
+  --welcome-heading: #27686c;
 }

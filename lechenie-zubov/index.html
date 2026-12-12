@@ -1,34 +1,147 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Консультация стоматолога и лечение собственных зубов."><meta name="robots" content="noindex,nofollow"><title>Лечение зубов в Хабаровске · Стомэксперт</title><link rel="icon" href="../redesign/assets/logo.png"><link rel="stylesheet" href="../assets/design.css?rev=20261210"><link rel="stylesheet" href="../assets/clinic.css?rev=20261210"></head><body data-page="therapy" data-base="../"><a class="skip" href="#main">К содержанию</a>
-<header class="mast" id="mast">
-<div class="mast-grid">
-<div class="mast-brand"><a class="brand" href="../" aria-label="Стомэксперт — главная"><img src="../assets/419a51c75ac144.png" alt="Стоматологический центр Стомэксперт"></a></div>
-<div class="mast-info"><a href="../#contacts">Хабаровск, Волочаевская, 10</a><a class="mast-phone" href="tel:+74212680898">+7 (4212) 68-08-98</a></div>
-<nav class="mast-nav" aria-label="Навигация по клинике">
-<button type="button" class="directory-trigger" aria-controls="directory" aria-expanded="false"><i class="nav-glyph" aria-hidden="true"></i><span class="wide-label">Услуги</span><span class="narrow-label">Меню</span></button>
-<a href="../#prices" class="wide-link">Цены</a><a href="../#doctors" class="wide-link">Врачи</a><a href="../#contacts" class="wide-link">Контакты</a>
-<button class="nav-find" type="button" aria-label="Поиск по сайту" data-search><i class="lens" aria-hidden="true"></i></button><a href="#patient" class="mast-patient" aria-label="Личный кабинет" title="Личный кабинет">
-<span class="patient-symbol" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="3.3"/><path d="M4.6 20v-1.6c0-3.1 3.2-5.3 7.4-5.3s7.4 2.2 7.4 5.3V20"/></svg></span>
-<span class="patient-caption">Личный кабинет</span></a>
-<button type="button" class="mast-book" data-book><span class="wide-label">Записаться на приём</span><span class="narrow-label">Записаться</span></button>
-</nav>
-</div>
-<nav class="directory" id="directory" aria-label="Разделы сайта" hidden>
-<div class="dir-main"><strong>Направления лечения</strong>
-<a href="../implantaciya-zubov-v-habarovske-59800-pod-klyuch-stomekspert/">Имплантация<span aria-hidden="true">↗</span></a>
-<a href="../protezirovanie-zubov-v-habarovske-ot-24-900-stomekspert/">Протезирование<span aria-hidden="true">↗</span></a>
-<a href="../lechenie-zubov/">Лечение зубов<span aria-hidden="true">↗</span></a>
-</div>
-<div class="dir-side"><strong>Пациентам</strong><a href="../#prices">Цены на услуги</a><a href="../#doctors">Врачи клиники</a><a href="../#contacts">Адрес и телефон</a><a href="#patient">Личный кабинет</a><button class="plain" data-search>Поиск по сайту</button><a href="../pacientam/">Документы клиники</a><button class="plain" data-read-mode aria-pressed="false">Крупный шрифт</button><a class="dir-tel" href="tel:+74212680898">+7 (4212) 68-08-98</a></div>
-</nav></header>
-<main id="main" tabindex="-1"><div id="home" hidden></div><section id="detail" class="wrap detail"><a class="plain" href="../#services">← Все направления</a><div class="detail-grid"><article><h1>Лечение зубов</h1><p class="lead">Консультация стоматолога и лечение собственных зубов.</p><p>Врач выслушает жалобы, проведёт осмотр и объяснит дальнейшие действия. Итоговый объём лечения и стоимость определяются после обследования.</p><h2>Первичная консультация</h2><ol class="steps"><li>Обсуждение жалоб</li><li>Осмотр и диагностика по показаниям</li><li>Обсуждение плана лечения</li></ol></article><aside class="decision"><p>Стоматолог</p><h2>Первичный приём</h2><button class="btn primary" data-book="2" data-doctor="">Оставить заявку</button></aside></div><div class="detail-prices" id="detail-prices"><h2>Стоимость</h2><div data-prices-for="2"><p>Администратор уточнит стоимость консультации при подтверждении.</p></div></div></section><section class="wrap dash" id="panel" hidden></section></main>
-<footer class="footer"><div class="wrap footgrid"><div><strong>Стомэксперт</strong><small>Демонстрационная версия</small></div><div><a href="../pacientam/">Памятка и документы</a><button type="button" class="footer-link" id="readMode" aria-pressed="false">Крупный шрифт</button></div><div><a href="#patient">Кабинет пациента</a><a href="#admin">Панель администратора</a></div></div></footer>
-<dialog id="finder" aria-labelledby="finder-title"><div class="row"><h2 id="finder-title">Поиск по сайту</h2><button class="close" type="button" data-close aria-label="Закрыть поиск">×</button></div><label>Услуга, врач или раздел<input id="query" type="search" autocomplete="off" placeholder="Например, коронка" autofocus></label><p class="small" id="found" role="status"></p><div id="results"></div></dialog>
-<dialog id="booking" aria-labelledby="booking-title"><form id="request"><div class="row"><h2 id="booking-title">Заявка на приём</h2><button class="close" type="button" data-close aria-label="Закрыть запись">×</button></div>
-<p class="demo">Демозапись · время Хабаровска</p>
-<label>Направление<select id="service"></select></label><p id="chosen" class="chosen" hidden></p>
-<label>Желаемая дата<input type="date" id="day" required></label>
-<fieldset class="slots"><legend>Желаемое время</legend><div id="hours"></div></fieldset>
-<p id="formMessage" class="small" role="status"></p><button class="btn primary" id="submitRequest">Оставить демозаявку</button>
-</form></dialog>
-<div id="notice" class="toast" role="status"></div>
-<template id="template-implantation"><a class="plain" href="../#services">← Все направления</a><div class="detail-grid"><article><h1>Имплантация</h1><p class="lead">Восстановление зуба с опорой на имплант.</p><p>На первой консультации хирург оценивает состояние зубов и кости. После обследования вы получите план лечения с этапами и стоимостью.</p><h2>План восстановления</h2><ol class="steps"><li>Осмотр и обсуждение вариантов</li><li>Диагностика по назначению врача</li><li>Письменный план и расчёт этапов</li></ol></article><aside class="decision with-photo"><img src="../redesign/assets/doc-ibodulloev.webp" width="400" height="500" alt="Комёб Ибодуллоев"><p>Стоматолог-хирург</p><h2>Комёб Хуршедович Ибодуллоев</h2><button class="btn primary" data-book="0" data-doctor="Ибодуллоев">Оставить заявку</button></aside></div><div class="detail-prices" id="detail-prices"><h2>Стоимость</h2><div data-prices-for="0"><div class="price"><div><strong>Установка импланта</strong><small>за один имплант</small></div><button class="price-action" data-book="0" data-item="0" aria-label="Записаться: Установка импланта, 24 900 ₽">24 900 ₽ <span aria-hidden="true">↗</span></button></div></div></div></template><template id="template-prosthetics"><a class="plain" href="../#services">← Все направления</a><div class="detail-grid"><article><h1>Протезирование</h1><p class="lead">Коронки, мосты и съёмные протезы.</p><p>Ортопед поможет выбрать конструкцию и материал. На консультации можно сравнить варианты и уточнить, какие работы входят в стоимость.</p><h2>Выбор конструкции</h2><ol class="steps"><li>Осмотр у ортопеда</li><li>Сравнение материалов и конструкций</li><li>План изготовления и установки</li></ol></article><aside class="decision with-photo"><img src="../redesign/assets/doc-opryshko.webp" width="400" height="500" alt="Евгений Опрышко"><p>Стоматолог-ортопед</p><h2>Евгений Владимирович Опрышко</h2><button class="btn primary" data-book="1" data-doctor="Опрышко">Оставить заявку</button></aside></div><div class="detail-prices" id="detail-prices"><h2>Стоимость</h2><div data-prices-for="1"><div class="price"><div><strong>Циркониевая коронка на свой зуб</strong><small>за одну коронку</small></div><button class="price-action" data-book="1" data-item="1" aria-label="Записаться: Циркониевая коронка на свой зуб, 24 900 ₽">24 900 ₽ <span aria-hidden="true">↗</span></button></div><div class="price"><div><strong>Циркониевая коронка на имплант</strong><small>за одну коронку</small></div><button class="price-action" data-book="1" data-item="2" aria-label="Записаться: Циркониевая коронка на имплант, 34 900 ₽">34 900 ₽ <span aria-hidden="true">↗</span></button></div></div></div></template><template id="template-therapy"><a class="plain" href="../#services">← Все направления</a><div class="detail-grid"><article><h1>Лечение зубов</h1><p class="lead">Консультация стоматолога и лечение собственных зубов.</p><p>Врач выслушает жалобы, проведёт осмотр и объяснит дальнейшие действия. Итоговый объём лечения и стоимость определяются после обследования.</p><h2>Первичная консультация</h2><ol class="steps"><li>Обсуждение жалоб</li><li>Осмотр и диагностика по показаниям</li><li>Обсуждение плана лечения</li></ol></article><aside class="decision"><p>Стоматолог</p><h2>Первичный приём</h2><button class="btn primary" data-book="2" data-doctor="">Оставить заявку</button></aside></div><div class="detail-prices" id="detail-prices"><h2>Стоимость</h2><div data-prices-for="2"><p>Администратор уточнит стоимость консультации при подтверждении.</p></div></div></template><template id="template-patients"><a class="plain" href="../">← На главную</a><h1>Памятка и документы</h1><div class="detail-grid"><article><h2>Перед первым визитом</h2><p>Возьмите документы и имеющиеся снимки зубов. Время приёма уточнит администратор. По вопросам посещения позвоните по номеру <a href="tel:+74212680898">+7 (4212) 68-08-98</a>.</p><h2>Документы клиники</h2><p>ООО «СТОМЭКСПЕРТ». Лицензия № Л041-01189-27/02061832 от 02.04.2025.</p><div class="resource-list"><a href="https://stomatologiya-habarovsk.ru/o-klinike-stomekspert-stomatologiya-dlya-vzroslyh-v-habarovske/" target="_blank" rel="noopener">О клинике и лицензия ↗</a><a href="https://stomatologiya-habarovsk.ru/skolko_stoit_lechenie_zubov_v_habarovske_aktualnye_ceny_v_klinike_stomekspert/" target="_blank" rel="noopener">Прайс клиники ↗</a><a href="https://stomatologiya-habarovsk.ru/politika-konfidencialnosti-stomekspert-habarovsk/" target="_blank" rel="noopener">Политика обработки данных ↗</a><a href="https://stomatologiya-habarovsk.ru/polzovatelskoe-soglashenie/" target="_blank" rel="noopener">Пользовательское соглашение ↗</a></div></article><aside class="decision"><h2>Перед визитом</h2><div class="resource-list"><a href="../#services">Направления</a><a href="../#prices">Цены</a><a href="../#doctors">Врачи</a><a href="../#contacts">Адрес и телефон</a><a href="#patient">Мои записи</a></div></aside></div></template><script defer src="../assets/clinic.js?rev=20261210"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Консультация стоматолога и лечение собственных зубов. Этапы, консультация и стоимость в «Стомэксперте».">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Лечение зубов в Хабаровске · Стомэксперт</title>
+  <link rel="icon" href="../redesign/assets/logo.png">
+  <link rel="preload" href="../redesign/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/design.css?rev=20261210">
+  <link rel="stylesheet" href="../assets/clinic.css?rev=20261212">
+</head>
+<body data-page="therapy" data-base="../">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="mast" id="mast">
+    <div class="mast-grid">
+      <a class="brand" href="../" aria-label="Стомэксперт, главная">
+        <img src="../redesign/assets/logo-white.png" width="300" height="45" alt="Стоматологический центр Стомэксперт">
+      </a>
+      <nav class="mast-nav" aria-label="Навигация по клинике">
+        <button type="button" class="directory-trigger" aria-label="Услуги и меню" aria-controls="directory" aria-expanded="false">
+          <span class="nav-glyph" aria-hidden="true"></span><span class="wide-label">Услуги</span>
+        </button>
+        <a href="../#prices" class="wide-link">Цены</a>
+        <a href="../#doctors" class="wide-link">Врачи</a>
+        <a href="../pacientam/" class="wide-link">Пациентам</a>
+        <a href="../#contacts" class="wide-link">Контакты</a>
+        <button class="nav-find" type="button" aria-label="Поиск по сайту" data-search><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><span>Поиск</span></button>
+        <a href="#patient" class="mast-patient" aria-label="Мои записи, личный кабинет"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20v-1c0-3.1 3.2-5 7.5-5s7.5 1.9 7.5 5v1"/></svg><span>Мои записи</span></a>
+        <button type="button" class="mast-book" data-book><span class="wide-label">Записаться на приём</span><span class="narrow-label">Записаться</span></button>
+      </nav>
+      <div class="mast-info">
+        <a class="mast-phone" href="tel:+74212680898">+7 (4212) 68-08-98</a>
+        <a href="../#contacts">Волочаевская, 10</a>
+        <span>Пн–сб, 9:00–20:00</span>
+      </div>
+    </div>
+    <nav class="directory" id="directory" aria-label="Разделы сайта" hidden>
+      <div class="dir-main">
+        <strong>Направления лечения</strong>
+        <a href="../implantaciya-zubov-v-habarovske-59800-pod-klyuch-stomekspert/">Имплантация<svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a href="../protezirovanie-zubov-v-habarovske-ot-24-900-stomekspert/">Протезирование<svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a href="../lechenie-zubov/" aria-current="page">Лечение зубов<svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="dir-side">
+        <strong>Пациентам</strong>
+        <a href="../#prices">Цены на услуги</a>
+        <a href="../#doctors">Врачи клиники</a>
+        <a href="../#contacts">Адрес и телефон</a>
+        <a href="#patient">Мои записи</a>
+        <button class="plain" data-search>Поиск по сайту</button>
+        <a href="../pacientam/">Документы клиники</a>
+        <button class="plain" data-read-mode aria-pressed="false">Крупный шрифт</button>
+        <a class="dir-tel" href="tel:+74212680898">+7 (4212) 68-08-98</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="detail" class="wrap detail">
+      <a class="back" href="../#services"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Все направления</a>
+      <div class="detail-intro">
+        <div>
+          <h1>Лечение зубов</h1>
+          <p class="lead">Консультация стоматолога и лечение собственных зубов.</p>
+          <p>Врач выслушает жалобы, проведёт осмотр и объяснит дальнейшие действия. Объём лечения и стоимость определяются после обследования.</p>
+          <a class="plain" href="#detail-prices">Стоимость <svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <span class="study therapy" aria-hidden="true"></span>
+      </div>
+      <div class="detail-grid">
+        <article>
+          <h2>На первом приёме</h2>
+          <ol class="steps">
+            <li>Обсуждение жалоб</li>
+            <li>Осмотр и диагностика по показаниям</li>
+            <li>Обсуждение плана лечения</li>
+          </ol>
+          <a class="plain" href="../pacientam/">Что взять на приём</a>
+        </article>
+        <aside class="decision">
+          <div>
+            <h2>Первичная консультация</h2>
+            <p>Запись на осмотр к стоматологу.</p>
+            <button type="button" class="btn primary" data-book="2">Выбрать время</button>
+          </div>
+        </aside>
+      </div>
+      <div class="detail-prices split" id="detail-prices">
+        <div>
+          <h2>Стоимость</h2>
+          <p class="small">Администратор уточнит стоимость консультации при подтверждении записи.</p>
+        </div>
+        <div data-prices-for="2">
+          <a class="phone" href="tel:+74212680898">+7 (4212) 68-08-98</a>
+        </div>
+      </div>
+      <nav class="next-topic" aria-label="Другие разделы">
+        <a class="plain" href="../#prices">Все цены</a>
+        <a class="plain" href="../pacientam/">Что взять на первый приём<svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </nav>
+    </section>
+    <section class="wrap dash" id="panel" hidden></section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footgrid">
+      <div><strong>Стомэксперт</strong><small>Демонстрационная версия</small></div>
+      <div>
+        <a href="../pacientam/">Памятка и документы</a>
+        <button type="button" class="footer-link" id="readMode" aria-pressed="false">Крупный шрифт</button>
+      </div>
+      <div><a href="#patient">Кабинет пациента</a><a href="#admin">Панель администратора</a></div>
+    </div>
+    <div class="wrap legal">
+      <p>ООО «СТОМЭКСПЕРТ». ИНН 2700035549. ОГРН 1242700012268. Лицензия № Л041-01189-27/02061832 от 02.04.2025, выдана Министерством здравоохранения Хабаровского края.</p>
+      <p>Имеются противопоказания, необходима консультация специалиста. Информация на сайте не является публичной офертой.</p>
+    </div>
+  </footer>
+  <dialog id="finder" aria-labelledby="finder-title">
+    <div class="row"><h2 id="finder-title">Поиск по сайту</h2>
+      <button class="close" type="button" data-close aria-label="Закрыть поиск"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <label>Услуга, врач или раздел<input id="query" type="search" autocomplete="off" placeholder="Например, коронка" autofocus></label>
+    <p class="small" id="found" role="status"></p>
+    <div id="results"></div>
+  </dialog>
+  <dialog id="booking" aria-labelledby="booking-title">
+    <form id="request">
+      <div class="row"><h2 id="booking-title">Заявка на приём</h2>
+        <button class="close" type="button" data-close aria-label="Закрыть запись"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+      <p class="demo">Демозапись по времени Хабаровска</p>
+      <label>Направление<select id="service"></select></label>
+      <p id="chosen" class="chosen" hidden></p>
+      <label>Желаемая дата<input type="date" id="day" required></label>
+      <fieldset class="slots">
+        <legend>Желаемое время</legend>
+        <div id="hours"></div>
+      </fieldset>
+      <p id="formMessage" class="small" role="status"></p>
+      <button class="btn primary" id="submitRequest">Оставить демозаявку</button>
+    </form>
+  </dialog>
+  <div id="notice" class="toast" role="status"></div>
+  <script defer src="../assets/clinic.js?rev=20261212"></script>
+</body>
+</html>

@@ -1,9 +1,8 @@
-
 const $ = id => document.getElementById(id);
 const services = [
-  {slug:'implantation', name:'Имплантация', intro:'Восстановление зуба с опорой на имплант.', description:'На первой консультации хирург оценивает состояние зубов и кости. После обследования вы получите план лечения с этапами и стоимостью.', clinician:'Ибодуллоев', role:'Стоматолог-хирург', next:'План восстановления', steps:['Осмотр и обсуждение вариантов','Диагностика по назначению врача','Письменный план и расчёт этапов'], keywords:'имплант имплантолог восстановить зуб хирург'},
-  {slug:'prosthetics', name:'Протезирование', intro:'Коронки, мосты и съёмные протезы.', description:'Ортопед поможет выбрать конструкцию и материал. На консультации можно сравнить варианты и уточнить, какие работы входят в стоимость.', clinician:'Опрышко', role:'Стоматолог-ортопед', next:'Выбор конструкции', steps:['Осмотр у ортопеда','Сравнение материалов и конструкций','План изготовления и установки'], keywords:'коронка протез мост цирконий ортопед'},
-  {slug:'therapy', name:'Лечение зубов', intro:'Консультация стоматолога и лечение собственных зубов.', description:'Врач выслушает жалобы, проведёт осмотр и объяснит дальнейшие действия. Итоговый объём лечения и стоимость определяются после обследования.', clinician:'', role:'Стоматолог', next:'Первичная консультация', steps:['Обсуждение жалоб','Осмотр и диагностика по показаниям','Обсуждение плана лечения'], keywords:'кариес болит боль пломба терапевт'}
+  {slug:'implantation', name:'Имплантация', clinician:'Ибодуллоев', role:'Стоматолог-хирург', keywords:'имплант имплантолог восстановить зуб хирург'},
+  {slug:'prosthetics', name:'Протезирование', clinician:'Опрышко', role:'Стоматолог-ортопед', keywords:'коронка протез мост цирконий ортопед'},
+  {slug:'therapy', name:'Лечение зубов', keywords:'кариес болит боль пломба терапевт'}
 ];
 const prices = [
   {name:'Установка импланта', group:0, unit:'за один имплант'},
@@ -79,17 +78,20 @@ function offerEditor(){
     '<label>Действует по<input name="until" type="date" min="'+dayOffset(0)+'" required value="'+(o?.until||dayOffset(7))+'"></label>'+
     '<div class="actions"><button class="btn primary">Сохранить акцию</button>'+(o?'<button type="button" class="plain" data-end-offer>Снять акцию</button>':'')+'</div></form>';
 }
-function priceRows(ids){
-  return ids.map(i=>'<div class="price"><div><strong>'+prices[i].name+'</strong><small>'+prices[i].unit+(currentPrice(i)!==state.prices[i]?' · Акция по '+dateText(state.offer.until):'')+'</small></div><button class="price-action" data-book="'+prices[i].group+'" data-item="'+i+'" aria-label="Записаться: '+prices[i].name+', '+money(currentPrice(i))+'">'+money(currentPrice(i))+' <span aria-hidden="true">↗</span></button></div>').join('');
+function priceRows(ids) {
+  return ids.map(i => {
+    const item = prices[i];
+    const amount = money(currentPrice(i));
+    const offer = currentPrice(i) === state.prices[i] ? '' : ' по акции до ' + dateText(state.offer.until);
+    return `<div class="price">
+      <div><strong>${item.name}</strong><small>${item.unit}${offer}</small></div>
+      <button class="price-action" data-book="${item.group}" data-item="${i}" aria-label="Записаться на услугу «${item.name}» за ${amount}">
+        ${amount} <span aria-hidden="true">→</span>
+      </button>
+    </div>`;
+  }).join('');
 }
-function detailView(i){
-  const copy=$('template-'+services[i].slug).content.cloneNode(true);
-  const target=copy.querySelector('[data-prices-for]');
-  const ids=prices.flatMap((p,j)=>p.group===i?[j]:[]);
-  if(ids.length)target.innerHTML=priceRows(ids);
-  const wrap=document.createElement('div');wrap.append(copy);return wrap.innerHTML;
-}
-function patientsView(){return $('template-patients').innerHTML}
+
 function recordList(admin){
   const today=clinicNow();
   const past=r=>r.d<today.date || (r.d===today.date&&r.t<=today.time);
@@ -105,27 +107,71 @@ function recordList(admin){
     return '<div class="record"><div><strong>'+item+'</strong><small>'+dateText(r.d)+' · '+r.t+' · Хабаровск</small><small>'+([admin?'Анна (демо)':'',Object.hasOwn(names,r.doctor)?names[r.doctor]:''].filter(Boolean).join(' · '))+'</small></div><div class="record-right"><span class="status state-'+statuses.indexOf(r.status)+'">'+r.status+'</span><div class="actions">'+actions+'</div></div></div>';
   }).join('');
 }
-function dashboard(admin){
-  const title=admin?'Кабинет администратора':'Мои записи';
-  const tabs=admin?'<div class="tabs">'+[['requests','Заявки'],['prices','Прайс'],['offer','Акция']].map(([v,t])=>'<button class="btn outline" aria-pressed="'+(pageTab===v)+'" data-tab="'+v+'">'+t+'</button>').join('')+'</div>':'';
-  const editPrices=admin&&pageTab==='prices';
-  const filters=admin?'<div class="tabs filters">'+['Все',...statuses].map(v=>'<button class="btn outline" aria-pressed="'+(statusFilter===v)+'" data-filter="'+v+'">'+v+' · '+state.requests.filter(r=>v==='Все'||r.status===v).length+'</button>').join('')+'</div>':'';
-  const list=admin&&pageTab==='offer'?offerEditor():editPrices?'<h2>Прайс</h2><p class="small">Цена меняется на главной, в направлении и в форме записи.</p>'+prices.map((p,i)=>'<form class="edit" data-price="'+i+'"><label for="p'+i+'">'+p.name+', ₽</label><input id="p'+i+'" type="number" step="1" min="1" max="9999999" required value="'+state.prices[i]+'"><button class="btn outline">Сохранить</button></form>').join(''):(admin?'<h2>Очередь заявок</h2>':'')+filters+recordList(admin);
-  return '<a class="plain" href="#home">← На главную</a><div class="dashhead"><div><p class="demo">'+(admin?'Демодоступ · Только в этом браузере':'Демопрофиль · Анна')+'</p><h1>'+title+'</h1></div>'+(admin?'<a class="btn outline" href="#patient">Кабинет пациента</a>':'<button class="btn primary" data-book>Записаться на приём</button>')+'</div>'+tabs+'<div class="panel">'+list+'</div>';
+function dashboard(admin) {
+  const title = admin ? 'Кабинет администратора' : 'Мои записи';
+  const tabs = [['requests', 'Заявки'], ['prices', 'Прайс'], ['offer', 'Акция']];
+  const switcher = admin ? `<div class="tabs" role="group" aria-label="Разделы администратора">
+    ${tabs.map(([id,label]) => `<button class="btn outline" aria-pressed="${pageTab === id}" data-tab="${id}">${label}</button>`).join('')}
+  </div>` : '';
+  let content;
+  if (admin && pageTab === 'offer') {
+    content = offerEditor();
+  } else if (admin && pageTab === 'prices') {
+    content = `<h2>Прайс</h2>
+      <p class="small">Цены в рублях. Изменения появятся на главной, на странице услуги и в форме демозаписи.</p>
+      ${prices.map((item, i) => `<form class="edit" data-price="${i}">
+        <label for="p${i}">${item.name}, ₽</label>
+        <input id="p${i}" type="number" step="1" min="1" max="9999999" required value="${state.prices[i]}">
+        <button class="btn outline">Сохранить</button>
+      </form>`).join('')}`;
+  } else if (admin) {
+    const filters = ['Все', ...statuses].map(label => {
+      const count = state.requests.filter(r => label === 'Все' || r.status === label).length;
+      return `<button class="btn outline" aria-pressed="${statusFilter === label}" data-filter="${label}">${label} <span>${count}</span></button>`;
+    });
+    content = `<h2>Очередь заявок</h2>
+      <div class="tabs filters" role="group" aria-label="Статус заявки">${filters.join('')}</div>
+      ${recordList(true)}`;
+  } else {
+    content = recordList(false);
+  }
+  return `<a class="back" href="#home">На главную</a>
+    <div class="dashhead">
+      <div>
+        <h1>${title}</h1>
+        <p class="demo">${admin ? 'Демодоступ. Изменения видны только в этом браузере.' : 'Анна, демопрофиль. Записи хранятся в этом браузере.'}</p>
+      </div>
+      ${admin ? '<a class="btn outline" href="#patient">Кабинет пациента</a>' : '<button class="btn primary" data-book>Записаться на приём</button>'}
+    </div>
+    ${switcher}
+    <div class="panel">${content}</div>`;
 }
-function currentView(){
-  const hash=location.hash.slice(1);
-  return (!hash || hash==='main' || hash==='detail-prices') ? document.body.dataset.page || 'home' : hash;
+
+const publicPage = $('home') || $('detail');
+const originalTitle = document.title;
+
+function render() {
+  const view = location.hash.slice(1);
+  const admin = view === 'admin';
+  const dashboardVisible = admin || view === 'patient';
+  publicPage.hidden = dashboardVisible;
+  $('panel').hidden = !dashboardVisible;
+  if (dashboardVisible) {
+    $('panel').innerHTML = dashboard(admin);
+    publicLinks($('panel'));
+    document.title = (admin ? 'Администратору' : 'Кабинет пациента') + ' · Стомэксперт';
+  } else {
+    document.title = originalTitle;
+    const target = document.querySelector('#pricelist, [data-prices-for]');
+    if (target) {
+      const group = target.dataset.pricesFor;
+      const ids = prices.flatMap((p, index) => group === undefined || p.group === Number(group) ? [index] : []);
+      if (ids.length) target.innerHTML = priceRows(ids);
+    }
+  }
 }
-function render(){
-  const slug=currentView(), idx=services.findIndex(s=>s.slug===slug), detail=idx>=0||slug==='patients', dash=['admin','patient'].includes(slug);
-  $('home').hidden=detail||dash;$('panel').hidden=!dash;$('detail').hidden=!detail;
-  if($('pricelist'))$('pricelist').innerHTML=priceRows([0,1,2]);
-  if(detail)$('detail').innerHTML=idx>=0?detailView(idx):patientsView();
-  if(dash)$('panel').innerHTML=dashboard(slug==='admin');
-  publicLinks(document);
-  document.title=(idx>=0?services[idx].name:({patient:'Кабинет пациента',admin:'Администратору',patients:'Пациентам'}[slug]||'Стоматология в Хабаровске'))+' · Стомэксперт';
-}
+
+
 const searchItems=[
  ...services.map(s=>({label:s.name,h:s.slug,keys:s.keywords})),
  ...prices.map((p,i)=>({label:p.name,h:services[p.group].slug,keys:'цена стоимость '+services[p.group].keywords,item:i})),
@@ -142,7 +188,7 @@ function publicLinks(root){
   if(!document.body.dataset.page)return;
   for(const a of root.querySelectorAll('a[href^="#"]')){
     const name=a.getAttribute('href').slice(1), dir=document.body.dataset.base;
-    if(sitePaths[name])a.href=dir+sitePaths[name];
+    if(Object.hasOwn(sitePaths,name))a.href=dir+sitePaths[name];
     else if(['home','services','prices','contacts','doctors',...Object.values(doctorAnchors)].includes(name)&&document.body.dataset.page!=='home')a.href=dir+(name==='home'?'':'#'+name);
   }
 }
@@ -154,13 +200,22 @@ function showResults(){
   $('results').innerHTML=hits.map(x=>{
     if(x.item==null)return '<a href="#'+x.h+'"><span>'+x.label+'</span><b aria-hidden="true">→</b></a>';
     const destination=(document.body.dataset.base || './')+sitePaths[x.h]+'#detail-prices';
-    return '<div class="search-price"><a href="'+destination+'">'+x.label+'</a><button class="price-action" data-book="'+prices[x.item].group+'" data-item="'+x.item+'" aria-label="Записаться: '+x.label+'">'+money(currentPrice(x.item))+' ↗</button></div>';
+    const amount = money(currentPrice(x.item));
+    return `<div class="search-price">
+      <a href="${destination}">${x.label}</a>
+      <button class="price-action" data-book="${prices[x.item].group}" data-item="${x.item}" aria-label="Записаться на услугу «${x.label}» за ${amount}">
+        ${amount} <span aria-hidden="true">→</span>
+      </button>
+    </div>`;
   }).join('');
   publicLinks($('results'));
 }
+function isClosedDay(date) {
+  return new Date(date + 'T12:00:00Z').getUTCDay() === 0;
+}
 function slotAvailable(data,d,t,ignore){
   const now=clinicNow();
-  return d>=now.date&&(d!==now.date||t>now.time)&&!data.requests.some(r=>r.id!==ignore&&r.d===d&&r.t===t&&r.status!==statuses[2]);
+  return !isClosedDay(d)&&d>=now.date&&(d!==now.date||t>now.time)&&!data.requests.some(r=>r.id!==ignore&&r.d===d&&r.t===t&&r.status!==statuses[2]);
 }
 function refreshTimes(){
   const d=$('day').value;
@@ -169,6 +224,10 @@ function refreshTimes(){
   const selected=free.includes(previous)?previous:free[0];
   $('hours').innerHTML=times.map(t=>'<label class="slot"><input type="radio" name="time" value="'+t+'" '+(free.includes(t)?'':'disabled')+(t===selected?' checked':'')+'><span>'+t+'</span></label>').join('');
   $('submitRequest').disabled=!free.length;
+  if (isClosedDay(d)) {
+    $('formMessage').textContent = 'Воскресенье — выходной. Выберите другой день.';
+    return;
+  }
   $('formMessage').textContent=free.length?'Это демозапись. Заявка сохранится в этом браузере. В клинику она не отправляется.':'На эту дату нет доступного времени. Выберите другой день.';
 }
 function openBooking(group=0,doctor='',item=null,record=null){
@@ -179,7 +238,7 @@ function openBooking(group=0,doctor='',item=null,record=null){
   $('service').value=String(group);$('service').disabled=Boolean(flow.doctor||flow.item!==null||record);
   $('chosen').textContent=[names[flow.doctor],flow.item!==null?prices[flow.item].name+' · '+money(currentPrice(flow.item)):''].filter(Boolean).join(' · ');
   $('chosen').hidden=!$('chosen').textContent;
-  $('day').min=dayOffset(0);$('day').max=dayOffset(60);$('day').value=record?.d||dayOffset(1);
+  $('day').min=dayOffset(0);$('day').max=dayOffset(60);$('day').value=record?.d || dayOffset(isClosedDay(dayOffset(1)) ? 2 : 1);
   $('hours').replaceChildren();refreshTimes();$('booking').showModal();
 }
 $('day').oninput=refreshTimes;
@@ -223,21 +282,43 @@ $('panel').addEventListener('submit',async e=>{
 const trigger=document.querySelector('.directory-trigger');
 function toggleDirectory(open,focus=false){
   $('directory').hidden=!open;trigger.setAttribute('aria-expanded',String(open));
+  if (open) $('directory').scrollTop = 0;
   if(focus)trigger.focus();
 }
 trigger.onclick=()=>{const open=$('directory').hidden;toggleDirectory(open);if(open)$('directory').querySelector('a').focus({preventScroll:true})};
 document.addEventListener('pointerdown',e=>{if(!$('mast').contains(e.target))toggleDirectory(false)});
 $('mast').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('mast').contains(e.relatedTarget))toggleDirectory(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('directory').hidden)toggleDirectory(false,true)});
-function route(){
-  render();toggleDirectory(false);
-  const slug=currentView();
-  const section=location.hash==='#detail-prices' ? $('detail-prices') : ['services','prices','doctors','contacts',...Object.values(doctorAnchors)].includes(slug) ? $(slug) : null;
-  if(section)section.scrollIntoView();else window.scrollTo({top:0,behavior:'instant'});
-  const target=section||(!$('detail').hidden?$('detail'):!$('panel').hidden?$('panel'):null);
-  if(target){target.tabIndex=-1;target.focus({preventScroll:true})}
-  document.querySelectorAll('.mast-nav a').forEach(l=>{if(l.hash===location.hash)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')});
+const homeSections = ['services','prices','doctors','contacts',...Object.values(doctorAnchors)];
+function route() {
+  const slug = location.hash.slice(1);
+  const base = document.body.dataset.base;
+  // Old bookmarks point at hash-based directions. Use their static equivalents.
+  if (Object.hasOwn(sitePaths, slug) && document.body.dataset.page !== slug) {
+    location.replace(base + sitePaths[slug]);
+    return;
+  }
+  if (!$('home') && (slug === 'home' || homeSections.includes(slug))) {
+    location.replace(base + (slug === 'home' ? '' : '#' + slug));
+    return;
+  }
+  render();
+  toggleDirectory(false);
+  const section = [...homeSections, 'detail-prices', 'documents'].includes(slug) ? $(slug) : null;
+  if (section) section.scrollIntoView();
+  else window.scrollTo({top:0,behavior:'instant'});
+  const target = section || ($('panel').hidden ? null : $('panel'));
+  if (target) {
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+  }
+  document.querySelectorAll('.mast-nav a').forEach(link => {
+    if (link.pathname === location.pathname && link.hash === location.hash) {
+      link.setAttribute('aria-current', link.hash ? 'location' : 'page');
+    } else link.removeAttribute('aria-current');
+  });
 }
+
 document.addEventListener('click',async e=>{
   if(e.target.closest('.skip')){
     e.preventDefault();
@@ -245,13 +326,21 @@ document.addEventListener('click',async e=>{
     $('main').scrollIntoView();
     return;
   }
+  const link = e.target.closest('a');
+  if (link?.closest('#finder')) $('finder').close();
   const l=e.target.closest('a[href^="#"]');
-  if(l){if(l.closest('#finder'))$('finder').close();if(l.closest('#mast'))toggleDirectory(false);if(l.hash===location.hash)route();return}
+  if(l){if(l.closest('#mast'))toggleDirectory(false);if(l.hash===location.hash)route();return}
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset;
   if('search'in a){toggleDirectory(false);$('query').value='';showResults();$('finder').showModal();$('query').focus()}
   if('close'in a)b.closest('dialog').close();
-  if('book'in a){if($('finder').open)$('finder').close();toggleDirectory(false);openBooking(Number(a.book)||0,a.doctor,a.item==null?null:Number(a.item))}
+  if ('book' in a) {
+    if ($('finder').open) $('finder').close();
+    toggleDirectory(false);
+    const pageGroup = services.findIndex(s => s.slug === document.body.dataset.page);
+    const group = a.book === '' ? Math.max(pageGroup, 0) : Number(a.book);
+    openBooking(group, a.doctor, a.item == null ? null : Number(a.item));
+  }
   if('endOffer'in a){await commit(data=>{data.offer=null});note('Акция снята')}
   if(a.tab || a.filter){
     if(a.tab)pageTab=a.tab;

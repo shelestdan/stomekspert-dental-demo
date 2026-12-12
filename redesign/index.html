@@ -9,9 +9,9 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" as="image" href="assets/treatment.webp" imagesrcset="assets/treatment-480.webp 480w, assets/treatment.webp 960w" imagesizes="(max-width:760px) 60vw, (max-width:1500px) 55vw, 800px" fetchpriority="high">
 <link rel="stylesheet" href="../assets/design.css?rev=20261210">
-<link rel="stylesheet" href="css/a/tokens.css?rev=20261210">
-<link rel="stylesheet" href="css/a/base.css?rev=20261210">
-<link rel="stylesheet" href="css/a/page.css?rev=ee9f1b29b5">
+<link rel="stylesheet" href="css/a/tokens.css?rev=20261212">
+<link rel="stylesheet" href="css/a/base.css?rev=20261212">
+<link rel="stylesheet" href="css/a/page.css?rev=20261212">
 <link rel="stylesheet" href="css/booking.css?rev=20261210">
 </head>
 <body>
@@ -58,9 +58,12 @@
   <div class="welcome-card">
     <p class="welcome-place">Хабаровск <span>Приём взрослых</span></p>
     <h1 id="hero-title">Стоматология<br><span>на Волочаевской</span></h1>
-    <p class="welcome-intro">Лечим зубы и дёсны, ставим импланты и коронки. На консультации врач объяснит варианты и рассчитает стоимость лечения.</p>
+    <p class="welcome-intro">Лечим зубы и дёсны, ставим импланты и коронки. На приёме врач объяснит варианты лечения и рассчитает стоимость.</p>
     <button class="btn btn-main" data-book>Записаться на приём</button>
-    <a class="visit-hours" href="#contacts"><span class="visit-address"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg>Волочаевская, 10</span><span id="openNow">Пн–сб, 9:00–20:00</span></a>
+    <a class="visit-hours" href="#contacts">
+      <span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg>Волочаевская, 10</span>
+      <span><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-clock"/></svg><span id="openNow">Пн–сб, 9:00–20:00</span></span>
+    </a>
   </div>
   <div class="welcome-gallery" id="heroGallery" role="region" aria-roledescription="карусель" aria-label="Фотографии клиники">
     <div class="welcome-photos" id="heroPhotos">
@@ -76,7 +79,7 @@
       </div>
     </div>
     <div class="gallery-controls" id="heroKeys" hidden>
-      <span class="gallery-caption" id="photoCaption">На приёме в клинике</span>
+      <span class="sr-only" id="photoCaption">На приёме в клинике</span>
       <button id="heroRotation" type="button" aria-controls="heroPhotos">Остановить автосмену</button>
       <button id="heroPrev" type="button" aria-controls="heroPhotos" aria-label="Предыдущий кадр"><svg class="ui-icon previous" aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg></button>
       <button id="heroNext" type="button" aria-controls="heroPhotos" aria-label="Следующий кадр"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg></button>
@@ -124,14 +127,14 @@
 </section>
 <section class="wrap" id="implant" aria-labelledby="imp-h">
   <div class="imp">
-    <div style="position:relative">
-      <p class="kicker">Акция до 31.12.2026</p>
-      <h2 class="h2" id="imp-h" style="margin-top:12px">Имплантация зуба под ключ</h2>
-      <p class="sub">В пакет входят установка импланта, формирователь десны и циркониевая коронка. Необходимость диагностики и дополнительных процедур врач укажет в индивидуальном плане.</p>
+    <div>
+      <p class="kicker">Акция по 31 декабря 2026 года</p>
+      <h2 class="h2" id="imp-h">Имплантация зуба под ключ</h2>
+      <p class="sub">В стоимость входит восстановление одного зуба. Если понадобится КТ или дополнительное лечение, врач укажет их в плане отдельно.</p>
       <ul>
-        <li>Системы имплантации: Nobel, Straumann, Osstem и другие</li>
-        <li>Можно оплатить частями — рассрочка на 3, 6 или 12 месяцев</li>
-        <li>Принимаем оплату материнским капиталом</li>
+        <li>Импланты Dentium, Osstem или NeoBiotech</li>
+        <li>Рассрочка на 6–12 месяцев при лечении от 50 000 ₽</li>
+        <li>Принимаем материнский капитал</li>
       </ul>
     </div>
     <div class="calc" data-price-list>
@@ -139,7 +142,7 @@
       <div class="calc-total"><span>Итого</span><b class="tnum" id="total">64 300 ₽</b></div>
       <div class="calc-month"><span>В рассрочку на 12 месяцев</span><span class="tnum" id="month"></span></div>
       <button class="btn btn-main" data-book data-service="implant" data-doctor="pavlenko">Записаться к имплантологу</button>
-      <p class="fine">Расчёт предварительный. Окончательный план и стоимость — после консультации и КТ.</p>
+      <p class="fine">Расчёт предварительный. Точную стоимость врач назовёт после обследования.</p>
     </div>
   </div>
 </section>
@@ -173,7 +176,7 @@
         <div><dt>План лечения</dt><dd>Вы узнаете, какие есть варианты, сколько стоит каждый этап и с чего можно начать.</dd></div>
         <div><dt>Лицензия</dt><dd>№ Л041-01189-27/02061832 от 02.04.2025</dd></div>
       </dl>
-      <a class="more" href="../pacientam/">Документы для пациентов →</a>
+      <a class="more icon-link" href="../pacientam/">Документы для пациентов<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg></a>
     </div>
   </div>
 </section>
@@ -184,7 +187,7 @@
 </section>
 <section class="sec wrap" id="faq" aria-labelledby="faq-h">
   <div class="faq">
-    <div><h2 class="h2" id="faq-h" style="margin-top:12px">Вопросы перед приёмом</h2><p class="sub">Другой вопрос можно задать администратору по телефону.</p><a class="btn btn-ghost" style="margin-top:24px" href="tel:+74212680898">+7 (4212) 68-08-98</a></div>
+    <div><h2 class="h2" id="faq-h">Вопросы перед приёмом</h2><p class="sub">Другой вопрос можно задать администратору по телефону.</p><a class="btn btn-ghost" style="margin-top:24px" href="tel:+74212680898">+7 (4212) 68-08-98</a></div>
     <div id="faqList"></div>
   </div>
 </section>
@@ -192,7 +195,7 @@
 <section class="wrap" id="contacts" aria-labelledby="ct-h">
   <div class="contact">
     <div class="contact-info">
-      <div><h2 class="h2" id="ct-h" style="margin-top:12px">Как нас найти</h2></div>
+      <h2 class="h2" id="ct-h">Как нас найти</h2>
       <dl>
         <div><dt><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg><span class="sr-only">Адрес</span></dt><dd>Хабаровск, ул. Волочаевская, 10</dd></div>
         <div><dt><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-phone"/></svg><span class="sr-only">Телефон</span></dt><dd><a class="tnum" href="tel:+74212680898">+7 (4212) 68-08-98</a></dd></div>
@@ -232,6 +235,7 @@
 
 <script src="assets/visit.js?rev=20261210" defer></script>
 <script src="assets/data.js?rev=20261210"></script>
+<script src="catalog.js?rev=20261212"></script>
 <script src="assets/booking.js?rev=20261210" data-max-draft></script>
 <script>
 const C = CLINIC, $ = s => document.querySelector(s);
@@ -385,7 +389,7 @@ function selectSvc(id, focus = false) {
   $('#svcTitle').textContent = service.title;
   $('#svcLead').textContent = service.lead;
   $('#svcPrices').innerHTML = service.items.map(([name, amount]) => {
-    const price = amount.replace(/(\d) (?=\d|₽)/g, '$1\u00a0');
+    const price = amount.replace(/(\d|от|до) (?=\d|₽)/g, '$1\u00a0');
     return `<div class="prow"><dt>${name}</dt><dd class="tnum">${price}</dd></div>`;
   }).join('');
   const doctor = docById[service.doctor];

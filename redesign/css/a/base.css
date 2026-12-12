@@ -7,16 +7,18 @@ a { color: inherit; text-underline-offset: .18em; }
 button, input, select, textarea { font: inherit; }
 button { color: inherit; cursor: pointer; }
 h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
-h1, h2, h3 { line-height: 1.04; letter-spacing: -.035em; font-weight: 550; }
-h2 { text-wrap: balance; }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -.035em; font-weight: 550; }
+h2, h3 { text-wrap: balance; }
+p, dd, dt { text-wrap: pretty; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--clinic-focus); outline-offset: 3px; }
 .wrap { width: min(var(--clinic-width), calc(100% - 2 * var(--clinic-gutter))); margin-inline: auto; }
 .tnum { font-variant-numeric: tabular-nums; }
 .skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .skip:focus { position: fixed; top: 8px; left: 8px; z-index: 99; background: white; padding: 8px 14px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--clinic-control); padding: .65rem 1.2rem; border: 1px solid transparent; border-radius: var(--clinic-radius); font-weight: 600; line-height: 1.22; text-decoration: none; transition: background var(--clinic-speed) var(--clinic-ease), color var(--clinic-speed) var(--clinic-ease); }
-.btn-main { background: var(--teal-ink); color: white; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--clinic-control); padding: .65rem 1.2rem; border: 1px solid transparent; border-radius: var(--clinic-radius-action); font-weight: 600; line-height: 1.22; text-align: center; text-decoration: none; transition: background-color var(--clinic-speed) var(--clinic-ease), color var(--clinic-speed) var(--clinic-ease), transform var(--clinic-speed) var(--clinic-ease); }
+.btn:active { transform: scale(.98); }
+.btn-main { background: var(--teal-ink); color: var(--surface); }
 .btn-main:hover { background: var(--deep); }
 .btn-ghost { background: transparent; border-color: var(--line); }
 .btn-ghost:hover { background: var(--soft); }
@@ -25,6 +27,6 @@ h2 { text-wrap: balance; }
 .sub { margin-top: .75rem; color: var(--muted); max-width: 55ch; }
 .h2 { font-size: var(--clinic-title); }
 .sec { padding-block: var(--clinic-section); }
-.sec-head { display: flex; justify-content: space-between; align-items: end; gap: var(--clinic-gap); margin-bottom: clamp(20px,3vw,42px); flex-wrap: wrap; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem var(--clinic-gap); margin-bottom: clamp(20px,2.4vw,36px); flex-wrap: wrap; }
 .kicker { font-size: .9375rem; font-weight: 600; color: var(--teal-ink); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
